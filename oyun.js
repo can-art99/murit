@@ -194,7 +194,12 @@ function kalp(x, y, r, dolu) { c.save(); c.translate(x, y); c.scale(r / 20, r / 
 // yuvarlak içinde yüz; kilit: henüz tanışılmadı, yalnız gölgesi
 const golgeBellek = {};
 function golge(ad) { let q = golgeBellek[ad]; if (q) return q; const m = HARITA[ad], i = m && RES[m[0]]; if (!i) return null; q = golgeBellek[ad] = document.createElement('canvas'); q.width = m[3]; q.height = m[4]; const g = q.getContext('2d'); g.drawImage(i, m[1], m[2], m[3], m[4], 0, 0, m[3], m[4]); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#8f7f9c'; g.fillRect(0, 0, m[3], m[4]); return q; }
-function portre(id, x, y, r, o = {}) {
+const portreBellek = {};
+function portre(id, x, y, r, o = {}) { // bir kez çizilir, sonra küçük resmi kullanılır
+  const m = HARITA[id], k = tuval.width / W, ad = [id, Math.round(r), o.yuz, o.kilit ? 1 : 0, o.kepenk ? 1 : 0, k.toFixed(2)].join(); if (!RES[m[0]] || (o.kepenk && !RES.kepenk)) return portreCiz(id, x, y, r, o);
+  let q = portreBellek[ad]; const n = r + 8; if (!q) { q = portreBellek[ad] = document.createElement('canvas'); q.width = q.height = Math.ceil(n * 2 * k); const e = c; c = q.getContext('2d'); try { c.imageSmoothingQuality = 'high'; c.scale(k, k); portreCiz(id, n, n, r, o); } finally { c = e; } } c.drawImage(q, x - n, y - n, q.width / k, q.height / k);
+}
+function portreCiz(id, x, y, r, o = {}) {
   const es = !!AYAR.esnaflar[id], s = r / (es ? 205 : 134), dy = (es ? 795 : 440) * s, dx = es ? 0 : -6 * s, ad = id + (o.yuz ? '_' + o.yuz : ''); c.save(); c.translate(x, y); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(0, 0, r + 4, 0, 7); c.fill(); c.fillStyle = o.zemin || (o.kilit ? '#dccfb4' : es ? '#fbdc8c' : '#a9dcd6'); c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.beginPath(); c.arc(0, 0, r, 0, 7); c.clip();
   if (o.kilit) { const g = golge(id), m = HARITA[id]; if (g) { c.save(); c.translate(dx, dy); c.scale(s, s); c.drawImage(g, m[5], m[6]); c.restore(); } } else sp(ad, dx, dy, { s }); if (o.kepenk) { c.save(); c.translate(0, -r); c.scale(r / 260, r / 260); sp('kepenk', -540, 420); c.restore(); } c.restore();
 }

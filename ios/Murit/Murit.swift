@@ -86,7 +86,14 @@ struct OyunGorunumu: UIViewRepresentable {
             }
         }
 
+        /// Çentik ve alt çizgi payını oyuna bildirir. Sayfanın kendi okuduğu değer ilk açılışta sıfır kalabiliyor.
+        func payBildir() {
+            guard let web, let pay = web.window?.safeAreaInsets else { return }
+            web.evaluateJavaScript("(()=>{const p=document.getElementById('pay');if(p)p.style.padding='\(pay.top)px 0 \(pay.bottom)px'})();0", completionHandler: nil)
+        }
+
         private func sesiUyandir() {
+            payBildir()
             try? AVAudioSession.sharedInstance().setActive(true)
             web?.evaluateJavaScript("typeof Ses!=='undefined'&&Ses.durum()&&Ses.uyan();0", completionHandler: nil)
         }
@@ -97,6 +104,8 @@ struct OyunGorunumu: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            payBildir()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.payBildir() }
             #if DEBUG
             dene(webView)
             #endif

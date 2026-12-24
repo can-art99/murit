@@ -55,6 +55,8 @@ jobs:
             cat "$cikti"
           done
           grep -q '"oncekiAcilis":"1"' "$RUNNER_TEMP/giris.txt"
+          # Çentik payı okunmalı, yoksa üst yazılar kameranın altında kalır
+          ! grep -q '"ust":0' "$RUNNER_TEMP/giris.txt"
           ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,cay,sofra,sokak,carsi,kapi,gece,sayfa,defter}.txt | grep .
       - uses: actions/upload-artifact@v4
         if: always()

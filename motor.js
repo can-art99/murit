@@ -1,6 +1,6 @@
 // MOTOR: ekran, dokunma, resim, zaman ve küçük çizim yardımcıları
 const W = 1080; let H = 2340, sT = 0, sB = 0, olcek = 1, ox = 0, oy = 0;
-const tuval = document.getElementById('oyun'), c = tuval.getContext('2d', { alpha: false });
+const tuval = document.getElementById('oyun'); let c = tuval.getContext('2d', { alpha: false }); // c: portreler önbelleğe çizilirken kısa süre değişir
 const kisit = (v, a, b) => v < a ? a : v > b ? b : v, ara = (a, b, t) => a + (b - a) * t;
 const yum = t => t * t * (3 - 2 * t), cik = t => 1 - Math.pow(1 - t, 3), yay = t => { const s = 1.6; t -= 1; return t * t * ((s + 1) * t + s) + 1; };
 const rs = (a, b) => a + Math.random() * (b - a), sec = a => a[Math.random() * a.length | 0];
@@ -64,8 +64,10 @@ function kareCiz() {
   if (Sahne.gecis < 1) { const g = yum(Sahne.gecis), x = -g * (W + 90); c.save(); c.fillStyle = 'rgba(20,10,40,' + .45 * (1 - g) + ')'; c.fillRect(0, 0, W, H); const gr = c.createLinearGradient(x + W, 0, x + W + 80, 0); gr.addColorStop(0, 'rgba(20,10,40,.55)'); gr.addColorStop(1, 'rgba(20,10,40,0)'); c.fillStyle = gr; c.fillRect(x + W, 0, 80, H); c.transform(1, -.05 * Math.sin(g * Math.PI), 0, 1, x, 0); c.drawImage(Sahne.eski, 0, 0, W, H); c.fillStyle = '#f8edd3'; c.fillRect(W - 10, 0, 10, H); c.restore(); }
 }
 function yuru(dt) { T += dt; if (Sahne.gecis < 1) Sahne.gecis = Math.min(1, Sahne.gecis + dt / (az ? .15 : .55)); islerYuru(dt); Sahne.su && Sahne.su.yuru && Sahne.su.yuru(dt); tozYuru(dt); S && Metre.yuru(dt); Ses.ezgi(); }
-let sonT = 0;
-function kare(t) { const dt = Math.min(.05, (t - sonT) / 1000 || .016); sonT = t; yuru(dt); kareCiz(); requestAnimationFrame(kare); }
+let sonT = 0, payOnce = '', payT = 0;
+// çentik payı iPhone uygulamasında açılıştan sonra gelebilir: değişince ekran yeniden yerleşir
+function payBak() { const st = getComputedStyle(document.getElementById('pay')), y = st.paddingTop + st.paddingBottom; if (y === payOnce) return; const ilk = payOnce === ''; payOnce = y; if (!ilk || parseFloat(st.paddingTop) > 0) { boyutla(); Sahne.su && Sahne.su.yer && Sahne.su.yer(); } }
+function kare(t) { if (t - payT > 400) { payT = t; payBak(); } const dt = Math.min(.05, (t - sonT) / 1000 || .016); sonT = t; yuru(dt); kareCiz(); requestAnimationFrame(kare); }
 function dinle() {
   const t = tuval;
   t.addEventListener('pointerdown', e => { e.preventDefault(); Ses.uyan(); if (basili !== null || (e.button || 0) > 0) return; basili = e.pointerId; try { t.setPointerCapture(e.pointerId); } catch (x) {} const p = nokta(e); if (Ust.bas(p)) { basili = null; return; } if (Sahne.gecis > .6) Sahne.su.bas && Sahne.su.bas(p); });
