@@ -1,2 +1,26 @@
-# murit
-Murit simulator
+# Mürit Simülatörü
+
+Dikey, telefonda oynanan bir mahalle dergâhı oyunu. Sabah çay, öğlen sofra ve çarşı, ikindi kapıyı çalanlar, gece kasası. Oyuncunun seçimleri müritmetreyi ve mahalleyi değiştirir.
+
+Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `ayar.js` | Bütün denge: günler, fiyatlar, kimin ne zaman geldiği, dört yolun ödülleri |
+| `sozler.js` | Misafir, esnaf ve haber sözleri |
+| `olaylar.js` | Kapıyı çalan hikâyeler ve günün dilekleri |
+| `oyun.js` | Ekranlar, kurallar ve kayıt |
+| `motor.js` | Ekran, dokunma, zaman ve çizim yardımcıları |
+| `kalem.js` | Çalışırken çizilen mürekkepli kutular |
+| `ses.js` | Sesler (tarayıcıda üretilir, kayıt dosyası yok) |
+| `harita.js`, `img/` | Resimler ve resim içindeki yerleri |
+| `cizim/` | Berber, kasap, öğretmen ve müfettişin çizim kodu; oyuna girmez |
+| `ios/` | iPhone uygulama kabuğu |
+
+Kayıt telefonda durur (`murit-deneme-1`). Bu ad değişirse eski kayıtlar açılmaz.
+
+## iPhone
+
+Her değişiklikte uygulama derlenir ve simülatörde ekran ekran açılır. TestFlight'a buradan yükleme yapılmaz.

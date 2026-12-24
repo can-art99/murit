@@ -1,0 +1,65 @@
+name: Mürit iPhone
+# Her değişiklikte uygulama yalnızca derlenip denetlenir.
+# TestFlight'a yükleme burada değil: Apple anahtarları Rushpaca reposunda, yükleme de oradaki "Mürit TestFlight" akışında.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', '*.js', 'img/**', 'ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+env:
+  BUNDLE_ID: com.canart99.murit
+jobs:
+  derle:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Projeyi oluştur
+        run: |
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+          cd ios && xcodegen generate
+      - name: Derle ve içindeki oyunu denetle
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/Murit.xcodeproj -scheme Murit -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/check" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/check/Build/Products/Release-iphoneos/Murit.app"
+          cmp index.html "$app/index.html"
+          for f in *.js; do cmp "$f" "$app/$f"; done
+          diff -r img "$app/img"
+          test -s "$app/Assets.car"
+          plutil -p "$app/Info.plist"
+      - name: Simülatörde bütün ekranları aç ve görüntüsünü al
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet -project ios/Murit.xcodeproj -scheme Murit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print(next(x['udid'] for k in sorted(d,reverse=True) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')))")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Murit.app"
+          mkdir -p ekran
+          # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
+          for s in giris giris cay sofra sokak carsi kapi gece sayfa defter; do
+            cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
+            SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
+            for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
+            xcrun simctl io "$id" screenshot "ekran/$s.png"
+            cat "$cikti"
+          done
+          grep -q '"oncekiAcilis":"1"' "$RUNNER_TEMP/giris.txt"
+          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,cay,sofra,sokak,carsi,kapi,gece,sayfa,defter}.txt | grep .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekran
+          path: ekran
+          if-no-files-found: ignore
+          retention-days: 7

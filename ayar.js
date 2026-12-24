@@ -1,0 +1,65 @@
+// DENGE SAYILARI. Oyunun bütün rakamları burada; değiştirip sayfayı yenilemek yeter.
+const AYAR = {
+  gunSayisi: 14,
+  cay: {
+    renk: { acik: { ad: 'Açık', dem: .18 }, tavsan: { ad: 'Tavşan kanı', dem: .34 }, demli: { ad: 'Demli', dem: .52 } }, // dem: bardağın ne kadarı dem olacak
+    dolu: .84, tasma: .965,              // su çizgisi ve taşma sınırı
+    demHizi: .20, suHizi: .30,           // saniyede dolan pay
+    iyi: .05, orta: .115,                // çizgiden sapma payı
+    bahsis: { iyi: 10, orta: 5, kotu: 0 }, zenginEk: 10, tokEk: 5, // tokEk: dün kazan kaynadıysa
+    aceleEk: 10,                         // acelesi olan ilk çayı alırsa
+  },
+  // KADRO: kim ne zaman açılır. gunden: hangi günden sonra gelir, mm: müritmetrenin hangi basamaklarında gelir ([en az, en çok], 0 Fırıldak - 4 Gönül Ehli; yoksa hep).
+  // Yeni kişi eklemek: buraya satır, sozler.js'ye sözleri, cizim/ içine resmi.
+  misafirler: { ruya: { gunden: 1 }, zengin: { gunden: 1 }, genc: { gunden: 1 }, teyze: { gunden: 2 }, postaci: { gunden: 2 }, balikci: { gunden: 4 }, ogretmen: { gunden: 6 }, mufettis: { gunden: 9 } },
+  esnaflar: { baharat: { ad: 'Baharatçı', gunden: 1 }, manav: { ad: 'Manav', gunden: 1 }, terzi: { ad: 'Terzi', gunden: 1 }, saat: { ad: 'Saatçi', gunden: 3 }, berber: { ad: 'Berber', gunden: 5 }, kasap: { ad: 'Kasap', gunden: 8 } },
+  adlar: { ruya: 'Rüyacı dede', zengin: 'Zengin bey', genc: 'Genç', teyze: 'Teyze', postaci: 'Postacı', balikci: 'Balıkçı', ogretmen: 'Öğretmen', mufettis: 'Müfettiş', kedi: 'Kedi' },
+  // ilk günlerin elle dizilmiş programı; liste bitince kadrodan sırayla seçilir
+  gelenler: [['ruya', 'zengin', 'genc'], ['teyze', 'postaci', 'ruya'], ['zengin', 'genc', 'teyze'], ['balikci', 'ruya', 'genc'], ['zengin', 'teyze', 'postaci'], ['ogretmen', 'genc', 'balikci'], ['ruya', 'ogretmen', 'zengin'],
+    ['teyze', 'balikci', 'postaci'], ['mufettis', 'zengin', 'ogretmen'], ['genc', 'ruya', 'teyze'], ['ogretmen', 'postaci', 'zengin'], ['mufettis', 'balikci', 'genc'], ['teyze', 'ruya', 'ogretmen'], ['zengin', 'mufettis', 'genc']],
+  // MÜRİTMETRE: 0-100 arası gizli sayı, ekranda yalnız ibre ve basamak adı görünür
+  mm: {
+    bas: 50, uc: .35,                                   // başlangıç; uçlara yaklaştıkça adımlar küçülür (uc: en küçük pay)
+    iyiCay: .25, rica: .2, selam: .8, israrVurus: -.2, kepenk: -2, // o anda oynatanlar
+    gece: 4.6, pay: { kazan: .9, fakir: 1, tamir: .35, cep: -2.2 },   // gece: bütün para tek yere giderse ibrenin oynayacağı pay
+    // esik: bu sayıdan başlar. zarf: zengin beyin zarfı, sabir: ısrar ederken esnafın sabrı kaç katı, ek: esnafın kendiliğinden eklediği, bahsis: her bahşişe ek
+    basamak: [
+      { ad: 'Fırıldak', esik: 0, zarf: 100, sabir: 1.25, ek: 0, bahsis: 0 },
+      { ad: 'Uyanık', esik: 20, zarf: 60, sabir: 1.12, ek: 0, bahsis: 0 },
+      { ad: 'Çırak', esik: 40, zarf: 0, sabir: 1, ek: 0, bahsis: 0 },
+      { ad: 'Mürit', esik: 60, zarf: 0, sabir: 1, ek: 10, bahsis: 0 },
+      { ad: 'Gönül Ehli', esik: 80, zarf: 0, sabir: 1, ek: 15, bahsis: 5 },
+    ],
+  },
+  ilkSiparis: [['tavsan', 2], ['demli', 3], ['acik', 1]],
+  carsi: {
+    hak: 3,                                             // günde kaç dükkâna uğranır (bisikletle bir fazla)
+    keseRica: 45, keseIsrar: 32, keseGun: 34, keseTaban: .3, // esnafın kasası: verdikçe incelir, her gün biraz dolar
+    guvenBas: 60,
+    ricaTaban: 14, ricaCarpan: .42, ricaGuven: 4,      // rica: taban + güven × çarpan
+    gonulden: 75, gonuldenEk: 15,                       // güven bu kadarsa kendiliğinden ekler
+    israrPara: 10, israrAra: .27,                       // basılı tutarken düşen para ve arası
+    sabirTaban: 1.3, sabirCarpan: .028,                 // sabır süresi: taban + güven × çarpan (sn)
+    israrGuven: 8, israrGuvenEk: 18, kepenkGuven: 34, kepenkGun: 1,
+    kapaliEsik: 26, calSans: .7, calGuven: 3, selamGuven: 14,
+  },
+  // YOLLAR: her pay kendi yolunu açar. [toplam para, ad, ne işe yarar]
+  yol: {
+    kazan: [[150, 'Büyük kepçe', 'Güzel çaya bahşiş +5 ₺'], [800, 'Mahalle sofrası', 'Her sabah kavanozda 25 ₺'], [2000, 'Taşan kazan', 'Esnaf sana daha çok güvenir']],
+    fakir: [[60, 'Ayakkabı', 'Genç daha çok bahşiş bırakır'], [600, 'Bisiklet', 'Günde bir dükkân fazla'], [1700, 'İmece', 'İnen kepenk ertesi gün açılır']],
+    tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır']],
+    cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar']],
+  },
+  sofra: { esik: 30, enCok: 8, satis: 5, tok: .6, ac: -.4, satMm: -.35 }, // dün kazana en az esik konduysa öğlen sofra kurulur
+  dilek: { para: 25 },
+  gece: {
+    tabak: 10,                                          // 10 ₺ = 1 tabak
+    tok: 60, bol: 120,                                  // kazan seviyeleri
+    koliYarim: 30, koli: 60,                            // yardım kolisi
+    dam: 100, boya: 450, cesme: 1200,                    // tamire toplam giden para
+    gosteris: [150, 800, 1700],                          // cebe toplam giden para: hırka ve perde, avize ve altın dam, tavus kuşu
+    tokGuven: 3, koliGuven: 3, gosterisGuven: 4,
+    zarf: [0, 60, 100],                                 // gösterişli dergâha zenginin bıraktığı zarf
+  },
+};
+if (typeof module !== 'undefined') module.exports = AYAR;

@@ -1,0 +1,150 @@
+import AVFoundation
+import SwiftUI
+import UIKit
+import WebKit
+
+@main
+struct MuritApp: App {
+    init() {
+        // Telefon sessizdeyken oyun da susar, arkada çalan müziği kesmez.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+    }
+    var body: some Scene {
+        WindowGroup {
+            OyunGorunumu()
+                .ignoresSafeArea()
+                .statusBarHidden(true)
+                .persistentSystemOverlays(.hidden)
+                .defersSystemGestures(on: .all)
+        }
+    }
+}
+
+/// Oyun dosyalarını uygulamanın içinden `murit://localhost/` adresiyle sunar.
+/// Böylece ses dosyaları ve kayıt, internet olmadan web sürümündeki gibi çalışır.
+final class DosyaSunucusu: NSObject, WKURLSchemeHandler {
+    private let turler = ["html": "text/html", "js": "text/javascript", "woff2": "font/woff2", "mp3": "audio/mpeg",
+                          "m4a": "audio/mp4", "wav": "audio/wav", "png": "image/png", "webp": "image/webp"]
+
+    func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+        guard let url = task.request.url, let kok = Bundle.main.resourceURL?.standardizedFileURL else { return }
+        let yol = url.path.isEmpty || url.path == "/" ? "index.html" : String(url.path.dropFirst())
+        let dosya = kok.appendingPathComponent(yol).standardizedFileURL
+        let tur = turler[dosya.pathExtension.lowercased()]
+        let veri = tur != nil && dosya.path.hasPrefix(kok.path + "/") ? try? Data(contentsOf: dosya) : nil
+        let basliklar = ["Content-Type": tur ?? "text/plain", "Content-Length": String(veri?.count ?? 0), "Cache-Control": "no-store"]
+        guard let yanit = HTTPURLResponse(url: url, statusCode: veri == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: basliklar) else { return }
+        task.didReceive(yanit)
+        task.didReceive(veri ?? Data())
+        task.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+}
+
+struct OyunGorunumu: UIViewRepresentable {
+    func makeCoordinator() -> Koordinator { Koordinator() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let ayar = WKWebViewConfiguration()
+        ayar.setURLSchemeHandler(DosyaSunucusu(), forURLScheme: "murit")
+        ayar.websiteDataStore = .default()
+        // Oyunun sesi dokunuş beklemeden açılabilsin.
+        ayar.mediaTypesRequiringUserActionForPlayback = []
+        ayar.allowsInlineMediaPlayback = true
+        #if DEBUG
+        ayar.userContentController.addUserScript(WKUserScript(
+            source: "window.hataListesi=[];addEventListener('error',e=>hataListesi.push(String(e.message)));addEventListener('unhandledrejection',e=>hataListesi.push(String(e.reason)));{const w=console.warn;console.warn=(...a)=>{hataListesi.push(a.join(' '));w(...a)}}",
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #endif
+        let web = WKWebView(frame: .zero, configuration: ayar)
+        web.navigationDelegate = context.coordinator
+        web.isOpaque = false
+        web.backgroundColor = UIColor(red: 0.973, green: 0.929, blue: 0.827, alpha: 1)
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.bounces = false
+        web.allowsLinkPreview = false
+        context.coordinator.web = web
+        context.coordinator.ac(web)
+        return web
+    }
+
+    func updateUIView(_ web: WKWebView, context: Context) {}
+
+    final class Koordinator: NSObject, WKNavigationDelegate {
+        weak var web: WKWebView?
+
+        override init() {
+            super.init()
+            let merkez = NotificationCenter.default
+            merkez.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.sesiUyandir() }
+            merkez.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] not in
+                guard let ham = not.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                      AVAudioSession.InterruptionType(rawValue: ham) == .ended else { return }
+                self?.sesiUyandir()
+            }
+        }
+
+        private func sesiUyandir() {
+            try? AVAudioSession.sharedInstance().setActive(true)
+            web?.evaluateJavaScript("typeof Ses!=='undefined'&&Ses.durum()&&Ses.uyan();0", completionHandler: nil)
+        }
+
+        func ac(_ web: WKWebView) {
+            guard let url = URL(string: "murit://localhost/index.html") else { return }
+            web.load(URLRequest(url: url))
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            #if DEBUG
+            dene(webView)
+            #endif
+        }
+
+        #if DEBUG
+        // Simülatör denemesi: SAHNE ortam değişkenindeki ekranı açar, kayıt, ses ve yazı tipini denetler, sonucu derleme kaydına yazar.
+        private func dene(_ webView: WKWebView) {
+            let sahne = ProcessInfo.processInfo.environment["SAHNE"] ?? "giris"
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+                let js = """
+                const once=localStorage.getItem('deneme');localStorage.setItem('deneme','1');
+                for(let i=0;i<60&&!(document.getElementById('acilis').hidden&&RES.oda22&&RES.e_kasap);i++)await new Promise(r=>setTimeout(r,250));
+                Ses.uyan();
+                if(sahne!=='giris'){
+                 S=yeniOyun();S.gun=9;S.para=190;S.mm=63;S.kazanDun=80;S.top={kazan:320,fakir:70,tamir:120,cep:20};
+                 if(sahne==='cay'){S.gelen=[{id:'ogretmen',renk:'tavsan',seker:1},{id:'mufettis',renk:'acik',seker:2,acele:1},{id:'teyze',renk:'demli',seker:0}];git(Cay)}
+                 else if(sahne==='sofra'){S.gelen=[{id:'ruya'}];ogleyeGec()}
+                 else if(sahne==='sokak')git(Sokak)
+                 else if(sahne==='carsi'){S.esnaf='kasap';git(Carsi)}
+                 else if(sahne==='kapi'){S.olay='mufettis';git(Kapi)}
+                 else if(sahne==='gece')git(Gece)
+                 else if(sahne==='sayfa'){S.haber=[['yeni:mufettis',SOZ.haber.yeni.mufettis],['kazan',SOZ.haber.tabak(8)]];git(Sayfa)}
+                 else if(sahne==='defter')Defter.ac(Sayfa);
+                }else{S=S||yeniOyun();Kayit.yaz()}
+                await new Promise(r=>setTimeout(r,2500));
+                let kare=0;const t0=performance.now();await new Promise(r=>{const f=()=>{kare++;performance.now()-t0<3000?requestAnimationFrame(f):r()};f()});
+                return JSON.stringify({sahne,en:innerWidth,boy:innerHeight,dpr:devicePixelRatio,H,ust:Math.round(sT),alt:Math.round(sB),kareSn:Math.round(kare/3),
+                 yaziTipi:document.fonts.check('40px "Laila Oyun"'),ses:Ses.durum(),resim:Object.keys(RES).length,
+                 kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
+                """
+                webView.callAsyncJavaScript(js, arguments: ["sahne": sahne], in: nil, in: .page) { sonuc in
+                    switch sonuc {
+                    case .success(let v): print("DENEME", v)
+                    case .failure(let e): print("DENEME HATA", e)
+                    }
+                    fflush(stdout)
+                }
+            }
+        }
+        #endif
+
+        // iOS belleği boşaltırsa oyun yeniden açılır, kayıt yerinde durur.
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { ac(webView) }
+
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            decisionHandler(navigationAction.request.url?.scheme == "murit" ? .allow : .cancel)
+        }
+    }
+}
