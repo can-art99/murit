@@ -50,7 +50,11 @@ if not sayi and ORNEK and (o := uygulama(ORNEK)):
     kisi = {t["id"] for g in call("GET", f"/apps/{o}/betaGroups", limit=50)["data"] if g["attributes"].get("isInternalGroup")
             for t in call("GET", f"/betaGroups/{g['id']}/betaTesters", limit=50)["data"]}
     if len(kisi) == 1:
-        call("POST", f"/betaGroups/{grup['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": kisi.pop()}]}); sayi = 1
+        # Apple bazen "Tester(s) cannot be assigned" der: hazırlık durmasın, kişi App Store Connect'ten elle eklenir
+        try:
+            call("POST", f"/betaGroups/{grup['id']}/relationships/betaTesters", {"data": [{"type": "betaTesters", "id": kisi.pop()}]}); sayi = 1
+        except SystemExit as e:
+            print("SONUC test kullanicisi: elle eklenecek,", e)
     else:
         print("SONUC test kullanicisi: elle secilecek, aday", len(kisi))
 print("SONUC gruptaki kisi:", sayi)
