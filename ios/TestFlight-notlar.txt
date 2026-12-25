@@ -1,4 +1,5 @@
 Yeni
+• Yeni uygulama ikonu: solda sade mürit, sağda kaftanlı mürit.
 • Zikirde çalgının sesi öne çıktı. Vurduğunda nefes geri çekiliyor. Bendir ve def telefon hoparlöründe de duyuluyor.
 • Gece kasasındaki dört yola yeni bölümler geldi: 12 yeni durak, sonrasında bitmeyen yıldızlar. Bir kısmı avluda da görünüyor.
 • Müritmetreye dokun: hangi kademedesin, sıradakine kaç puan var, her kademe neye yarıyor, ibreyi ne oynatıyor.
