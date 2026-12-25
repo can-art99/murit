@@ -256,7 +256,14 @@ const SOZ = {
   // geceleri kedinin gördükleri
   cep: ['kimse görmedi', 'kedi bakıyor', 'kedi hâlâ bakıyor', 'cebin dikişi attı'],
   // yeni günün haberleri
+  eskici: {
+    tanit: 'Eski demem, yaşanmış derim. Üç parça getirdim, birine dokun da sesini duy.',
+    gel: ['Bugünkü üç parça bunlar. Yarın başka.', 'Pazarlık olur. Sen yüksek söylersen kabul ederim.', 'Hepsi tek sahipliydi. Sahibi tekti, mal çoktu.', 'Bunu bir paşa kullanmış. Hangi paşa, sorma.', 'Al götür, pişman olursan ben de olmam.'],
+    aldi: ['Hayırlı olsun. Arkasına bakma, el sallıyor.', 'Gitti güzelim. Neyse, para da güzel.', 'İyi günlerde kullan. Kötü günde bana sat.', 'Sarmadım, gazete kalmadı. Haberleri okuyorsunuz ya.'],
+    altin: 'Bunu alan başını önüne eğemiyor, tesbihe bakıyor.', yok: ['Kasa yetmiyor. Beklerim, ben zaten hep beklerim.', 'Bu parayla sapını veririm.'], bitti: 'Hepsini aldın. Geriye bir ben kaldım, satılık değilim.',
+  },
   haber: {
+    eskici: 'Çarşıya bir eskici geldi. Her gün üç parça getirecekmiş.', altin: 'Altın tesbihi gören susuyor, arkasından konuşuyor.', mal: ad => `Eskiciden alınan parça konuşuluyor: ${ad}.`,
     damOldu: 'Usta geldi, dam artık damlamıyor.', damKotu: 'Damda ikinci bir delik açıldı.', boya: 'Dergâh boyandı. Kapının rengi konuşuluyor.', cesme: 'Avluya çeşme geldi. Kuşlar hemen öğrendi.',
     z1: 'Yeni hırkan hazır. Kapı da altın sarısı oldu.', z2: 'Avize takıldı. Damın sırtı güneşte parlıyor.', z3: 'Dama bir tavus kuşu kondu. Gitmeye niyeti yok.',
     tabak: n => `Kazan kaynadı, ${n} tabak yemek çıktı.`, bos: 'Kazan bugün boş.', koli: 'Kapılara koli bırakıldı.', ayakkabi: 'Gencin bir çift ayakkabısı oldu.',

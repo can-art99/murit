@@ -79,6 +79,11 @@ for _ in range(2):
     for i in range(7): g = R.normal(0, 1, n); q = np.fft.rfftfreq(n, 1 / SR); m = R.uniform(1300, 2100); g = np.fft.irfft(np.fft.rfft(g) * (np.exp(-((q - m) / 520) ** 2) + .4 * np.exp(-((q - 2.3 * m) / 700) ** 2)), n); o += g * np.sin(np.pi * np.clip(t * R.uniform(.9, 1.15), 0, 1) ** 1.5) ** 1.6
     koy('al', kirp(o), .7, 48)
 
+# halile ve def zilleri: birbirine oransız kısmi titreşimlerden pirinç zil
+n = int(1.9 * SR); t = np.arange(n) / SR; o = np.zeros(n)
+for i in range(70): f = 380 * 24 ** R.uniform(0, 1); o += np.sin(2 * np.pi * f * t + R.uniform(0, 6)) * np.exp(-t / (.75 * (900 / f) ** .45)) * R.uniform(.3, 1) * min(1, f / 1500)
+h = suz(R.normal(0, 1, n), 3500, 11000) * np.exp(-t / .16); koy('zil', kirp((o / np.abs(o).max() + .3 * h / np.abs(h).max()) * np.clip(t / .002, 0, 1)), .7, 56)
+
 J = {}; top = 0
 for ad, l in CIK.items():
     for x, kb in l:

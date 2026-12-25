@@ -47,7 +47,7 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Murit.app"
           mkdir -p ekran
           # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
-          for s in giris giris cay sofra sokak carsi kapi aksam zikir sohbet gece sayfa defter ayarlar basarim; do
+          for s in giris giris cay sofra sokak carsi kapi dukkan aksam zikir sohbet gece sayfa defter ayarlar basarim; do
             cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
             SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
             for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
@@ -57,7 +57,7 @@ jobs:
           grep -q '"oncekiAcilis":"1"' "$RUNNER_TEMP/giris.txt"
           # Çentik payı okunmalı, yoksa üst yazılar kameranın altında kalır
           ! grep -q '"ust":0' "$RUNNER_TEMP/giris.txt"
-          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,cay,sofra,sokak,carsi,kapi,aksam,zikir,sohbet,gece,sayfa,defter,ayarlar,basarim}.txt | grep .
+          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,cay,sofra,sokak,carsi,kapi,dukkan,aksam,zikir,sohbet,gece,sayfa,defter,ayarlar,basarim}.txt | grep .
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -3,9 +3,9 @@ import base64, io, json, os, sys
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); oku = lambda p: open(os.path.join(K, p), encoding='utf8').read()
-KISI, HAL = ['simitci', 'sofor', 'pehlivan', 'bekci', 'hemsire'], ['', 'kirp', 'mutlu', 'ters']; OX, OY, EN, BOY = 210, 660, 420, 680
+KISI, HAL = ['simitci', 'sofor', 'pehlivan', 'bekci', 'hemsire', 'eskici'], ['', 'kirp', 'mutlu', 'ters']; OX, OY, EN, BOY = 210, 660, 420, 680
 html = '<meta charset=utf8><script>' + oku('kalem.js') + '\n' + oku('cizim/yeni-kisiler.js') + '\n' + oku('cizim/yeni-kisiler2.js') + '''
-async function al_(ad,m){await document.fonts.ready;const t=document.createElement('canvas');t.width=%d*2;t.height=%d*2;g=t.getContext('2d');g.scale(2,2);g.translate(%d,%d);({simitci,sofor,pehlivan,bekci,hemsire})[ad](m);return t.toDataURL('image/png').split(',')[1]}</script>''' % (EN, BOY, OX, OY)
+async function al_(ad,m){await document.fonts.ready;const t=document.createElement('canvas');t.width=%d*2;t.height=%d*2;g=t.getContext('2d');g.scale(2,2);g.translate(%d,%d);({simitci,sofor,pehlivan,bekci,hemsire,eskici})[ad](m);return t.toDataURL('image/png').split(',')[1]}</script>''' % (EN, BOY, OX, OY)
 R = {}
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox']); s = b.new_page(); s.on('pageerror', lambda e: sys.exit(str(e))); s.set_content(html)

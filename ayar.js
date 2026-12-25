@@ -60,6 +60,14 @@ const AYAR = {
     zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
     sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
   },
+  // ESKİCİ: her gün üç parça getirir. f: fiyat, gun: en erken gün, mm: alınca müritmetreye (gösterişli olan düşürür)
+  dukkan: { gunden: 2, mal: [
+    { id: 'kudum', tur: 'calgi', ad: 'Kudüm', f: 220, t: 'Uzun taneyi erken bıraksan da sayılır' }, { id: 'zilli', tur: 'calgi', ad: 'Zilli def', f: 160, t: 'Üst üste sekiz vuruş müritmetreyi iter' }, { id: 'halile', tur: 'calgi', ad: 'Halile', f: 280, gun: 4, t: 'Zikirde bir kez vur, uyum toplansın' },
+    { id: 'hicaz', tur: 'makam', ad: 'Hicaz makamı', f: 180, t: 'Rebapla, ağır ağır. Tutturmak kolay' }, { id: 'rast', tur: 'makam', ad: 'Rast makamı', f: 140, t: 'Tamburla, neşeli. Esnafın güveni artar' }, { id: 'segah', tur: 'makam', ad: 'Segâh makamı', f: 240, gun: 4, t: 'Kanunla, hızlı. Halka daha çok büyür' },
+    { id: 'zeytin', tur: 'tesbih', ad: 'Zeytin tesbih', f: 60, t: 'Zeytin çekirdeğinden, sade' }, { id: 'kehribar', tur: 'tesbih', ad: 'Kehribar tesbih', f: 120, t: 'Taneler bal rengi parlar' }, { id: 'oltu', tur: 'tesbih', ad: 'Oltu tesbih', f: 150, t: 'Simsiyah, gümüş işlemeli' }, { id: 'altin', tur: 'tesbih', ad: 'Altın tesbih', f: 400, gun: 5, mm: -6, t: 'Göz alır ama müritmetreyi indirir' },
+    { id: 'tasma', tur: 'kedi', ad: 'Çıngıraklı tasma', f: 50, t: 'Kedi gelince haber verir' }, { id: 'minder', tur: 'kedi', ad: 'Kedi minderi', f: 80, t: 'Halkada kendi yeri olur' }, { id: 'takke', tur: 'kedi', ad: 'Kedi takkesi', f: 70, t: 'Takar mı, ona kalmış' }] },
+  // zikirde ne değişir. tempo: büyükse yavaş, iyi/uz: vuruş payı (sn), tut/son: uzun taneyi erken bırakma payı
+  zikirEtki: { temel: { tempo: 1, iyi: .115, uz: .27, tut: .6, son: .3, buyu: 0, mm: 1, guven: 1, seri: 0 }, kudum: { tut: .85, son: .8 }, zilli: { seri: .12 }, hicaz: { tempo: 1.12, iyi: .14, uz: .29 }, rast: { guven: 1.8 }, segah: { tempo: .9, buyu: 1 }, altin: { mm: .6 } },
   gece: {
     tabak: 10,                                          // 10 ₺ = 1 tabak
     tok: 60, bol: 120,                                  // kazan seviyeleri
