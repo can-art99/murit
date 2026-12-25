@@ -1,16 +1,9 @@
-Yeni: öğle sofrası
-• Tabaklar tezgâha boş diziliyor. Kepçeyi kazana daldır, tabaklara dök. Bir kepçe iki tabak doldurur.
-• Bütün tabaklar dolunca eskisi gibi misafire dokunup dağıtırsın.
-• Parmağını kaldırmadan ya da tek tek dokunarak doldurabilirsin.
-
-Önceki sürümden
-• Titreşim: çayda, parada, kepenkte ve zikirde bendire her vuruşta.
-• Ayarlar: sağ üstteki dişli. Ses, müzik ve titreşim ayrı ayrı açılıp kapanır, oyun o sırada durur.
-• 15 başarım: dişliden ya da defterden bakılır, oyuna baştan başlayınca silinmez.
-• Akşam ekranları hızlandı (önceki sürümde zikir takılıyordu).
-• Akşam vakti: zikir halkası, sohbet ve büyüyen topluluk.
+Yeni
+• Akşam halkasında artık yalnızca erkekler oturuyor.
+• Halka her akşam müritmetreye göre değişiyor: iyi gidersen kalabalıklaşır, ibre düşerse seyrelir.
+• Kalabalık arka sıralara doğru büyüyor. 50 kişide yeni ödül: kalabalık avlu.
 
 Lütfen dene
-• Kepçe parmağını rahat takip ediyor mu, tabağı tutturmak kolay mı?
-• Bir kepçenin iki tabak doldurması sana uygun mu?
-• Daldırma ve dökme sesi ile titreşim yerinde mi?
+• Halka günden güne doğru hızda mı büyüyor?
+• Kalabalıkken zikir akıcı mı?
+• Titreşim zikirde vuruşla aynı anda mı geliyor?

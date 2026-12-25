@@ -55,7 +55,8 @@ const AYAR = {
   // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
   halka: {
     gunden: 2, bas: 5, esnafGuven: 58,
-    durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir']],
+    gunluk: [-2, -1, 1, 2, 2],                               // her akşam kendiliğinden gelen kişi, müritmetre basamağına göre (Fırıldak … Gönül Ehli)
+    durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir'], [50, 'Kalabalık avlu', 'her sabah kavanoza 30 ₺ daha']],
     zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
     sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
   },

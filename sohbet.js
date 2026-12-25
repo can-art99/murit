@@ -4,7 +4,7 @@ const SOHBET = [
     { tip: 'icten', y: 'Benim ilk çayımı anlat', t: 'Ben çayı üç sene açık yaptım, herkes sustu içti. Dördüncü sene biri “oldu” dedi. Sen daha ikinci demliktesin.' },
     { tip: 'guldur', y: 'Semaverden örnek ver', t: 'Bizim semaver de her sabah “olmuyor” diye söylenir, öğlene kaynar. Kimse ona istifa et demiyor.' },
     { tip: 'ovun', y: 'Ben ilk seferde yaptım', t: 'Ben neye elimi attıysam ilk seferde oldu. Nasıl oldu, ben de kendime hayran kaldım.' }] },
-  { kim: 'teyze', s: 'Komşuyla küsüz evladım. İlk adımı kim atsın?', c: [
+  { kim: 'manav', s: 'Karşı dükkânla küsüz. İlk adımı kim atsın?', c: [
     { tip: 'icten', y: 'Bir tabak börek götür', t: 'Küslük iki kişiyle olur, barışmak bir kişiyle başlar. Bir tabak börek götür, gerisini börek anlatır.' },
     { tip: 'guldur', y: 'Kedi araya girsin', t: 'Bizim kedi iki evden de yemek yiyor, kimseyle küs değil. Demek ki sır, böreğe yakın oturmakta.' },
     { tip: 'ovun', y: 'Bana küsen olmadı', t: 'Bana küsen olmadı. Olduysa da haberim yok, çünkü o sırada ben konuşuyordum.' }] },
@@ -20,9 +20,9 @@ const SOHBET = [
     { tip: 'icten', y: 'Bırak, bilmesinler', t: 'Kimse bilmiyorsa tam olmuş demektir. Gizlice bırakılan ekmek de doyuruyor, üstelik boğaza dizilmiyor.' },
     { tip: 'guldur', y: 'Kedi biliyor', t: 'Kedi biliyor ama kimseye söylemiyor. Ağzı sıkıdır, kuyruğu biraz konuşkan.' },
     { tip: 'ovun', y: 'Pankart asalım', t: 'Bir pankart asalım, altına ben de imza atayım. Harfler büyük olsun, uzaktan da görünsün.' }] },
-  { kim: 'ogretmen', s: 'Öğrenci sorunca “bilmiyorum” diyemiyorum.', c: [
-    { tip: 'icten', y: 'Bir kere de, bak', t: 'Bir kere “bilmiyorum, beraber bakalım” de. Bütün sınıf aramaya başlar, en güzel ders o gün olur.' },
-    { tip: 'guldur', y: 'Tavana bak', t: 'Tavana bakıp “güzel soru” de, zil çalana kadar da bak. Ben bizim damdaki delikle idare ediyorum.' },
+  { kim: 'saat', s: 'Çırağım sorunca “bilmiyorum” diyemiyorum.', c: [
+    { tip: 'icten', y: 'Bir kere de, bak', t: 'Bir kere “bilmiyorum, beraber bakalım” de. Bütün dükkân aramaya başlar, çırak en çok o gün öğrenir.' },
+    { tip: 'guldur', y: 'Tavana bak', t: 'Tavana bakıp “güzel soru” de, saatler çalana kadar da bak. Ben bizim damdaki delikle idare ediyorum.' },
     { tip: 'ovun', y: 'Ben hepsini bilirim', t: 'Bana sorsunlar. Nehirleri bilirim, dağları bilirim, bilmediğimi de çok inandırıcı söylerim.' }] },
   { kim: 'mufettis', s: 'Kırk yıl kusur aradım. Artık evde de arıyorum.', c: [
     { tip: 'icten', y: 'Bir de güzeli yaz', t: 'Defterin arka sayfasını çevir, her gün bir güzel şey yaz. İlk hafta zorlanırsın, sonra sayfa yetmez.' },
@@ -32,7 +32,7 @@ const SOHBET = [
     { tip: 'icten', y: 'Üç iyi şey say', t: 'Yatmadan o günün üç iyi şeyini say, kepenk öyle iner. Ben daha hiç beşinciye varamadım.' },
     { tip: 'guldur', y: 'Deve say', t: 'Koyun sayma, sen deve say. Deve yavaş geçer, o gelene kadar uyursun.' },
     { tip: 'ovun', y: 'Beni dinle, uyursun', t: 'Beni dinleyen uyur, kırk kişide denedim. Derinliğimden yani, yanlış anlaşılmasın.' }] },
-  { kim: 'teyze', s: 'Torun hep telefona bakıyor, bana bakmıyor.', c: [
+  { kim: 'baharat', s: 'Torun hep telefona bakıyor, bana bakmıyor.', c: [
     { tip: 'icten', y: 'Yanına otur, sor', t: 'Yanına otur, “bana da göster” de. İki gün o anlatır, üçüncü gün sıra sana gelir.' },
     { tip: 'guldur', y: 'Yan odadan ara', t: 'Yan odadan ara, hemen açar. “Sofra hazır” de, kapat. Bak nasıl geliyor.' },
     { tip: 'ovun', y: 'Bana herkes bakar', t: 'Ben odaya girince bütün telefonlar kapanır. Elektrik de kesiliyor ama bence benden.' }] },
@@ -52,9 +52,9 @@ const SOHBET = [
     { tip: 'icten', y: 'Ben de yıkadım', t: 'Bu ocakta herkes bardaktan başladı. Temiz bardağı fark eden, bir gün seni de fark eder.' },
     { tip: 'guldur', y: 'Bardaklar seni konuşuyor', t: 'Bardaklar raftan seni konuşuyor, “eli hafif” diyorlar. Tabaklar biraz kıskanıyor.' },
     { tip: 'ovun', y: 'Ben hiç yıkamadım', t: 'Ben hiç bardak yıkamadım, bardaklar kendi temizlendi. Saygıdan herhâlde.' }] },
-  { kim: 'ogretmen', s: 'Sınıfta en sessiz çocuğu nasıl konuştursam?', c: [
+  { kim: 'berber', s: 'Yeni çırak hiç konuşmuyor. Nasıl konuştursam?', c: [
     { tip: 'icten', y: 'Önce sen sus', t: 'Yanına otur, bir şey sorma. Sessizlik ikinizin olunca ilk sözü o söyler.' },
     { tip: 'guldur', y: 'Buraya getir', t: 'Buraya getir, rüyacı dedenin yanına otursun. Araya girip susturmak için mecbur konuşur.' },
-    { tip: 'ovun', y: 'Beni dinletsen yeter', t: 'Bana bir ders ver, ben konuşayım. Çocuk konuşmaz ama en azından susmanın sebebi olur.' }] },
+    { tip: 'ovun', y: 'Beni dinletsen yeter', t: 'Bana yarım saat ver, ben konuşayım. Çırak konuşmaz ama en azından susmanın sebebi olur.' }] },
 ];
 if (typeof module !== 'undefined') module.exports = SOHBET;
