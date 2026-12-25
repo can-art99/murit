@@ -56,5 +56,37 @@ const SOHBET = [
     { tip: 'icten', y: 'Önce sen sus', t: 'Yanına otur, bir şey sorma. Sessizlik ikinizin olunca ilk sözü o söyler.' },
     { tip: 'guldur', y: 'Buraya getir', t: 'Buraya getir, rüyacı dedenin yanına otursun. Araya girip susturmak için mecbur konuşur.' },
     { tip: 'ovun', y: 'Beni dinletsen yeter', t: 'Bana yarım saat ver, ben konuşayım. Çırak konuşmaz ama en azından susmanın sebebi olur.' }] },
+  { kim: 'simitci', s: 'Akşama simit kalınca üzülüyorum. Ne yapsam?', c: [
+    { tip: 'icten', y: 'Kapıya as, alan alsın', t: 'Bir torbaya koy, kapıya as. Akşam kimin aldığını sorma, sabah torba boşsa kârdasın.' },
+    { tip: 'guldur', y: 'Serçelere bilet kes', t: 'Serçelere bilet kes. Yirmi serçe her gün geliyor, kapalı gişe oynuyorsun.' },
+    { tip: 'ovun', y: 'Bende hiç kalmaz', t: 'Ben satsam kalmazdı. Bir kere simit tuttum, fotoğrafımı çektiler. Çeken bendim.' }] },
+  { kim: 'simitci', s: 'Sabah dörtte kalkıyorum, kimse görmüyor.', c: [
+    { tip: 'icten', y: 'Kokuyu herkes duyuyor', t: 'Görmüyoruz ama sokak o kokuyla uyanıyor. Bazı işin imzası görünmez, buharı görünür.' },
+    { tip: 'guldur', y: 'Horoz görüyor', t: 'Horoz görüyor, hatta kıskanıyor. Senden sonra ötünce işi yardımcı kadroda kalmış.' },
+    { tip: 'ovun', y: 'Ben üçte kalkarım', t: 'Ben üçte kalkarım. Sonra yatarım ama kalkmış sayılırım.' }] },
+  { kim: 'sofor', s: 'Trafikte hemen kızıyorum. Nasıl geçer?', c: [
+    { tip: 'icten', y: 'Bir yol ver, bak', t: 'Yarın bir kişiye yol ver, el sallasın. O el akşama kadar seni idare eder.' },
+    { tip: 'guldur', y: 'Kornayı değiştir', t: 'Kornanı kuş sesi yap. Kızdıkça bahar gelir, karşıdaki de camı açıp dinler.' },
+    { tip: 'ovun', y: 'Bana yol verirler', t: 'Bana herkes yol verir. Yaya olduğum için olabilir ama ben saygı diyorum.' }] },
+  { kim: 'sofor', s: 'Bütün gün aynı yol. Hiçbir yere varmıyorum.', c: [
+    { tip: 'icten', y: 'Yolcular varıyor', t: 'Sen aynı yoldasın ama her gün yüz kişi senin sayende bir yere varıyor. Varmak bölüşülünce çoğalır.' },
+    { tip: 'guldur', y: 'Bir gün ters git', t: 'Bir gün hattı tersten git. Aynı yol ama manzara şaşırır.' },
+    { tip: 'ovun', y: 'Ben çoktan vardım', t: 'Ben çoktan vardım, sizi bekliyorum. Beklerken de kendimi izliyorum, sıkılmıyorum.' }] },
+  { kim: 'pehlivan', s: 'Herkes benden güçlü olmamı bekliyor. Yoruldum.', c: [
+    { tip: 'icten', y: 'Bugün sen otur', t: 'Güçlü olan da oturur. Bugün minder senin, çayı da ben taşırım.' },
+    { tip: 'guldur', y: 'Kavanozu açama', t: 'Turşu kavanozunu bir kere açama. Bütün mahalle rahatlar, sen de turşudan kurtulursun.' },
+    { tip: 'ovun', y: 'Ben hiç yorulmam', t: 'Ben yorulmam. Semaveri tek elle kaldırdım, boştu ama kimse sormadı.' }] },
+  { kim: 'pehlivan', s: 'Yenilince iki gün evden çıkmıyorum.', c: [
+    { tip: 'icten', y: 'Yeneni çaya çağır', t: 'Seni yeneni çaya çağır. Sırtın yere geldiyse gökyüzünü de bir tek sen gördün, onu anlat.' },
+    { tip: 'guldur', y: 'Minder yendi de', t: '“Rakip değil, minder yendi” de. Minder itiraz etmez, üstünde oturuyoruz.' },
+    { tip: 'ovun', y: 'Ben yenilmedim', t: 'Ben hiç yenilmedim. Hiç güreşmedim de. İkisi birbirini çok iyi tutuyor.' }] },
+  { kim: 'bekci', s: 'Gece sokakta tek başımayım. İnsan kendi sesinden sıkılıyor.', c: [
+    { tip: 'icten', y: 'Işık yanan eve bak', t: 'Işığı yanan pencerelere bak. Hepsi sen dışarıdasın diye rahat. Yarın gece termosu ben getiririm.' },
+    { tip: 'guldur', y: 'Düdüğe cevap ver', t: 'Düdüğü çal, köşeyi dön, kendine cevap ver. İki bekçi var sanırlar, maaşı da sorarsın.' },
+    { tip: 'ovun', y: 'Ben sesimi severim', t: 'Ben kendi sesimden hiç sıkılmam. Bakın kırk dakikadır konuşuyorum, bana kısa geldi.' }] },
+  { kim: 'bekci', s: 'Kırk yıldır bekliyorum, hiçbir şey olmadı.', c: [
+    { tip: 'icten', y: 'Olmaması senin işin', t: 'Olmayan şeyin alkışı olmaz ama değeri olur. Kırk yıl rahat uyuyan bir mahalle senin eserin.' },
+    { tip: 'guldur', y: 'Kedi bir şey yaptı', t: 'Oldu ya, kedi balıkçıdan hamsi çaldı. Dosya hâlâ açık, şüpheli de kucağında uyuyor.' },
+    { tip: 'ovun', y: 'Benden korktular', t: 'Olmaz tabii, ben buradaydım. Hırsızlar beni duyup başka mahalleye ev bile almış.' }] },
 ];
 if (typeof module !== 'undefined') module.exports = SOHBET;

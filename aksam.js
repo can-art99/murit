@@ -3,8 +3,8 @@
 const HR = AYAR.halka;
 // oturulan yerler, geliş sırasıyla: x, zeminden yükseklik, boy
 const YER = [[540, -268, .70], [346, -246, .73], [734, -246, .73], [168, -166, .82], [912, -166, .82], [62, -18, .95], [1018, -18, .95], [440, -338, .62], [640, -338, .62]];
-const DIZ = { ruya: ['#8a5cb8', '#5f3a8c'], genc: ['#2ba39c', '#1b7470'], teyze: ['#5aa845', '#3b7a30'], postaci: ['#3a66cc', '#26458f'], balikci: ['#f2b52c', '#bb8315'], zengin: ['#e4472c', '#a62a22'], ogretmen: ['#e8622c', '#b43f1c'], mufettis: ['#dcb987', '#a98352'], baharat: ['#d9737b', '#a84a58'], manav: ['#3f9a58', '#28693b'], terzi: ['#f0a52c', '#b57614'], saat: ['#8a2f4c', '#5e1d33'], berber: ['#26a69f', '#17696f'], kasap: ['#a3203a', '#701330'] };
-const HANIM = ['teyze', 'ogretmen', 'terzi']; // akşam halkasında oturmayanlar; çayda, sofrada ve çarşıda varlar
+const DIZ = { ruya: ['#8a5cb8', '#5f3a8c'], genc: ['#2ba39c', '#1b7470'], teyze: ['#5aa845', '#3b7a30'], postaci: ['#3a66cc', '#26458f'], balikci: ['#f2b52c', '#bb8315'], zengin: ['#e4472c', '#a62a22'], ogretmen: ['#e8622c', '#b43f1c'], mufettis: ['#dcb987', '#a98352'], simitci: ['#2b6cb8', '#1a4684'], sofor: ['#54607e', '#363f58'], pehlivan: ['#a3203a', '#6f1228'], bekci: ['#7a5a34', '#4f3719'], baharat: ['#d9737b', '#a84a58'], manav: ['#3f9a58', '#28693b'], terzi: ['#f0a52c', '#b57614'], saat: ['#8a2f4c', '#5e1d33'], berber: ['#26a69f', '#17696f'], kasap: ['#a3203a', '#701330'] };
+const HANIM = ['teyze', 'ogretmen', 'terzi', 'hemsire']; // akşam halkasında oturmayanlar; çayda, sofrada ve çarşıda varlar
 const halkaDurak = () => HR.durak.filter(d => S.halka >= d[0]).length;
 function halkaKisi() { // bugün gelenler: rüyacı dede başta, sonra misafirler ve güveni yüksek esnaf
   const m = acik(AYAR.misafirler).filter(k => k !== 'ruya' && !HANIM.includes(k)), e = Object.keys(AYAR.esnaflar).filter(k => !HANIM.includes(k) && S.gun >= AYAR.esnaflar[k].gunden && !(S.kapali[k] > 0) && S.guven[k] >= HR.esnafGuven);
@@ -33,7 +33,7 @@ function haliCiz(P1) { // ortadaki halı
   c.translate(540, P1 - 128); c.scale(1, .33); c.fillStyle = '#f9dd7d'; for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * .5236); c.beginPath(); c.moveTo(0, -330); c.quadraticCurveTo(44, -270, 0, -210); c.quadraticCurveTo(-44, -270, 0, -330); c.fill(); c.restore(); } c.restore();
 }
 // arka sıralar: [sıradaki kişi, x aralığı, zeminden yükseklik, boy, renk]; öndeki dolunca arkadaki dolar
-const SIRA = [[12, 92, -372, .5, '#35266e'], [12, 90, -478, .44, '#2b2162'], [12, 86, -572, .38, '#231c56']], GOLGE = ['zengin', 'genc', 'balikci', 'postaci', 'ruya'];
+const SIRA = [[12, 92, -372, .5, '#35266e'], [12, 90, -478, .44, '#2b2162'], [12, 86, -572, .38, '#231c56']], GOLGE = ['zengin', 'bekci', 'balikci', 'pehlivan', 'ruya'];
 function halkaGunluk() { // günde bir: müritmetre iyiyse halka kendiliğinden büyür, kötüyse seyrelir
   if (S.halkaGun === S.gun) return 0; const ilk = !S.halkaGun && S.gun <= HR.gunden; S.halkaGun = S.gun; if (ilk) return 0; const o = S.halka; S.halka = kisit(o + HR.gunluk[basamakNo(S.mm)], 3, 99); return S.halka - o;
 }
@@ -109,8 +109,9 @@ const Zikir = {
   kacir(n) { n.d = 'kacti'; this.kacti++; this.seri = 0; this.uyum = Math.max(0, this.uyum - .09); const k = sec(this.kisi); k.yuz = 'ters'; k.kt = .8; },
   yuru(dt) {
     this.zip *= Math.pow(.0006, dt); this.dalga = this.dalga.filter(d => (d.t += dt * 2.4) < 1); for (const k of this.kisi) if (k.kt > 0 && (k.kt -= dt) <= 0) k.yuz = 'kirp'; this.isik += ((this.asama === 'cal' ? this.uyum : .7) - this.isik) * Math.min(1, dt * 2);
-    if (this.asama === 'cal') { // saat sesten gelir; ses yoksa kareden
-      const s = Ses.saat(); if (s !== null) { this.don = 0; if (this.s0 === null) this.s0 = s - this.t; const e = s - this.s0 - this.t - dt; this.t += dt + (Math.abs(e) > .09 ? e : e * .12); } else if (this.s0 !== null && (this.don += dt) < 1.5); else { this.s0 = null; this.t += dt; }
+    if (this.asama === 'cal') { // saat sesten düzeltilir; ses durursa kareden sürer
+      const s = Ses.saat(), yeni = s !== this.sonS; this.sonS = s; if (s === null) this.s0 = null; else if (this.s0 === null) this.s0 = s - this.t - dt;
+      const e = s === null || !yeni ? 0 : s - this.s0 - this.t - dt; if (Math.abs(e) > .3) this.s0 += e; this.t += dt + (Math.abs(e) > .3 ? 0 : kisit(e * .15, -dt * .5, dt * .5)); // ses saati takılsa da taneler durmaz, geri de gitmez
       while (this.pi < this.vurus.length && this.vurus[this.pi].t < this.t + .28) { const v = this.vurus[this.pi++], g = v.t - this.t; Ses.bendirPlan(g, v.dum, v.t < 0 ? .55 : .3); if (v.t >= 0 && v.dum) Ses.neyPlan(g, v.bt, this.pi, .55 + .45 * this.uyum); }
       for (const n of this.tane) { if (n.d) continue; if (n.t < this.t - .27) this.kacir(n); else break; } const n = this.tut; if (n && this.t >= n.t + n.u) { this.tut = null; this.say(n, n.iyi); }
       if ((this.yeniT -= dt) < 0) { this.yeniT = 5.5; if (this.uyum > .72 && this.kisi.length < Math.min(YER.length, this.l.length)) { const k = { id: this.l[this.kisi.length], yuz: 'mutlu', kt: 2, gir: 0, faz: rs(-1, 1) }; this.kisi.push(k); canlan(.8, t => k.gir = t); Ses.kapi(); } else if (this.uyum < .3) { const u = sec(this.kisi); u.uyku = 1; } } if (this.uyum > .6) this.kisi.forEach(k => k.uyku = 0);

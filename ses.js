@@ -18,7 +18,7 @@ const Ses = (() => {
   function ton(f, t, tepe, at, sus, o = {}) { const v = A.createOscillator(), g = zarf(t, tepe, at, sus); v.type = o.tip || 'sine'; v.frequency.setValueAtTime(f, t); if (o.f2) v.frequency.exponentialRampToValueAtTime(o.f2, t + (o.kay || sus)); v.connect(g); cik(g, o.y); v.start(t); v.stop(t + at + sus + .05); }
   function hisir(t, sure, f, q, tepe, o = {}) { const s = A.createBufferSource(), b = A.createBiquadFilter(), g = zarf(t, tepe, o.at || .005, sure); s.buffer = gur; s.loop = true; b.type = o.tip || 'bandpass'; b.frequency.setValueAtTime(f, t); if (o.f2) b.frequency.exponentialRampToValueAtTime(o.f2, t + sure); b.Q.value = q; s.connect(b); b.connect(g); cik(g, o.y ?? .15); s.start(t, Math.random()); s.stop(t + sure + (o.at || 0) + .05); }
   const sim = () => A.currentTime + .005;
-  const var_ = () => A && !kapali;
+  const var_ = () => A && !kapali && !donuk; let donuk = false, nbS = -1, nbT = 0, tazele = 0;
   const S = {
     dokun() { if (!var_()) return; const t = sim(); ton(320, t, .12, .002, .07, { f2: 180 }); hisir(t, .03, 1400, 1, .05); },
     // --- çay ---
@@ -58,7 +58,13 @@ const Ses = (() => {
   // --- akşam: bendir, topluluğun mırıltısı, ney. gec: şu andan kaç saniye sonra duyulsun ---
   let sonNefes = null;
   const gecikme = () => Math.min(.3, A.outputLatency || A.baseLatency || 0);
-  S.saat = () => A && A.state === 'running' ? A.currentTime - gecikme() : null; // duyulan sesin saati
+  S.saat = () => A && A.state === 'running' && !donuk ? A.currentTime - gecikme() : null; // duyulan sesin saati
+  // iPhone bazen "çalıyor" deyip ses saatini durdurur (bildirim, kulaklık, arama). Her karede bakılır, durduysa ses yeniden uyandırılır.
+  S.nabiz = () => {
+    if (!A) return; const p = performance.now(); if (A.state !== 'running') { if (nbS >= 0 && p > tazele) { tazele = p + 1500; A.resume().catch(() => {}); } nbT = p; donuk = false; return; }
+    if (A.currentTime !== nbS) { nbS = A.currentTime; nbT = p; if (donuk) { donuk = false; S.sahne(sahne); } return; }
+    if (p - nbT > 200) { if (!donuk) { donuk = true; dok = null; } if (p - nbT > 900 && p > tazele) { tazele = p + 3000; A.suspend().then(() => A.resume()).catch(() => {}); } }
+  };
   const ileri = g => Math.max(A.currentTime + .003, A.currentTime + g - gecikme());
   S.bendir = (dum, k = 1) => { if (!var_()) return; const t = A.currentTime + .002; bendir(t, dum, dum ? 2.5 * k : 2.2 * k); if (dum) { ton(208, t, .17 * k, .002, .16, { f2: 150, y: .5 }); for (let i = 0; i < 3; i++) hisir(t + .012 + i * .014, .03, 5200, 2.4, .018 * k); } };
   S.bendirPlan = (g, dum, k) => { if (var_()) bendir(ileri(g), dum, k * (dum ? 1 : 1.5)); };
@@ -92,7 +98,7 @@ const Ses = (() => {
   }
   return Object.assign(S, {
     ezgi, kur,
-    uyan() { try { if (!A) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; kur(new C()); S.sahne(sahne); } if (A.state !== 'running') A.resume().catch(() => {}); } catch (e) {} },
+    uyan() { try { if (A && donuk && performance.now() - nbT > 2500) { A.close().catch(() => {}); A = null; dok = null; sonNefes = null; donuk = false; nbS = -1; } if (!A) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; kur(new C()); S.sahne(sahne); } if (A.state !== 'running') A.resume().catch(() => {}); } catch (e) {} },
     sustur(k) { kapali = k; if (k) S.dokBit(); if (ana) ana.gain.setTargetAtTime(k ? 0 : 1.9, A.currentTime, .03); }, sessiz: () => kapali,
     muzik(k) { mzVar = k; if (A) { for (const g of [mz, mzY]) g.gain.setTargetAtTime(k ? 1 : 0, A.currentTime, .06); if (k) S.sahne(sahne); } }, muzikVar: () => mzVar,
     durum: () => A && A.state, uyut() { S.dokBit(); if (A && A.state === 'running') A.suspend().catch(() => {}); },

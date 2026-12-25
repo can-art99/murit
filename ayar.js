@@ -11,12 +11,12 @@ const AYAR = {
   },
   // KADRO: kim ne zaman açılır. gunden: hangi günden sonra gelir, mm: müritmetrenin hangi basamaklarında gelir ([en az, en çok], 0 Fırıldak - 4 Gönül Ehli; yoksa hep).
   // Yeni kişi eklemek: buraya satır, sozler.js'ye sözleri, cizim/ içine resmi.
-  misafirler: { ruya: { gunden: 1 }, zengin: { gunden: 1 }, genc: { gunden: 1 }, teyze: { gunden: 2 }, postaci: { gunden: 2 }, balikci: { gunden: 4 }, ogretmen: { gunden: 6 }, mufettis: { gunden: 9 } },
+  misafirler: { ruya: { gunden: 1 }, zengin: { gunden: 1 }, genc: { gunden: 1 }, teyze: { gunden: 2 }, postaci: { gunden: 2 }, balikci: { gunden: 4 }, ogretmen: { gunden: 6 }, mufettis: { gunden: 9 }, simitci: { gunden: 3 }, sofor: { gunden: 4 }, hemsire: { gunden: 5 }, pehlivan: { gunden: 7 }, bekci: { gunden: 8 } },
   esnaflar: { baharat: { ad: 'Baharatçı', gunden: 1 }, manav: { ad: 'Manav', gunden: 1 }, terzi: { ad: 'Terzi', gunden: 1 }, saat: { ad: 'Saatçi', gunden: 3 }, berber: { ad: 'Berber', gunden: 5 }, kasap: { ad: 'Kasap', gunden: 8 } },
-  adlar: { ruya: 'Rüyacı dede', zengin: 'Zengin bey', genc: 'Genç', teyze: 'Teyze', postaci: 'Postacı', balikci: 'Balıkçı', ogretmen: 'Öğretmen', mufettis: 'Müfettiş', kedi: 'Kedi' },
+  adlar: { ruya: 'Rüyacı dede', zengin: 'Zengin bey', genc: 'Genç', teyze: 'Teyze', postaci: 'Postacı', balikci: 'Balıkçı', ogretmen: 'Öğretmen', mufettis: 'Müfettiş', simitci: 'Simitçi', sofor: 'Şoför', hemsire: 'Hemşire', pehlivan: 'Pehlivan', bekci: 'Bekçi', kedi: 'Kedi' },
   // ilk günlerin elle dizilmiş programı; liste bitince kadrodan sırayla seçilir
-  gelenler: [['ruya', 'zengin', 'genc'], ['teyze', 'postaci', 'ruya'], ['zengin', 'genc', 'teyze'], ['balikci', 'ruya', 'genc'], ['zengin', 'teyze', 'postaci'], ['ogretmen', 'genc', 'balikci'], ['ruya', 'ogretmen', 'zengin'],
-    ['teyze', 'balikci', 'postaci'], ['mufettis', 'zengin', 'ogretmen'], ['genc', 'ruya', 'teyze'], ['ogretmen', 'postaci', 'zengin'], ['mufettis', 'balikci', 'genc'], ['teyze', 'ruya', 'ogretmen'], ['zengin', 'mufettis', 'genc']],
+  gelenler: [['ruya', 'zengin', 'genc'], ['teyze', 'postaci', 'ruya'], ['simitci', 'zengin', 'genc'], ['balikci', 'sofor', 'ruya'], ['hemsire', 'zengin', 'postaci'], ['ogretmen', 'genc', 'simitci'], ['pehlivan', 'ogretmen', 'zengin'],
+    ['bekci', 'balikci', 'teyze'], ['mufettis', 'zengin', 'sofor'], ['genc', 'ruya', 'hemsire'], ['pehlivan', 'postaci', 'zengin'], ['mufettis', 'simitci', 'bekci'], ['teyze', 'ruya', 'sofor'], ['zengin', 'pehlivan', 'genc']],
   // MÜRİTMETRE: 0-100 arası gizli sayı, ekranda yalnız ibre ve basamak adı görünür
   mm: {
     bas: 50, uc: .35,                                   // başlangıç; uçlara yaklaştıkça adımlar küçülür (uc: en küçük pay)

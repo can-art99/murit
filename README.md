@@ -19,7 +19,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `kalem.js` | Çalışırken çizilen mürekkepli kutular |
 | `ses.js` | Sesler (tarayıcıda üretilir, kayıt dosyası yok) |
 | `harita.js`, `img/` | Resimler ve resim içindeki yerleri |
-| `cizim/` | Berber, kasap, öğretmen, müfettiş ve öğle sofrasının kazanı ile kepçesinin çizim kodu; oyuna girmez |
+| `cizim/` | Simitçi, şoför, hemşire, pehlivan, bekçi (`kisi3-paket.py` bunları `img/kisi3.webp` yapar), berber, kasap, öğretmen, müfettiş ve öğle sofrasının kazanı ile kepçesinin çizim kodu; oyuna girmez |
 | `ios/` | iPhone uygulama kabuğu |
 
 Kayıt telefonda durur (`murit-deneme-1`). Bu ad değişirse eski kayıtlar açılmaz.
