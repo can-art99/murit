@@ -96,11 +96,11 @@ const USUL = [
 // GECENİN SÖZÜ: her akşam başkası gelir. ses: koro ne söyler, ezgi: sözlerin perdesi, dum: davulun kalın vuruşları, tempo: büyükse ağır
 const TARZ = [
   { id: 'hu', ad: 'Hu', ses: ['hu'], ezgi: [0], dum: [1, 0, 1, 0], tempo: 1 },
-  { id: 'hay', ad: 'Hayy', ses: ['hay'], ezgi: [0, 0, 0, 0, 1.5, 1.5, 0, 0], dum: [1, 0, 1, 0], tempo: .98 },
-  { id: 'ey', ad: 'Eyy', ses: ['ey'], ezgi: [0, 0, 1.5, 0], dum: [1, 0, 0, 1], tempo: 1.03 },
+  { id: 'hay', ad: 'Hayy', ses: ['hay'], ezgi: [0, 0, 1, 0], dum: [1, 0, 1, 0], tempo: .98 },
+  { id: 'ey', ad: 'Eyy', ses: ['ey'], ezgi: [0, 1, 0, -1], dum: [1, 0, 0, 1], tempo: 1.03 },
   { id: 'huhay', ad: 'Hu, Hayy', ses: ['hu', 'hay'], ezgi: [0], dum: [1, 0, 1, 0], tempo: 1 },
-  { id: 'dalga', ad: 'Hu, dalga dalga', ses: ['hu'], ezgi: [0, 0, 0, 0, 2, 2, 1, 1, 2, 2, 1, 1, 0, 0, -1, 0], dum: [1, 0, 1, 1], tempo: .98 },
-  { id: 'eyhu', ad: 'Eyy, Hu', ses: ['ey', 'hu'], ezgi: [1.5, 0, 1.5, 0, 0, 0, 0, -1], dum: [1, 0, 0, 0], tempo: 1.04 },
+  { id: 'dalga', ad: 'Hu, dalga dalga', ses: ['hu'], ezgi: [0, 1, 2, 1, 0, -1, -2, -1], dum: [1, 0, 1, 1], tempo: .98 },
+  { id: 'eyhu', ad: 'Eyy, Hu', ses: ['ey', 'hu'], ezgi: [1, 0, 0, -1], dum: [1, 0, 0, 0], tempo: 1.04 },
 ];
 function tarzSec() { if (!S.tarz || S.tarz.gun !== S.gun) { const once = S.tarz && S.tarz.id, l = TARZ.filter(q => q.id !== once); S.tarz = { gun: S.gun, id: (S.zikirSay || 0) < 1 ? Hafiza.duy('zktarz', TARZ[0]).id : Hafiza.sec('zktarz', l).id }; } return TARZ.find(q => q.id === S.tarz.id) || TARZ[0]; }
 // her akşam başka dizilir: vuruşlar yer değiştirir, tane sayısı ve uzunluk aynı kalır (yarımlar hep çift gezer)

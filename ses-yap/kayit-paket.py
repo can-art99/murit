@@ -49,9 +49,7 @@ for q in (5200, 4200): koy('kanun', kirp(sum(tel(293.66 * d, 1.3, q) for d in (1
 # ---- ZİKİR KOROSU: gerçek insan seslerinden kurulmuş topluluklar (nasıl yapıldığı: ses-yap/koro-yap/OKU.md) ----
 def flac(y): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', y, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 KR = os.path.join(K, 'ses-yap/koro')
-def topla(x): # tek tek sivri tepeleri yumuşatır: aynı gürlük, ezilmeyen ses
-    n = int(.012 * SR); e = np.sqrt(np.convolve(x * x, np.hanning(n) / np.hanning(n).sum(), 'same')) + 1e-6; m = np.percentile(e, 85); g = np.minimum(1, (m * .8 / e) ** .55); y = x * g; t = 2.6 * np.sqrt((y[np.abs(y) > .02 * np.abs(y).max()] ** 2).mean()); return np.where(np.abs(y) < t, y, np.sign(y) * (t + t * .35 * np.tanh((np.abs(y) - t) / (t * .35))))
-for y in sorted(os.listdir(KR)): koy(y.rstrip('.flac0123456789'), topla(flac(os.path.join(KR, y))), .8, 72)
+for y in sorted(os.listdir(KR)): koy('alKat' if y.startswith('al') else y.rstrip('.flac0123456789'), flac(os.path.join(KR, y)), .8, 72)
 # nefes alış: burundan içeri çekilen hava
 for _ in range(2):
     n = int(.42 * SR); t = np.linspace(0, 1, n); o = np.zeros(n)
