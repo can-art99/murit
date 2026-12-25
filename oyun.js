@@ -228,7 +228,7 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
   },
   basla() {
     S.vakit = 1; const s = this.s = S.sofra; if (!s.d || s.d.filter(v => v >= 0).length !== s.kalan) s.d = Array(s.kalan).fill(s.kisi.some(k => k.ver) ? 1 : 0); // önceki sürümde dağıtımı başlamış sofra dolu gelir
-    this.yer(); Ses.sahne('sabah'); this.h = hal(); Ust.para = S.para; this.gir = s.kisi.map(() => 0); s.kisi.forEach((m, i) => canlan(.45, t => this.gir[i] = cik(t), null, .1 + i * .12)); this.ucan = []; this.soz = null; this.bit_ = false; this.tut = this.don = null; this.kirp = {}; this.zip = 0; this.b = 0; this.laf = null;
+    this.yer(); Ses.sahne('sabah'); this.h = hal(); Ust.para = S.para; this.gir = s.kisi.map(() => 0); s.kisi.forEach((m, i) => canlan(.45, t => this.gir[i] = cik(t), null, .1 + i * .12)); this.ucan = []; this.soz = null; this.bit_ = false; this.tut = this.don = null; this.kirp = {}; this.zip = 0; this.b = 0; this.laf = null; this.artti = null;
     this.hazir = this.doldu(); this.tg = s.d.map(() => 0); this.pop = s.d.map(() => 0); s.d.forEach((v, i) => v >= 0 && canlan(.32, t => this.tg[i] = yay(t), null, .3 + i * .055)); this.p = null; this.k = { x: 528, y: this.ay, ic: 0, e: 0, bat: 1, r: 0 }; this.oto = -1; this.dal = false; this.hd = -1; this.ak = null; this.sek = this.hop = 0;
     if (s.kalan <= 0) this.sonu();
   },
@@ -240,12 +240,12 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
   enYakin(x, y) { let en = -1, e = 1e9; this.tb.forEach((t, i) => { if (this.s.d[i] < 0) return; const u = Math.hypot(x - t.x, y - t.y); if (u < e) { e = u; en = i; } }); return en; },
   bas(p) {
     if (Laf.bas(this, p) || this.bit_) return; const i = this.kim(p); if (i >= 0) { if (!this.hazir) { this.sek = 1; Ses.dokun(); return; } const k = this.enYakin(X3[i], this.YT), t = this.tb[k]; return t && this.ver(i, t.x, t.y, k); }
-    if (Math.abs(p.x - 770) < 250 && Math.abs(p.y - this.by) < 60) { this.b = 1; Ses.dokun(); return; } if (p.y <= this.YT + 60 || this.s.kalan <= 0) return;
+    if (p.y <= this.YT + 60 || this.s.kalan <= 0) return;
     if (this.hazir) { this.tut = { x: p.x, y: p.y, x0: p.x, y0: p.y, k: this.enYakin(p.x, p.y) }; Ses.cam(.4); } else { this.p = { x: p.x, y: p.y }; this.oto = -1; this.dal = this.kazanda(p); if (!this.dal) Ses.dokun(); }
   },
   surukle(p) { if (this.p) { this.p.x = p.x; this.p.y = p.y; } if (this.tut) { this.tut.x = p.x; this.tut.y = p.y; } },
   birak(p, iptal) {
-    if (Laf.birak(this, p, iptal)) return; if (this.b) { this.b = 0; if (!iptal && Math.abs(p.y - this.by) < 90) this.sat(); return; }
+    if (Laf.birak(this, p, iptal)) return;
     if (this.p) { const q = this.p; this.p = null; this.dal = !iptal && this.kazanda(q); if (!iptal && !this.dal) { if (this.k.ic > 0) this.oto = this.hd >= 0 && this.s.d[this.hd] < 1 ? this.hd : this.hedef(q); else if (this.hedef(q) >= 0) this.sek = 1; } Kayit.yaz(); } // bırakınca başlanan tabak tamamlanır
     const t = this.tut; if (!t) return; this.tut = null; const oynadi = Math.hypot(t.x - t.x0, t.y - t.y0) > 14, i = iptal ? -1 : this.kim({ x: p.x, y: p.y - 40 }); if (i >= 0 && this.ver(i, t.x, t.y - 40, t.k)) return;
     if (oynadi && this.s.d[t.k] >= 0) { const q = this.don = { x: t.x, y: t.y - 40, k: t.k }, g = this.tb[t.k], x = q.x, y = q.y; canlan(.2, u => { q.x = ara(x, g.x, cik(u)); q.y = ara(y, g.y, cik(u)); }, () => { if (this.don === q) this.don = null; Ses.cam(.3); }); }
@@ -256,11 +256,14 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
     return true;
   },
   de(i, t) { const s = this.soz = { i, t, a: 0 }; canlan(.25, u => s.a = u); bekle(2, () => { if (this.soz === s) this.soz = null; }); },
-  sat() { if (this.bit_ || !this.s.kalan) return; const n = this.s.kalan, p = n * AYAR.sofra.satis; this.s.kalan = 0; this.s.d = this.s.d.map(() => -1); this.birakKepce(); paraEkle(p, 540, this.ky - 200, 4); puan('+' + tl(p), 540, this.ky - 360); Metre.it(AYAR.sofra.satMm * n); this.satti = 1; this.sonu(); },
+  artan() { // herkes doyunca kalan tabaklar kendiliğinden satılır; para önce kasaya girer, tabaklar sonra uçar
+    const n = this.s.kalan; if (!n) return; const p = n * AYAR.sofra.satis, l = this.s.d.map((v, i) => v >= 0 ? i : -1).filter(i => i >= 0); this.s.kalan = 0; S.para += p; this.artti = [n, p]; Ust.para = S.para - p;
+    l.forEach((k, j) => bekle(.55 + j * .16, () => { this.s.d[k] = -1; const t = this.tb[k], q = { x: t.x, y: t.y, s: this.ts }; this.ucan.push(q); Ses.kasik(); canlan(.4, u => { q.x = ara(t.x, 1180, u * u); q.y = t.y - Math.sin(u * 3.14) * 90; q.s = ara(this.ts, .5, u); }, () => this.ucan.splice(this.ucan.indexOf(q), 1)); })); bekle(.75 + l.length * .16, () => { Ses.para(4); Ust.zip = 1; puan('+' + tl(p), 772, Ust.y + 190, { o: 1.4 }); });
+  },
   sonu() {
-    if (this.bit_) return; this.bit_ = true; const F = AYAR.sofra, ac = this.s.kisi.filter(k => k.ver < k.ister); this.s.bitti = 1; Kayit.yaz();
-    bekle(.5, () => { if (!ac.length) { Metre.it(F.tok); Basari.say('sofra'); S.bugun.sofra = 1; for (const k in S.guven) S.guven[k] = kisit(S.guven[k] + 1, 0, 100); puan('sofra doydu', 540, this.YT - 330, { z: 50, c: '#f9dd7d', o: 1.6 }); } else { Metre.it(F.ac * ac.length); ac.forEach(k => k.ters = 1); Ses.burus(); this.de(this.s.kisi.indexOf(ac[0]), this.satti ? SOZ.sofra.sat : cek('s_ac', SOZ.sofra.ac)); } Kayit.yaz(); });
-    this.gec = () => { this.gec = null; Kayit.yaz(); const i = this.s.kisi.findIndex(k => !k.ters); if (i >= 0 && Math.random() < .65) { const l = this.s.kisi.map((k, j) => j).filter(j => !this.s.kisi[j].ters), j = sec(l); Laf.sor(this, j, this.s.kisi[j].id, 's', () => git(Sokak)); } else git(Sokak); }; bekle(2.9, () => this.gec && this.gec());
+    if (this.bit_) return; this.bit_ = true; const F = AYAR.sofra, ac = this.s.kisi.filter(k => k.ver < k.ister); this.s.bitti = 1; if (!ac.length) this.artan(); Kayit.yaz(); const uz = this.artti ? this.artti[0] * .16 + .5 : 0;
+    bekle(.5, () => { if (!ac.length) { Metre.it(F.tok); Basari.say('sofra'); S.bugun.sofra = 1; for (const k in S.guven) S.guven[k] = kisit(S.guven[k] + 1, 0, 100); puan('sofra doydu', 540, this.YT - 330, { z: 50, c: '#f9dd7d', o: 1.6 }); } else { Metre.it(F.ac * ac.length); ac.forEach(k => k.ters = 1); Ses.burus(); this.de(this.s.kisi.indexOf(ac[0]), cek('s_ac', SOZ.sofra.ac)); } Kayit.yaz(); });
+    this.gec = () => { this.gec = null; Kayit.yaz(); const i = this.s.kisi.findIndex(k => !k.ters); if (i >= 0 && Math.random() < .65) { const l = this.s.kisi.map((k, j) => j).filter(j => !this.s.kisi[j].ters), j = sec(l); Laf.sor(this, j, this.s.kisi[j].id, 's', () => git(Sokak)); } else git(Sokak); }; bekle(2.9 + uz, () => this.gec && this.gec());
   },
   birakKepce() { this.p = null; this.oto = this.hd = -1; this.dal = false; this.k.ic = 0; Ses.dokBit(); },
   tabakDoldu(i) { this.s.d[i] = 1; this.pop[i] = 1; Ses.cam(.6); Kayit.yaz(); if (!this.doldu()) return; this.hazir = true; this.birakKepce(); Ses.sevinc(); this.hop = 1; this.s.d.forEach((v, k) => bekle(.12 + k * .05, () => this.pop[k] = 1)); },
@@ -275,7 +278,7 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
     if (ak) { const a = .92 * k.e, t = this.tb[hd], ux = k.x - 66 * l * Math.cos(a), uy = k.y + 66 * l * Math.sin(a), alt = t.y - 6 * this.ts; if (!this.ak || this.ak.kop) this.ak = { alt: uy, v: 900 }; const q = this.ak; q.v += 5200 * dt; q.x = ux; q.ust = uy; q.son = alt; q.alt = Math.min(alt, q.alt + q.v * dt); if (q.alt >= alt - 1) { Ses.dokBasla(0); const g = Math.min(dt / F.dok, k.ic, 1 - d[hd]); d[hd] += g; k.ic -= g; if (k.ic < .004) k.ic = 0; Ses.dokSeviye(d[hd], 1.2); if (Math.random() < dt * 20) sicra(ux + rs(-20, 20), alt, '#ffb45c', 1, 200); if (d[hd] > .996) this.tabakDoldu(hd); } }
     else if (this.ak) { const q = this.ak; if (!q.kop) { q.kop = 1; q.v2 = 300; Ses.dokBit(); } q.v2 += 4200 * dt; q.ust += q.v2 * dt; q.alt = Math.min(q.son, q.alt + 2600 * dt); if (q.ust >= q.son) this.ak = null; }
   },
-  yuz() { const n = this.s.d.length || 1, v = this.bit_ && this.satti ? 0 : kisit((this.eksik() - this.k.ic) / n, 0, 1); return this.ay + ara(28, 7, v) * this.ks; }, // yemeğin kazandaki yüzü: tabaklar doldukça iner
+  yuz() { const n = this.s.d.length || 1, v = kisit((this.eksik() - this.k.ic) / n, 0, 1); return this.ay + ara(28, 7, v) * this.ks; }, // yemeğin kazandaki yüzü: tabaklar doldukça iner
   yuru(dt) { this.zip *= Math.pow(.01, dt); this.sek *= Math.pow(.02, dt); this.hop *= Math.pow(.02, dt); for (const i in this.pop) this.pop[i] *= Math.pow(.004, dt); this.kepceYuru(dt); if (Math.random() < dt * .3) this.kirp[Math.random() * 3 | 0] = .13; for (const i in this.kirp) this.kirp[i] -= dt; },
   tabak(x, y, s, d = 1) { sp('tabak', x, y, { s }); if (d <= 0) return; if (d < 1) { const q = .3 + .7 * Math.sqrt(d); y -= (1 - q) * 5 * s; s *= q; } c.fillStyle = '#a5431c'; c.beginPath(); c.ellipse(x - 4 * s, y - 6 * s, 92 * s, 25 * s, 0, 0, 7); c.fill(); c.fillStyle = '#ea8a35'; c.beginPath(); c.ellipse(x - 4 * s, y - 9 * s, 86 * s, 21 * s, 0, 0, 7); c.fill(); c.fillStyle = '#ffd97a'; for (const [a, b] of [[-46, -12], [-8, -4], [30, -14], [52, -5], [-22, -20]]) { c.beginPath(); c.arc(x + a * s, y + b * s, 6.5 * s, 0, 7); c.fill(); } },
   kazanCiz() {
@@ -294,7 +297,7 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
     sp('tezgah', 0, YT); sp('pervaz', 0, YT); this.s.kisi.forEach((m, i) => { for (let k = 0; k < (m.g || (this.bit_ || !this.ucan.length ? m.ver : 0)); k++) this.tabak(X3[i] + (i === 1 ? -110 : i === 0 ? 118 : 74), YT - 6 - k * 16, .42); });
     const el = this.tut && Math.hypot(this.tut.x - this.tut.x0, this.tut.y - this.tut.y0) > 14 ? this.tut.k : -1; this.tb.forEach((t, i) => { const v = s.d[i], g = this.tg[i]; if (v < 0 || g <= 0 || i === el || (this.don && this.don.k === i)) return; this.tabak(t.x, t.y - this.pop[i] * 16, this.ts * g * (1 + this.pop[i] * .05), v); if (v >= 1) buhar(t.x, t.y - 26, .34, T + i * .7, .7); });
     this.kazanCiz();
-    c.save(); c.translate(236, this.by); Kalem.kitabe(c, 380, 96); yaz(this.hazir || this.bit_ ? `${s.kalan} tabak var` : `${dolu} / ${s.d.length} tabak dolu`, 0, 14, 40, { f: 'baslik' }); c.restore(); if (!this.bit_ && s.kalan) dugmeCiz(770, this.by, 500, `Kalanı sat: ${tl(s.kalan * AYAR.sofra.satis)}`, 0, this.b);
+    { const n = s.kisi.reduce((a, k) => a + Math.max(0, k.ister - k.ver), 0), ar = Math.max(0, s.kalan - n), F = AYAR.sofra.satis, t = this.artti ? `Artan ${this.artti[0]} tabak satıldı` : this.hazir ? ar ? `${s.kalan} tabak var, artan ${ar} tabak satılacak` : `${s.kalan} tabak var` : `${dolu} / ${s.d.length} tabak dolu`; if (!this.bit_ || this.artti) { c.font = fnt(38); const w = c.measureText(t).width + 110; c.save(); c.translate(540, this.by); kitabeK(Math.ceil(w / 20) * 20, 92, {}); yaz(t, 0, 13, 38); c.restore(); } }
     this.s.kisi.forEach((m, i) => { if (this.gir[i] < .95 || (this.soz && Math.abs(this.soz.i - i) < 2) || m.ver >= m.ister) return; c.save(); c.translate([226, 566, 934 - Math.max(0, m.ister - 2) * 44][i], YT - 636 + (i === 1 ? 16 : 0) - Math.abs(Math.sin(T * 2.6 + i * .9)) * 8); Kalem.balon(c, 76 + m.ister * 88, 122, i === 2 ? 4 + Math.max(0, m.ister - 2) * 44 : 4, 98); for (let k = 0; k < m.ister; k++) { c.globalAlpha = k < m.ver ? .28 : 1; this.tabak((k - (m.ister - 1) / 2) * 88, 6, .25); } c.restore(); });
     if (!this.bit_) { c.save(); c.translate(540 + Math.sin(T * 34) * 14 * this.sek, YT + 96); c.scale(1 + this.hop * .16, 1 + this.hop * .16); Kalem.kitabe(c, 560, 78); yaz(this.hazir ? 'Dokun, tabağı uzat' : this.k.ic > 0 ? 'Boş tabaklara dök' : 'Kepçeyi kazana daldır', 0, 11, 34); c.restore(); }
     if (!this.bit_ && !this.hazir && !this.p && !this.dal && this.oto < 0 && this.k.ic <= 0) Kalem.halka(c, 540, this.ay, 118 * this.ks + Math.sin(T * 4) * 5, T);

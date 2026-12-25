@@ -86,10 +86,34 @@ h = suz(R.normal(0, 1, n), 3500, 11000) * np.exp(-t / .16); koy('zil', kirp((o /
 
 koy('alkis', kirp(oku('opengameart/applause-1'), 2.6), .7, 48)
 
+# ---- HAYY, EYY, HIMM: aynı erkek korosu, ağız biçimi söz boyunca değişir (a -> y, e -> y, ı -> m) ----
+AGIZ = {'a': [(720, 110, 1), (1180, 110, .75), (2500, 170, .25), (3300, 250, .1)], 'e': [(470, 80, 1), (1850, 120, .42), (2550, 170, .25), (3400, 260, .1)], 'y': [(295, 65, 1), (2100, 130, .3), (2850, 180, .2), (3500, 260, .08)], 'ı': [(350, 80, 1), (1350, 120, .3), (2300, 170, .12), (3200, 250, .05)], 'm': [(245, 60, 1), (1050, 220, .07), (2200, 260, .035), (3000, 320, .015)]}
+def yolda(f, k, t, yol): # yol: [(sn, ses)...]; aradaki sürede ağız birinden öbürüne kayar
+    T_ = [a for a, _ in yol]; y = 0
+    for j in range(4):
+        F, B, A = (np.interp(t, T_, [AGIZ[s][j][q] for _, s in yol]) for q in range(3)); F = F * k; y = y + A / np.sqrt(((f / F) ** 2 - 1) ** 2 + (f * B / F ** 2) ** 2) * (B / F)
+    return y
+def soz1(sure, f0, k, nefes, kisik, yol, h_):
+    n = int(sure * SR); t = np.arange(n) / SR; at, dus = .06, min(.26, sure * .4); z = np.clip((t - .025) / at, 0, 1) ** 1.3 * np.clip((sure - t) / dus, 0, 1) ** 1.4
+    f = f0 * (1 - .06 * np.exp(-t / .05) - .03 * (t / sure) ** 2) * (1 + yavas(n, 7, .006) + yavas(n, 60, .003)); p = 2 * np.pi * np.cumsum(f) / SR; y = np.zeros(n)
+    for h in range(1, int(4600 / f0)): y += h ** -1.12 * yolda(h * f, k, t, yol) * np.sin(h * p + R.uniform(0, .5))
+    y *= z * (1 + yavas(n, 45, .09)); y /= np.sqrt((y ** 2).mean()) + 1e-9; G = np.fft.rfft(R.normal(0, 1, n)); q = np.maximum(np.fft.rfftfreq(n, 1 / SR), 1); g = 0
+    for u in (0, .5, 1): w = np.clip(1 - np.abs(t / sure - u) * 2, 0, 1); g = g + w * np.fft.irfft(G * (yolda(q, k * 1.1, np.full(len(q), u * sure), yol) + .03 * np.exp(-((q - 1500) / 1400) ** 2)), n)
+    g *= np.clip(t / .03, 0, 1) * (h_ * np.exp(-(t / .1) ** 2) + .3 * np.clip((sure - t) / dus, 0, 1)); g /= np.sqrt((g ** 2).mean()) + 1e-9; return (1 - kisik) * y + nefes * g
+def koro2(sure, kac, nefes, kisik, dagil, yol, h_=1):
+    T = int((sure + .55) * SR); o = np.zeros(T)
+    for i in range(kac):
+        f0 = [146.8, 146.8, 110.0, 146.8, 146.8, 110.0][i % 6] * 2 ** (R.normal(0, 14) / 1200) / (2 if i % 5 == 4 else 1); v = soz1(sure * R.uniform(.92, 1.05), f0, R.uniform(.92, 1.08), nefes * R.uniform(.7, 1.3), kisik, yol, h_); a = int(max(0, R.normal(dagil * 1.6, dagil)) * SR); m = min(len(v), T - a); o[a:a + m] += v[:m] * R.uniform(.6, 1)
+    ir = R.normal(0, 1, int(.5 * SR)) * np.exp(-np.arange(int(.5 * SR)) / (.13 * SR)); ir = suz(ir, 150, 2600); ir /= np.sqrt((ir ** 2).sum()); N = len(o) + len(ir); return kirp(suz(o + .5 * np.fft.irfft(np.fft.rfft(o, N) * np.fft.rfft(ir, N), N)[:len(o)], 60, 6500), bas=.004)
+for ad, kisa, uzun, h_, nf in (('hay', [(0, 'a'), (.24, 'a'), (.42, 'y')], [(0, 'a'), (.55, 'a'), (1.1, 'y')], 1, 1), ('ey', [(0, 'e'), (.2, 'e'), (.4, 'y')], [(0, 'e'), (.45, 'e'), (1.0, 'y')], .3, .7), ('mim', [(0, 'ı'), (.1, 'ı'), (.2, 'm')], [(0, 'ı'), (.16, 'ı'), (.34, 'm')], .7, .5)):
+    for _ in range(2): koy(ad + 'Az', koro2(.52, 4, .8 * nf, .4, .014, kisa, h_), .8, 56)
+    for _ in range(3): koy(ad + 'Cok', koro2(.6, 22, .34 * nf, 0, .022, kisa, h_), .8, 64)
+    koy(ad + 'Uzun', koro2(3.1, 20, .26 * nf, 0, .03, uzun, h_), .8, 64)
+
 J = {}; top = 0
 for ad, l in CIK.items():
     for x, kb in l:
         x = np.r_[np.zeros(int(.03 * SR)), x, np.zeros(int(.03 * SR))]; m = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '%dk' % kb, '-write_xing', '0', '-id3v2_version', '0', '-f', 'mp3', '-'], input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
         J.setdefault(ad, []).append(base64.b64encode(m).decode()); top += len(m)
-open(os.path.join(K, 'kayitlar.js'), 'w').write('// Gerçek ses kayıtları (CC0: Kenney, OpenGameArt, Freesound) ve üretilmiş "hu" korosu. ses-yap/kayit-paket.py yazar, elle değiştirilmez.\nconst KAYITLAR = ' + json.dumps(J, separators=(',', ':')) + ';\n')
+open(os.path.join(K, 'kayitlar.js'), 'w').write('// Gerçek ses kayıtları (CC0: Kenney, OpenGameArt, Freesound) ve üretilmiş zikir korosu. ses-yap/kayit-paket.py yazar, elle değiştirilmez.\nconst KAYITLAR = ' + json.dumps(J, separators=(',', ':')) + ';\n')
 print({k: [round(len(x) / SR, 2) for x, _ in v] for k, v in CIK.items()}, top // 1024, 'KB')

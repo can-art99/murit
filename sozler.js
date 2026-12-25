@@ -147,7 +147,7 @@ const SOZ = {
   // çayda acelesi olan
   acele: { ilk: ['Sen beni kurtardın! Üstü kalsın.', 'Yetişirim! Yetişirim!', 'İşte çaycı dediğin!'], son: ['Kaçırdım gitti. Yavaş yavaş içeyim bari.', 'Acelem vardı. Vardı.'] },
   // öğlen sofrası
-  sofra: { tok: ['Doydum, elinize sağlık.', 'Kaşığı da yalardım, ayıp olmasın.', 'Bir de tatlı olsa… Yok yok, şaka.'], ac: ['Kokusu da yeter… Yetmedi.', 'Olsun, yarın erken gelirim.'], sat: 'Kepçe sustu, kasa konuştu.', artan: 'Artanı kuşlar bitirdi.' },
+  sofra: { tok: ['Doydum, elinize sağlık.', 'Kaşığı da yalardım, ayıp olmasın.', 'Bir de tatlı olsa… Yok yok, şaka.'], ac: ['Kokusu da yeter… Yetmedi.', 'Olsun, yarın erken gelirim.'] },
   aksam: { tanit: 'Akşamları halka kuruluyor evladım. Müritmetren iyi oldukça kalabalıklaşır.', sayi: ['', 'bir', 'iki', 'üç'],
     geldi: [n => `Adın iyi anılıyor evladım. Bu akşam ${n} kişi daha geldi.`, n => `Kapıda ${n} çift yeni ayakkabı var.`, n => `${n[0].toLocaleUpperCase('tr') + n.slice(1)} kişi daha gelmiş. Minder yeter mi?`, n => `Seni duyan geliyor. ${n[0].toLocaleUpperCase('tr') + n.slice(1)} kişi daha oturdu.`],
     gitti: ['Bu akşam minder boş kaldı. Laf dolaşıyor evladım.', 'Gelen azaldı. İbre düşünce ayak da kesiliyor.', 'Dün oturanın yerinde bugün kedi oturuyor.'] },

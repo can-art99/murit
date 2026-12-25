@@ -1,9 +1,9 @@
 // SES. Dokunma, para, cam, çay, kepenk, kâğıt ve kedi gerçek kayıttır (kayitlar.js); ney, kanun, kuşlar ve bendirin tınısı burada üretilir. Kayıt açılmamışsa üretilmişi çalar.
 const Ses = (() => {
-  let huYol = null, A = null, ana, yanki, gur, kapali = false, sahne = '', sonNota = 0, adim = 0, kusT = 0, dok = null, titre = null, mzVar = true, mz = null, mzY = null, mzCal = false;
+  let huYol = null, A = null, ana, yanki, gur, kapali = false, sahne = '', sonNota = 0, adim = 0, kusT = 0, dok = null, titre = null, mzVar = true, mzGrup = '', kat = null, mz = null, mzY = null, mzCal = false;
   const r = (a, b) => a + Math.random() * (b - a), sec = a => a[Math.random() * a.length | 0];
   function kur(ctx) {
-    A = ctx; const t = A.sampleRate;
+    A = ctx; mzGrup = ''; kat = null; const t = A.sampleRate;
     ana = A.createGain(); ana.gain.value = 1.9;
     const yum = A.createBiquadFilter(); yum.type = 'lowpass'; yum.frequency.value = 12500; yum.Q.value = .3;
     const sik = A.createDynamicsCompressor(); sik.threshold.value = -16; sik.ratio.value = 4; sik.attack.value = .004; sik.release.value = .2;
@@ -22,10 +22,10 @@ const Ses = (() => {
   }
   function cal(ad, t, k, o = {}) { // kayıt çal; hazır değilse null
     const l = (kayit[ad] || []).filter(Boolean); if (!l.length) return null; let i = o.no ?? (Math.random() * l.length | 0); if (l.length > 1 && o.no === undefined && i === sonK[ad]) i = (i + 1) % l.length; sonK[ad] = i; const q = l[i % l.length];
-    const s = A.createBufferSource(), g = A.createGain(); s.buffer = q.b; s.playbackRate.value = (o.hiz || 1) * r(1 - (o.oy ?? .04), 1 + (o.oy ?? .04)); g.gain.value = k; let n = s; if (o.ust) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.ust; s.connect(f); n = f; } n.connect(g); if (o.hat) g.connect(o.hat); else cik(g, o.y ?? .12); s.start(t, q.bas); if (o.sure) { g.gain.setValueAtTime(k, t + o.sure); g.gain.linearRampToValueAtTime(0, t + o.sure + .08); s.stop(t + o.sure + .1); } return { s, g };
+    const s = A.createBufferSource(), g = A.createGain(); s.buffer = q.b; s.playbackRate.value = (o.hiz || 1) * r(1 - (o.oy ?? .04), 1 + (o.oy ?? .04)); g.gain.value = k; let n = s; if (o.ust) { const f = A.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.ust; s.connect(f); n = f; } n.connect(g); if (o.hat) g.connect(o.hat); else cik(g, o.y ?? .12); s.start(t, q.bas); if (o.sure) { g.gain.setValueAtTime(k, t + o.sure); g.gain.linearRampToValueAtTime(0, t + o.sure + (o.son || .08)); s.stop(t + o.sure + (o.son || .08) + .02); } return { s, g };
   }
   const zarf = (t, tepe, at, sus) => { const g = A.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(tepe, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + at + sus); return g; };
-  const cik = (n, y = .2) => { n.connect(mzCal ? mz : ana); if (y) { const g = A.createGain(); g.gain.value = y; n.connect(g); g.connect(mzCal ? mzY : yanki); } };
+  const cik = (n, y = .2) => { n.connect(mzCal ? kat[0] : ana); if (y) { const g = A.createGain(); g.gain.value = y; n.connect(g); g.connect(mzCal ? kat[1] : yanki); } };
   function ton(f, t, tepe, at, sus, o = {}) { const v = A.createOscillator(), g = zarf(t, tepe, at, sus); v.type = o.tip || 'sine'; v.frequency.setValueAtTime(f, t); if (o.f2) v.frequency.exponentialRampToValueAtTime(o.f2, t + (o.kay || sus)); v.connect(g); cik(g, o.y); v.start(t); v.stop(t + at + sus + .05); }
   function hisir(t, sure, f, q, tepe, o = {}) { const s = A.createBufferSource(), b = A.createBiquadFilter(), g = zarf(t, tepe, o.at || .005, sure); s.buffer = gur; s.loop = true; b.type = o.tip || 'bandpass'; b.frequency.setValueAtTime(f, t); if (o.f2) b.frequency.exponentialRampToValueAtTime(o.f2, t + sure); b.Q.value = q; s.connect(b); b.connect(g); cik(g, o.y ?? .15); s.start(t, Math.random()); s.stop(t + sure + (o.at || 0) + .05); }
   const sim = () => A.currentTime + .005;
@@ -62,7 +62,8 @@ const Ses = (() => {
     serce() { if (!var_()) return; const t = sim(), f = r(3300, 4200), n = 2 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) ton(f * r(.94, 1.06), t + i * r(.09, .14), r(.012, .028), .008, .06, { f2: f * r(.7, 1.35), kay: .05, y: .7 }); },
     guvercin() { if (!var_()) return; const t = sim(); [[0, 330, .16], [.2, 390, .34], [.62, 330, .2]].forEach(([d, f, s]) => { ton(f, t + d, .045, .05, s, { f2: f * .88, y: .5 }); ton(f * 2, t + d, .008, .05, s, { f2: f * 1.8 }); }); },
     cirlak() { if (!var_()) return; const t = sim(), f = r(4100, 4500); for (let i = 0; i < 4; i++) ton(f, t + i * .055, .011, .008, .03, { y: .5 }); },
-    sahne(s) { sahne = s; adim = 0; if (A) { sonNota = A.currentTime + (s === 'carsi' ? .3 : 1); kusT = A.currentTime + .5; } },
+    // Müzik ekrana değil yere bağlıdır: çay, sofra, kapı ve sabah sayfası aynı ezgiyi, bütün çarşı aynı ritmi kaldığı yerden sürdürür. Yer değişince eskisi yumuşakça kısılır.
+    sahne(s, zorla) { sahne = s; const g = { sabah: 'gun', sayfa: 'gun' }[s] || s; if (!A || (g === mzGrup && !zorla)) return; const t = A.currentTime; if (g !== mzGrup || !kat) { if (kat) for (const q of kat) { q.gain.cancelScheduledValues(t); q.gain.setTargetAtTime(0, t, .28); } kat = [A.createGain(), A.createGain()]; kat[0].connect(mz); kat[1].connect(mzY); mzGrup = g; } sonNota = t + (s === 'carsi' ? .3 : 1); kusT = t + .5; },
     sevinc() { if (!var_()) return; const t = sim(); [0, 2, 4].forEach((n, i) => kanun(MAKAM[n + 2], t + i * .09, .1)); },
     burus() { if (!var_()) return; const t = sim(); [3, 2, 0].forEach((n, i) => kanun(MAKAM[n] / 2, t + i * .12, .09)); },
   };
@@ -73,7 +74,7 @@ const Ses = (() => {
   // iPhone bazen "çalıyor" deyip ses saatini durdurur (bildirim, kulaklık, arama). Her karede bakılır, durduysa ses yeniden uyandırılır.
   S.nabiz = () => {
     if (!A) return; const p = performance.now(); if (A.state !== 'running') { if (nbS >= 0 && p > tazele) { tazele = p + 1500; A.resume().catch(() => {}); } nbT = p; donuk = false; return; }
-    if (A.currentTime !== nbS) { nbS = A.currentTime; nbT = p; if (donuk) { donuk = false; S.sahne(sahne); } return; }
+    if (A.currentTime !== nbS) { nbS = A.currentTime; nbT = p; if (donuk) { donuk = false; S.sahne(sahne, 1); } return; }
     if (p - nbT > 200) { if (!donuk) { donuk = true; dok = null; } if (p - nbT > 900 && p > tazele) { tazele = p + 3000; A.suspend().then(() => A.resume()).catch(() => {}); } }
   };
   const ileri = g => Math.max(A.currentTime + .003, A.currentTime + g - gecikme());
@@ -109,12 +110,16 @@ const Ses = (() => {
   const huKur = () => { if (huB) return huB; const a = A.createGain(), c = A.createGain(), y = A.createGain(), alt = A.createBiquadFilter(), on = A.createBiquadFilter(), ust = A.createBiquadFilter(), cek = A.createGain(), g = A.createGain(); a.gain.value = c.gain.value = 0; y.gain.value = .3; alt.type = 'highpass'; alt.frequency.value = 190; on.type = 'peaking'; on.frequency.value = 820; on.Q.value = .8; on.gain.value = 5; ust.type = 'lowpass'; ust.frequency.value = 5200; g.gain.value = kapali ? 0 : 1.25; a.connect(alt); c.connect(alt); alt.connect(on); on.connect(ust); ust.connect(cek); cek.connect(g); g.connect(huYol); cek.connect(y); y.connect(yanki); return huB = { a, c, cek, g }; };
   S.huCekil = () => { if (!A || !huB) return; const g = huB.cek.gain, t = A.currentTime; g.cancelScheduledValues(t); g.setTargetAtTime(.6, t, .006); g.setTargetAtTime(1, t + .07, .07); };
   S.huSeviye = L => { if (!A) return; const h = huKur(), t = A.currentTime; h.a.gain.setTargetAtTime(L <= 0 ? 0 : .2 + .22 * L, t, .15); h.c.gain.setTargetAtTime(L <= 0 ? 0 : .44 * Math.pow(L, 1.4), t, .15); };
-  S.huPlan = (g, i, bt, L) => { // i: ölçüdeki vuruş. 0 ve 2: hu. Arada nefes alınır; ses yükselince aradaki vuruşlar da dolar.
+  // tz: gecenin sözü. ses: sırayla hangi koro (hu, hay, ey, mim), ezgi: her sözün perdesi (yarım ses), ar: kaç vuruşta bir söylenir
+  let tz = { ses: ['hu'], ezgi: [0], ar: 2 }, tzN = 0; const HK = { hu: 1, hay: .82, ey: .92, mim: 1.4 };
+  S.huTarz = t => { tz = t; tzN = 0; };
+  S.huPlan = (g, i, bt, L) => { // i: ölçüdeki vuruş. Söz araları nefes alışıdır; ses yükselince aradaki vuruşlar da dolar.
     if (!var_()) return; const h = huKur(), t = ileri(g) + .05, z = Math.min(1.12, Math.max(.94, .78 / bt)); // davulun hemen ardından
-    if (i % 2 === 0) { const k = i % 4 ? .82 : 1; cal('huAz', t, .8 * k, { hat: h.a, hiz: z, oy: .015 }); cal('huCok', t, k, { hat: h.c, hiz: z, oy: .012 }); }
-    else { if (L > .62) cal('huCok', t, .42, { hat: h.c, hiz: z * 1.03, oy: .015, sure: bt * .45 }); cal('al', t + bt * .42, .5, { hat: h.a, oy: .08 }); }
+    if (i % tz.ar === 0) { const a = tz.ses[tzN % tz.ses.length], p = Math.pow(2, tz.ezgi[tzN % tz.ezgi.length] / 12), k = (i % 4 ? .82 : 1) * HK[a]; tzN++; if (tz.ar > 2) { cal(a + 'Uzun', t, .62 * k, { hat: h.a, hiz: p, oy: .006, sure: bt * 2.5, son: .4 }); cal(a + 'Uzun', t, .9 * k, { hat: h.c, hiz: p, oy: .008, sure: bt * 2.5, son: .4 }); } else { cal(a + 'Az', t, .8 * k, { hat: h.a, hiz: z * p, oy: .015 }); cal(a + 'Cok', t, k, { hat: h.c, hiz: z * p, oy: .012 }); } }
+    else if (tz.ar > 2) { if (i % 4 === 3) cal('al', t + bt * .3, .6, { hat: h.a, oy: .08 }); }
+    else { const n = tzN + tz.ses.length * 99 - 1; if (L > .62) cal(tz.ses[n % tz.ses.length] + 'Cok', t, .42, { hat: h.c, hiz: z * 1.03 * Math.pow(2, tz.ezgi[(tzN + tz.ezgi.length - 1) % tz.ezgi.length] / 12), oy: .015, sure: bt * .45 }); cal('al', t + bt * .42, .5, { hat: h.a, oy: .08 }); }
   };
-  S.nefes = sure => { if (!var_()) return; const h = huKur(); sonNefes = cal('huUzun', A.currentTime + .004, .95, { hat: h.c, oy: .01, sure }); }; // uzun tane: hep birlikte uzayan hu
+  S.nefes = sure => { if (!var_()) return; const h = huKur(), a = tz.ses[tzN % tz.ses.length]; sonNefes = cal(a + 'Uzun', A.currentTime + .004, .95 * HK[a], { hat: h.c, oy: .01, sure }); }; // uzun tane: hep birlikte uzayan söz
   S.nefesBit = () => { if (!sonNefes) return; const t = A.currentTime; try { sonNefes.g.gain.cancelScheduledValues(t); sonNefes.g.gain.setTargetAtTime(0, t, .12); } catch (e) {} sonNefes = null; };
   S.laf = () => { if (!var_()) return; const t = sim(), f = r(150, 205); ton(f, t, .05, .012, r(.05, .1), { tip: 'triangle', f2: f * r(.85, 1.2), y: .25 }); ton(f * r(3.4, 5), t, .012, .01, .05, { y: .2 }); }; // sohbetin mırıl mırıl sesi
   // --- ezgi: uşşak tadında dizi, ney ve kanun; cümleler bu oyun için yazıldı ---
@@ -129,20 +134,21 @@ const Ses = (() => {
   }
   function kanun(f, t, k) { if (cal('kanun', t, k * 3.2, { hiz: f / 293.66, oy: .0015, y: .3 })) return; ton(f, t, k, .002, .9, { tip: 'triangle', y: .5 }); ton(f * 2.003, t, k * .4, .001, .5, { y: .4 }); ton(f * 3.01, t, k * .16, .001, .25); hisir(t, .015, 3000, 1, k * .4); }
   function bendir(t, dum, k = 1) { if (dum) { ton(104, t, .26 * k, .003, .34, { f2: 72, y: .45 }); hisir(t, .1, 260, .8, .09 * k, { y: .3 }); } else { ton(236, t, .06 * k, .002, .09, { f2: 190, y: .4 }); hisir(t, .05, 1900, 1.1, .055 * k, { y: .4 }); } }
-  const NEY = [[[4, 1.2], [3, .4], [2, .5], [1, .5], [0, 1.6]], [[0, .5], [2, .5], [3, .9], [4, 1.5]], [[7, 1.1], [6, .4], [5, .4], [4, 1.4]], [[3, .7], [4, .4], [3, .4], [2, .6], [0, 1.5]], [[4, .5], [5, .4], [4, .4], [3, .5], [1, .5], [0, 1.8]]];
+  const NEY = [[[4, 1.2], [3, .4], [2, .5], [1, .5], [0, 1.6]], [[0, .5], [2, .5], [3, .9], [4, 1.5]], [[7, 1.1], [6, .4], [5, .4], [4, 1.4]], [[3, .7], [4, .4], [3, .4], [2, .6], [0, 1.5]], [[4, .5], [5, .4], [4, .4], [3, .5], [1, .5], [0, 1.8]], [[2, .5], [3, .5], [4, .5], [5, .5], [4, 1.6]], [[5, .8], [4, .4], [3, .4], [2, .4], [3, .4], [2, 1.5]], [[7, .6], [8, .4], [7, .5], [6, .4], [4, 1.5]], [[0, .8], [1, .4], [2, .5], [1, .4], [0, 1.6]]];
   const KAN = [[0, 2, 3, 4], [4, 3, 2, 3], [7, 6, 4, 5], [3, 2, 1, 0], [4, 6, 7, 6], [2, 3, 1, 0]];
+  let neyT = [], neySon = null; const sirada = () => { if (!neyT.length) { neyT = NEY.slice().sort(() => Math.random() - .5); if (neyT[neyT.length - 1] === neySon) neyT.unshift(neyT.pop()); } return neySon = neyT.pop(); }; // cümleler sırayla gelir, hiçbiri art arda çalmaz
   const muz = f => { mzCal = true; try { f(); } finally { mzCal = false; } };
   function ezgi() { // her karede çağrılır, ileriyi çalar
     if (!var_() || A.state !== 'running') return; const t = A.currentTime;
-    if (sahne === 'sabah' || sahne === 'sayfa') { if (t > kusT) { Math.random() < .72 ? S.serce() : S.guvercin(); kusT = t + r(1.4, 4.2); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { ney(MAKAM[n], z, s, .8, on); on = MAKAM[n]; z += s; } sonNota = z + r(3.5, 6); }); }
-    else if (sahne === 'gece') { if (t > kusT) { S.cirlak(); kusT = t + r(.7, 1.7); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { const f = MAKAM[n] / 2; ney(f, z, s * 1.35, .95, on); on = f; z += s * 1.35; } bendir(z + .1, 1, .5); sonNota = z + r(4, 7); }); }
-    else if (sahne === 'carsi') { const v = .29; if (mzVar) muz(() => { while (sonNota < t + .25) { const a = adim % 8, o = adim >> 3; if (a === 0 || a === 4) bendir(sonNota, 1, .72); if (a === 1 || a === 3 || a === 6) bendir(sonNota, 0, .8); if (a % 2 === 0 && o % 4 !== 3) kanun(MAKAM[KAN[(o * 5 + (o >> 2)) % 6][a >> 1]], sonNota, .05); if (a === 7 && o % 2) kanun(MAKAM[4], sonNota, .03); adim++; sonNota += v; } }); if (t > kusT) { S.serce(); kusT = t + r(5, 11); } }
+    if (sahne === 'sabah' || sahne === 'sayfa') { if (t > kusT) { Math.random() < .72 ? S.serce() : S.guvercin(); kusT = t + r(1.4, 4.2); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sirada()) { ney(MAKAM[n], z, s, .8, on); on = MAKAM[n]; z += s; } sonNota = z + r(3.5, 6); }); }
+    else if (sahne === 'gece') { if (t > kusT) { S.cirlak(); kusT = t + r(.7, 1.7); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sirada()) { const f = MAKAM[n] / 2; ney(f, z, s * 1.35, .95, on); on = f; z += s * 1.35; } bendir(z + .1, 1, .5); sonNota = z + r(4, 7); }); }
+    else if (sahne === 'carsi') { const v = .29; if (mzVar) muz(() => { while (sonNota < t) { sonNota += v; adim++; } while (sonNota < t + .4) { const a = adim % 8, o = adim >> 3; if (a === 0 || a === 4) bendir(sonNota, 1, .72); if (a === 1 || a === 3 || a === 6) bendir(sonNota, 0, .8); if (a % 2 === 0 && o % 4 !== 3) kanun(MAKAM[KAN[(o * 5 + (o >> 2)) % 6][a >> 1]], sonNota, .05); if (a === 7 && o % 2) kanun(MAKAM[4], sonNota, .03); adim++; sonNota += v; } }); if (t > kusT) { S.serce(); kusT = t + r(5, 11); } }
   }
   return Object.assign(S, {
     ezgi, kur,
     uyan() { try { if (A && donuk && performance.now() - nbT > 2500) { A.close().catch(() => {}); A = null; dok = null; sonNefes = null; donuk = false; nbS = -1; } if (!A) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; kur(new C()); S.sahne(sahne); } if (A.state !== 'running') A.resume().catch(() => {}); } catch (e) {} },
     sustur(k) { kapali = k; if (k) S.dokBit(); if (ana) ana.gain.setTargetAtTime(k ? 0 : 1.9, A.currentTime, .03); if (huB) huB.g.gain.setTargetAtTime(k ? 0 : 1.25, A.currentTime, .03); }, sessiz: () => kapali,
-    muzik(k) { mzVar = k; if (A) { for (const g of [mz, mzY]) g.gain.setTargetAtTime(k ? 1 : 0, A.currentTime, .06); if (k) S.sahne(sahne); } }, muzikVar: () => mzVar,
+    muzik(k) { mzVar = k; if (A) { for (const g of [mz, mzY]) g.gain.setTargetAtTime(k ? 1 : 0, A.currentTime, .06); if (k) S.sahne(sahne, 1); } }, muzikVar: () => mzVar,
     durum: () => A && A.state, uyut() { S.dokBit(); if (A && A.state === 'running') A.suspend().catch(() => {}); },
   });
 })();

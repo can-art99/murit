@@ -50,7 +50,7 @@ const AYAR = {
     tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır']],
     cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar']],
   },
-  sofra: { esik: 30, enCok: 8, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4, satMm: -.35 }, // dün kazana en az esik konduysa öğlen sofra kurulur. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar
+  sofra: { esik: 30, enCok: 8, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4 }, // dün kazana en az esik konduysa öğlen sofra kurulur. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar, satis: herkes doyunca artan tabağın parası
   dilek: { para: 25 },
   // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
   halka: {
