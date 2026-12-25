@@ -9,7 +9,7 @@ const Titre = {
   yap(t) { if (!this.acik) return; const n = performance.now(); if (n - (this.son[t] || -999) < 45) return; this.son[t] = n; const k = this.kopru(); try { k ? k.postMessage(t) : this.varMi() && navigator.vibrate(this.MS[t]); } catch (e) {} },
   // hangi ses hangi titreşimle gelir
   bagla() {
-    const M = { dokun: 'secim', cam: 'hafif', seker: 'hafif', tepsi: 'yumusak', kepenk: 'agir', lamba: 'orta', sevinc: 'basari', burus: 'uyari', basamak: 'basari', miyav: 'yumusak', kapi: () => Sahne.su === Zikir ? null : 'orta', tikir: () => Sahne.su === Carsi ? 'yumusak' : null, bendir: (dum, k) => dum ? k >= 1 ? 'orta' : 'hafif' : 'yumusak' };
+    const M = { dokun: 'secim', cam: 'hafif', seker: 'hafif', kepce: 'orta', tepsi: 'yumusak', kepenk: 'agir', lamba: 'orta', sevinc: 'basari', burus: 'uyari', basamak: 'basari', miyav: 'yumusak', kapi: () => Sahne.su === Zikir ? null : 'orta', tikir: () => Sahne.su === Carsi ? 'yumusak' : null, bendir: (dum, k) => dum ? k >= 1 ? 'orta' : 'hafif' : 'yumusak' };
     for (const ad in M) { const f = Ses[ad], t = M[ad]; Ses[ad] = (...a) => { const q = typeof t === 'function' ? t(...a) : t; if (q) this.yap(q); return f(...a); }; }
   },
 };

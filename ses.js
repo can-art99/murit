@@ -30,6 +30,7 @@ const Ses = (() => {
     cam(k = 1) { if (!var_()) return; const t = sim(); [2093, 3320, 4710, 6240].forEach((f, i) => ton(f * r(.995, 1.005), t, .07 * k / (i + 1), .001, .34 / (1 + i * .4), { y: .4 })); hisir(t, .02, 3800, 1, .06 * k); },
     kasik() { if (!var_()) return; const t = sim(); for (let i = 0; i < 6; i++) { const z = t + i * .105 + r(0, .014), f = i % 2 ? 2480 : 2760; [1, 2.31, 3.7].forEach((k, j) => ton(f * k * r(.99, 1.01), z, .045 / (j + 1), .001, .13, { y: .35 })); } },
     tepsi() { if (!var_()) return; const t = sim(); [392, 611, 1048, 1533].forEach((f, i) => ton(f, t, .05 / (i + 1), .002, .5, { y: .5 })); },
+    kepce() { if (!var_()) return; const t = sim(); hisir(t, .16, 420, 1.1, .2, { f2: 900, at: .03, y: .3 }); [[0, 190, .16], [.07, 250, .12], [.15, 330, .08]].forEach(([d, f, k]) => ton(f * r(.95, 1.05), t + d, k, .006, .1, { f2: f * 1.9, kay: .07, y: .35 })); }, // kepçe kazana dalar
     // --- para ---
     para(n = 1, k = 1) { if (!var_()) return; const t = sim(); for (let i = 0; i < n; i++) { const z = t + i * r(.045, .085), f = r(2050, 2750); [1, 1.52, 2.17, 2.94].forEach((m, j) => ton(f * m, z, .06 * k / (1 + j * .7), .001, r(.07, .16), { y: .28 })); hisir(z, .016, 5200, 1.4, .06 * k); } },
     kagit() { if (!var_()) return; const t = sim(); hisir(t, .13, 2600, .8, .12, { f2: 5200, at: .02 }); hisir(t + .1, .08, 4200, 1, .07); },
