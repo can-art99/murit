@@ -9,7 +9,7 @@ const Titre = {
   yap(t) { if (!this.acik) return; const n = performance.now(); if (n - (this.son[t] || -999) < 45) return; this.son[t] = n; const k = this.kopru(); try { k ? k.postMessage(t) : this.varMi() && navigator.vibrate(this.MS[t]); } catch (e) {} },
   // hangi ses hangi titreşimle gelir
   bagla() {
-    const M = { dokun: 'secim', cam: 'hafif', seker: 'hafif', kepce: 'orta', tepsi: 'yumusak', kepenk: 'agir', lamba: 'orta', sevinc: 'basari', burus: 'uyari', basamak: 'basari', miyav: 'yumusak', kapi: () => Sahne.su === Zikir ? null : 'orta', tikir: () => Sahne.su === Carsi ? 'yumusak' : null, bendir: (dum, k) => dum ? k >= 1 ? 'orta' : 'hafif' : 'yumusak' };
+    const M = { dokun: 'secim', cam: 'hafif', seker: 'hafif', kepce: 'orta', tepsi: 'yumusak', kepenk: 'agir', lamba: 'orta', sevinc: 'basari', burus: 'uyari', basamak: 'basari', miyav: 'yumusak', kapi: () => Sahne.su === Zikir ? null : 'orta', nota: (d, s, k, at) => at ? null : 'hafif', tikir: () => Sahne.su === Carsi ? 'yumusak' : null, bendir: (dum, k) => dum ? k >= 1 ? 'orta' : 'hafif' : 'yumusak' };
     for (const ad in M) { const f = Ses[ad], t = M[ad]; Ses[ad] = (...a) => { const q = typeof t === 'function' ? t(...a) : t; if (q) this.yap(q); return f(...a); }; }
   },
 };
@@ -55,7 +55,7 @@ const Basari = {
 const Panel = {
   su: null, a: 0, foto: null, b: null, sec: null,
   ac(n) { if (!this.su) { const q = this.foto || document.createElement('canvas'); q.width = tuval.width; q.height = tuval.height; q.getContext('2d').drawImage(tuval, 0, 0); this.foto = q; this.a = 0; this.kok = n; } this.su = n; this.b = null; this.sec = null; this.yer(); },
-  kapat() { this.su = null; if (this.foto) this.foto.width = this.foto.height = 1; Zikir.s0 = null; Dugun.s0 = null; }, // zikir ritmi durduğu yerden sürer
+  kapat() { this.su = null; Ses.tutBit(); if (this.foto) this.foto.width = this.foto.height = 1; Zikir.s0 = null; Dugun.s0 = null; }, // zikir ritmi durduğu yerden sürer
   yer() { const h = this.su === 'dolap' ? 1350 : this.su === 'ayar' ? 1000 + (this.evde() ? 0 : 140) : Math.min(H - sT - sB - 60, 1760); this.h = h; this.y = sT + (H - sT - sB - h) / 2; if (this.foto && (this.foto.width !== tuval.width || this.foto.height !== tuval.height)) this.foto.width = 1; },
   evde: () => Sahne.su === Giris,
   satir() { return [['ses', 'Ses', !Ses.sessiz(), ''], ['muzik', 'Müzik', Ses.muzikVar(), Ses.sessiz() ? 'önce sesi aç' : ''], ['titre', 'Titreşim', Titre.acik && Titre.varMi(), Titre.varMi() ? '' : 'yalnızca iPhone uygulamasında']]; },
