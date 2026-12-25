@@ -37,6 +37,8 @@ targets:
         buildPhase: resources
       - path: ../dukkan.js
         buildPhase: resources
+      - path: ../cuzdan.js
+        buildPhase: resources
       - path: ../gunler.js
         buildPhase: resources
       - path: ../ekler.js

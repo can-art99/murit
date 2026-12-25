@@ -50,6 +50,12 @@ const AYAR = {
     tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır'], [1800, 'Kandil dizisi', 'Zikirde vuruşu tutturmak kolaylaşır'], [2600, 'Gül bahçesi', 'Ricaya 10 ₺ daha eklenir'], [3600, 'Kubbe', 'Zikir müritmetreyi daha çok iter']],
     cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar'], [2600, 'Altın semaver', 'Zarf 150 ₺ olur'], [3600, 'Kadife koltuk', 'Zengin bey her sabah gelir'], [5000, 'Saltanat kayığı', 'Zarf 220 ₺ olur']],
   },
+  // CÜZDAN: cebe konan para birikir, gece harcanır. yarin: bir gecede bir kez, ertesi gün işler. kilik: kalıcı, takınca işler
+  cuzdan: {
+    yarin: [['lokum', 'Esnafa lokum', 80, 'Herkesin güveni hemen 6 artar'], ['helva', 'Halkaya helva', 100, 'Yarın akşam 3 kişi fazla gelir'], ['fayton', 'Fayton', 70, 'Yarın bir dükkâna daha uğrarsın'], ['hamam', 'Hamam sefası', 60, 'Dinlenirsin, yarın çay kolay tutar'], ['ziyafet', 'Zengin beye ziyafet', 150, 'Yarın gelir, zarfına 60 ₺ ekler'], ['gizli', 'Gizli iyilik', 200, 'Kapıya bırakırsın, müritmetre yükselir']],
+    kilik: [['gozluk', 'Gözlük', 260, 'Israra daha uzun dayanırlar'], ['papyon', 'Papyon', 180, 'Zarfa 20 ₺ eklenir'], ['gul', 'Yaka gülü', 90, 'Ricaya 5 ₺ eklenir'], ['kostek', 'Köstekli saat', 340, 'Her bahşişe 3 ₺ eklenir']],
+    guven: 6, kisi: 3, mm: 3, zarf: 60,
+  },
   // yol bitince her 'ara' lirada bir yıldız gelir; yol hiç bitmez
   yildiz: { ara: 1200, iyi: ['Hayır yıldızı', 'Her sabah kavanozda 5 ₺ daha'], cep: ['Şan yıldızı', 'Zarfa 10 ₺ eklenir'] },
   sofra: { esik: 30, enCok: 8, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4 }, // dün kazana en az esik konduysa öğlen sofra kurulur. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar, satis: herkes doyunca artan tabağın parası

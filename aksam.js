@@ -39,7 +39,7 @@ function haliCiz(P1) { // ortadaki halı
 // arka sıralar: [sıradaki kişi, x aralığı, zeminden yükseklik, boy, renk]; öndeki dolunca arkadaki dolar
 const SIRA = [[12, 92, -372, .5, '#35266e'], [12, 90, -478, .44, '#2b2162'], [12, 86, -572, .38, '#231c56']], GOLGE = ['zengin', 'bekci', 'balikci', 'itfaiye', 'pehlivan', 'ressam', 'ruya', 'coban', 'davulcu', 'tamirci'];
 function halkaGunluk() { // günde bir: müritmetre iyiyse halka kendiliğinden büyür, kötüyse seyrelir
-  if (S.halkaGun === S.gun) return 0; const ilk = !S.halkaGun && S.gun <= HR.gunden; S.halkaGun = S.gun; if (ilk) return 0; const o = S.halka; S.halka = kisit(o + (kat('kazan', S.top.kazan) >= 6 ? 1 : 0) + HR.gunluk[basamakNo(S.mm)] * (ozel() === 'kandil' && HR.gunluk[basamakNo(S.mm)] > 0 ? 2 : 1), 3, 99); return S.halka - o;
+  if (S.halkaGun === S.gun) return 0; const ilk = !S.halkaGun && S.gun <= HR.gunden; S.halkaGun = S.gun; if (ilk) return 0; const o = S.halka; S.halka = kisit(o + (kat('kazan', S.top.kazan) >= 6 ? 1 : 0) + (keyif('helva') ? AYAR.cuzdan.kisi : 0) + HR.gunluk[basamakNo(S.mm)] * (ozel() === 'kandil' && HR.gunluk[basamakNo(S.mm)] > 0 ? 2 : 1), 3, 99); return S.halka - o;
 }
 // üç akşam ekranının ortak sahnesi
 const Halka = {
