@@ -32,3 +32,5 @@ Kayıt telefonda durur (`murit-deneme-1`). Bu ad değişirse eski kayıtlar aç�
 ## iPhone
 
 Her değişiklikte uygulama derlenir ve simülatörde ekran ekran açılır. TestFlight'a buradan yükleme yapılmaz.
+
+**Zikir korosu:** Piper `en_US-libritts_r-medium` modeliyle söyletildi. Ses verisi LibriTTS-R (Google), CC BY 4.0, openslr.org/141.

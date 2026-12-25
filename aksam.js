@@ -93,14 +93,14 @@ const USUL = [
   ['1 1 1 1 u 1 1 1 1 u', '1 1 h h 1 1 1 h h 1 u', '1 h h 1 h h 1 1 h h 1 U'],
   ['1 1 1 1 u 1 1 h h u', '1 h h 1 1 h h 1 h h u', 'h h 1 h h 1 h h h h 1 U'],
 ];
-// GECENİN SÖZÜ: her akşam başkası gelir. ses: koro ne söyler, ezgi: sözlerin perdesi, ar: kaç vuruşta bir, dum: davulun kalın vuruşları, tempo: büyükse ağır
+// GECENİN SÖZÜ: her akşam başkası gelir. ses: koro ne söyler, ezgi: sözlerin perdesi, dum: davulun kalın vuruşları, tempo: büyükse ağır
 const TARZ = [
-  { id: 'hu', ad: 'Hu', ses: ['hu'], ezgi: [0], ar: 2, dum: [1, 0, 0, 0], tempo: 1 },
-  { id: 'hay', ad: 'Hayy', ses: ['hay'], ezgi: [0, 0, 3, 1.5], ar: 2, dum: [1, 0, 1, 0], tempo: .97 },
-  { id: 'ey', ad: 'Eyy', ses: ['ey'], ezgi: [0, 3, 1.5, 0], ar: 4, dum: [1, 0, 0, 1], tempo: 1.03 },
-  { id: 'huhay', ad: 'Hu, Hayy', ses: ['hu', 'hay'], ezgi: [0, 1.5, 0, -2], ar: 2, dum: [1, 0, 0, 1], tempo: 1 },
-  { id: 'dalga', ad: 'Hu, dalga dalga', ses: ['hu'], ezgi: [0, 1.5, 3, 1.5, 0, -2, 0, 0], ar: 2, dum: [1, 0, 1, 0], tempo: .98 },
-  { id: 'mim', ad: 'Hımm', ses: ['mim'], ezgi: [0, -2, 0, 1.5], ar: 4, dum: [1, 0, 0, 0], tempo: 1.05 },
+  { id: 'hu', ad: 'Hu', ses: ['hu'], ezgi: [0], dum: [1, 0, 1, 0], tempo: 1 },
+  { id: 'hay', ad: 'Hayy', ses: ['hay'], ezgi: [0, 0, 0, 0, 1.5, 1.5, 0, 0], dum: [1, 0, 1, 0], tempo: .98 },
+  { id: 'ey', ad: 'Eyy', ses: ['ey'], ezgi: [0, 0, 1.5, 0], dum: [1, 0, 0, 1], tempo: 1.03 },
+  { id: 'huhay', ad: 'Hu, Hayy', ses: ['hu', 'hay'], ezgi: [0], dum: [1, 0, 1, 0], tempo: 1 },
+  { id: 'dalga', ad: 'Hu, dalga dalga', ses: ['hu'], ezgi: [0, 0, 0, 0, 2, 2, 1, 1, 2, 2, 1, 1, 0, 0, -1, 0], dum: [1, 0, 1, 1], tempo: .98 },
+  { id: 'eyhu', ad: 'Eyy, Hu', ses: ['ey', 'hu'], ezgi: [1.5, 0, 1.5, 0, 0, 0, 0, -1], dum: [1, 0, 0, 0], tempo: 1.04 },
 ];
 function tarzSec() { if (!S.tarz || S.tarz.gun !== S.gun) { const once = S.tarz && S.tarz.id, l = TARZ.filter(q => q.id !== once); S.tarz = { gun: S.gun, id: (S.zikirSay || 0) < 1 ? Hafiza.duy('zktarz', TARZ[0]).id : Hafiza.sec('zktarz', l).id }; } return TARZ.find(q => q.id === S.tarz.id) || TARZ[0]; }
 // her akşam başka dizilir: vuruşlar yer değiştirir, tane sayısı ve uzunluk aynı kalır (yarımlar hep çift gezer)
@@ -131,7 +131,7 @@ const Zikir = {
       const s = Ses.saat(), yeni = s !== this.sonS; this.sonS = s; if (s === null) this.s0 = null; else if (this.s0 === null) this.s0 = s - this.t - dt;
       const e = s === null || !yeni ? 0 : s - this.s0 - this.t - dt; if (Math.abs(e) > .3) this.s0 += e; this.t += dt + (Math.abs(e) > .3 ? 0 : kisit(e * .15, -dt * .5, dt * .5)); // ses saati takılsa da taneler durmaz, geri de gitmez
       if (this.acilis && this.t > -this.b0 * 3 - 3.3) { this.acilis = 0; Ses.neyPlan(.1, .8, S.gun * 4, 1.15); }
-      while (this.pi < this.vurus.length && this.vurus[this.pi].t < this.t + .28) { const v = this.vurus[this.pi++], g = v.t - this.t; if (v.i !== -2) Ses.bendirPlan(g, v.dum, v.t < 0 ? .55 : .3); if (v.ara) Ses.neyPlan(g, v.bt, 4 + 4 * this.pi, 1.15); if (v.i >= 0 && !this.dugun) Ses.huPlan(g, v.i, v.bt, this.hu); if (this.dugun && v.t >= 0 && v.dum) Ses.neyPlan(g, v.bt, this.pi, .55 + .45 * this.uyum); }
+      while (this.pi < this.vurus.length && this.vurus[this.pi].t < this.t + .28) { const v = this.vurus[this.pi++], g = v.t - this.t; if (v.i !== -2) Ses.bendirPlan(g, v.dum, v.t < 0 ? .55 : .42); if (v.ara) Ses.neyPlan(g, v.bt, 4 + 4 * this.pi, 1.15); if (v.i >= 0 && !this.dugun) Ses.huPlan(g, v.i, v.bt, this.hu); if (this.dugun && v.t >= 0 && v.dum) Ses.neyPlan(g, v.bt, this.pi, .55 + .45 * this.uyum); }
       for (const n of this.tane) { if (n.d) continue; if (n.t < this.t - this.et.uz) this.kacir(n); else break; } const n = this.tut; if (n && this.t >= n.t + n.u) { this.tut = null; this.say(n, n.iyi); }
       if ((this.yeniT -= dt) < 0) { this.yeniT = 5.5; if (this.uyum > .72 && this.kisi.length < Math.min(YER.length, this.l.length)) { const k = { id: this.l[this.kisi.length], yuz: 'mutlu', kt: 2, gir: 0, faz: rs(-1, 1) }; this.kisi.push(k); canlan(.8, t => k.gir = t); Ses.kapi(); } else if (this.uyum < .3) { const u = sec(this.kisi); u.uyku = 1; } } if (this.uyum > .6) this.kisi.forEach(k => k.uyku = 0);
       if (this.uyum > .7 && Math.random() < dt * 9 && !az) toz.push({ x: rs(120, 960), y: this.P1 - rs(60, 380), vx: rs(-12, 12), vy: rs(-70, -30), g: -8, t: 0, o: 1.6, s: rs(2, 4), c: '#ffe9a0' });
