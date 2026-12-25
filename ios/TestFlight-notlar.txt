@@ -1,15 +1,16 @@
-Yeni
+Yeni: öğle sofrası
+• Tabaklar tezgâha boş diziliyor. Kepçeyi kazana daldır, tabaklara dök. Bir kepçe iki tabak doldurur.
+• Bütün tabaklar dolunca eskisi gibi misafire dokunup dağıtırsın.
+• Parmağını kaldırmadan ya da tek tek dokunarak doldurabilirsin.
+
+Önceki sürümden
 • Titreşim: çayda, parada, kepenkte ve zikirde bendire her vuruşta.
 • Ayarlar: sağ üstteki dişli. Ses, müzik ve titreşim ayrı ayrı açılıp kapanır, oyun o sırada durur.
 • 15 başarım: dişliden ya da defterden bakılır, oyuna baştan başlayınca silinmez.
 • Akşam ekranları hızlandı (önceki sürümde zikir takılıyordu).
-
-Önceki sürümden: akşam vakti
-• Zikir halkası: tane halkaya girince bendire vur, uzun tanede basılı tut.
-• Sohbet: cevabı seç, basılı tutup anlat, uyutmadan bırak.
-• Halka büyüdükçe 12, 22 ve 33 kişide yeni bir şey açılır.
+• Akşam vakti: zikir halkası, sohbet ve büyüyen topluluk.
 
 Lütfen dene
-• Titreşim zikirde vuruşla aynı anda mı geliyor, gücü rahat mı?
-• Ritim tanelere oturuyor mu? Varsa kulaklıkla da dene.
-• Zikrin ortasında ayarları açıp dön: ritim kaldığı yerden sürüyor mu?
+• Kepçe parmağını rahat takip ediyor mu, tabağı tutturmak kolay mı?
+• Bir kepçenin iki tabak doldurması sana uygun mu?
+• Daldırma ve dökme sesi ile titreşim yerinde mi?
