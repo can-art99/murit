@@ -21,6 +21,8 @@ targets:
         buildPhase: resources
       - path: ../kalem.js
         buildPhase: resources
+      - path: ../kayitlar.js
+        buildPhase: resources
       - path: ../ses.js
         buildPhase: resources
       - path: ../motor.js

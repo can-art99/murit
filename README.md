@@ -13,6 +13,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `olaylar.js` | Kapıyı çalan hikâyeler ve günün dilekleri |
 | `aksam.js` | Akşam: zikir halkası, sohbet, erken yatma |
 | `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
+| `kayitlar.js` | Ses kayıtları ve üretilmiş zikir korosu; `ses-yap/kayit-paket.py` yazar. Kayıtlar CC0: Kenney, OpenGameArt, Freesound (github.com/ChrisWu132/game-sfx derlemesi) |
 | `sohbet.js` | Sohbette sorulan sorular ve cevaplar |
 | `oyun.js` | Ekranlar, kurallar ve kayıt |
 | `motor.js` | Ekran, dokunma, zaman ve çizim yardımcıları |
