@@ -5,6 +5,7 @@ Yeni: akşam vakti! 2. günden sonra, çarşıyla gece kasası arasında.
 • Sohbet: üç kişi soru sorar. Cevabı seç, basılı tutup anlat, uyutmadan bırak.
 • Halka günden güne büyür, 12, 22 ve 33 kişide yeni bir şey açılır.
 • Müritmetre artık daha zor yükseliyor.
+• Akşam ekranları hızlandırıldı.
 
 Lütfen dene
 • Bendire vurduğunda ses hemen geliyor mu, ritim tanelere oturuyor mu? Varsa kulaklıkla da dene.
