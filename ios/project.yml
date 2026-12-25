@@ -29,6 +29,10 @@ targets:
         buildPhase: resources
       - path: ../sohbet.js
         buildPhase: resources
+      - path: ../cesit-soz.js
+        buildPhase: resources
+      - path: ../cesit.js
+        buildPhase: resources
       - path: ../aksam.js
         buildPhase: resources
       - path: ../dukkan.js

@@ -54,7 +54,7 @@ function buhar(x, y, s, t, a = 1) { for (let k = 0; k < 2; k++) { const f = (t *
 const Sahne = { no: 0, su: null, gecis: 1, eski: null };
 function git(s, hizli) {
   if (Sahne.su && !hizli) { const e = Sahne.eski || (Sahne.eski = document.createElement('canvas')); e.width = tuval.width; e.height = tuval.height; e.getContext('2d').drawImage(tuval, 0, 0); Sahne.gecis = 0; Ses.sayfa(); } else Sahne.gecis = 1;
-  Sahne.no++; isler = isler.filter(i => i.hep); toz = []; Sahne.su = s; basili = null; Ses.dokBit(); s.basla && s.basla(); if (Metre.S !== S) { Metre.S = S; Metre.otur(); }
+  Sahne.no++; isler = isler.filter(i => i.hep); toz = []; Sahne.su = s; basili = null; Ses.dokBit(); if (s !== Firtina && yagmurVar(s) !== !!git.y) Ses.yagmur(git.y = yagmurVar(s)); s.basla && s.basla(); if (Metre.S !== S) { Metre.S = S; Metre.otur(); }
 }
 let basili = null, T = 0;
 const nokta = e => ({ x: (e.clientX - ox) / olcek, y: (e.clientY - oy) / olcek });
