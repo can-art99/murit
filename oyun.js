@@ -160,7 +160,7 @@ const Cay = {
     for (const k of this.kus) k.t += dt; if (Math.random() < dt * .3) { const i = Math.random() * 3 | 0; this.kirp[i] = .13; } for (const i in this.kirp) this.kirp[i] -= dt;
   },
   sahneCiz(h, YT, band) { // avlu, dergâhın hâli
-    if (YT - 1088 > band) sp('gok', 0, YT - 1088); sp('avlu', 0, YT); if (h.boya) sp('ev_boya', 0, YT); if (h.z >= 1) sp('altin1', 0, YT); if (h.z >= 2) sp('altin2', 0, YT); if (h.dam >= 1) sp('delik1', 0, YT); if (h.dam >= 2) sp('delik2', 0, YT); if (h.kazan >= G.tok) buhar(298, YT - 858, h.kazan >= G.bol ? 1.1 : .75, T);
+    if (YT - 1088 > band) sp('gok', 0, YT - 1080); sp('avlu', 0, YT); if (h.boya) sp('ev_boya', 0, YT); if (h.z >= 1) sp('altin1', 0, YT); if (h.z >= 2) sp('altin2', 0, YT); if (h.dam >= 1) sp('delik1', 0, YT); if (h.dam >= 2) sp('delik2', 0, YT); if (h.kazan >= G.tok) buhar(298, YT - 858, h.kazan >= G.bol ? 1.1 : .75, T);
     if (h.dam) { const f = (T * .7) % 1; c.save(); c.globalAlpha = 1 - f; c.fillStyle = '#a5dcf4'; c.strokeStyle = Kalem.INK; c.lineWidth = 2; c.beginPath(); c.ellipse(192, YT - 735 + f * f * 90, 5, 8, 0, 0, 7); c.fill(); c.stroke(); c.restore(); }
     if (h.z >= 3) sp('tavus', 0, YT + Math.sin(T * 1.3) * 2); if (h.cesme) sp('cesme', 0, YT);
   },
