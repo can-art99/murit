@@ -29,6 +29,8 @@ targets:
         buildPhase: resources
       - path: ../aksam.js
         buildPhase: resources
+      - path: ../ekler.js
+        buildPhase: resources
       - path: ../oyun.js
         buildPhase: resources
       - path: ../img

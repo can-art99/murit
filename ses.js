@@ -1,6 +1,6 @@
 // SES. Hepsi bu oyun için tarayıcıda üretilir, hazır kayıt yok: çay, cam, kaşık, para, kepenk, kuş, ney, bendir.
 const Ses = (() => {
-  let A = null, ana, yanki, gur, kapali = false, sahne = '', sonNota = 0, adim = 0, kusT = 0, dok = null, titre = null;
+  let A = null, ana, yanki, gur, kapali = false, sahne = '', sonNota = 0, adim = 0, kusT = 0, dok = null, titre = null, mzVar = true, mz = null, mzY = null, mzCal = false;
   const r = (a, b) => a + Math.random() * (b - a), sec = a => a[Math.random() * a.length | 0];
   function kur(ctx) {
     A = ctx; const t = A.sampleRate;
@@ -10,11 +10,11 @@ const Ses = (() => {
     ana.connect(yum); yum.connect(sik); sik.connect(A.destination);
     // ahşap odanın yumuşak yankısı
     const b = A.createBuffer(2, t * 1.5, t); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); let l = 0; for (let i = 0; i < d.length; i++) { l += ((Math.random() * 2 - 1) - l) * .32; d[i] = l * Math.pow(1 - i / d.length, 3.2); } }
-    const k = A.createConvolver(); k.buffer = b; yanki = A.createGain(); yanki.gain.value = .55; yanki.connect(k); k.connect(ana);
+    const k = A.createConvolver(); k.buffer = b; yanki = A.createGain(); yanki.gain.value = .55; yanki.connect(k); k.connect(ana); mz = A.createGain(); mzY = A.createGain(); mz.gain.value = mzY.gain.value = mzVar ? 1 : 0; mz.connect(ana); mzY.connect(yanki);
     gur = A.createBuffer(1, t * 2, t); const g = gur.getChannelData(0); for (let i = 0; i < g.length; i++) g[i] = Math.random() * 2 - 1;
   }
   const zarf = (t, tepe, at, sus) => { const g = A.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(tepe, t + at); g.gain.exponentialRampToValueAtTime(.0001, t + at + sus); return g; };
-  const cik = (n, y = .2) => { n.connect(ana); if (y) { const g = A.createGain(); g.gain.value = y; n.connect(g); g.connect(yanki); } };
+  const cik = (n, y = .2) => { n.connect(mzCal ? mz : ana); if (y) { const g = A.createGain(); g.gain.value = y; n.connect(g); g.connect(mzCal ? mzY : yanki); } };
   function ton(f, t, tepe, at, sus, o = {}) { const v = A.createOscillator(), g = zarf(t, tepe, at, sus); v.type = o.tip || 'sine'; v.frequency.setValueAtTime(f, t); if (o.f2) v.frequency.exponentialRampToValueAtTime(o.f2, t + (o.kay || sus)); v.connect(g); cik(g, o.y); v.start(t); v.stop(t + at + sus + .05); }
   function hisir(t, sure, f, q, tepe, o = {}) { const s = A.createBufferSource(), b = A.createBiquadFilter(), g = zarf(t, tepe, o.at || .005, sure); s.buffer = gur; s.loop = true; b.type = o.tip || 'bandpass'; b.frequency.setValueAtTime(f, t); if (o.f2) b.frequency.exponentialRampToValueAtTime(o.f2, t + sure); b.Q.value = q; s.connect(b); b.connect(g); cik(g, o.y ?? .15); s.start(t, Math.random()); s.stop(t + sure + (o.at || 0) + .05); }
   const sim = () => A.currentTime + .005;
@@ -82,16 +82,18 @@ const Ses = (() => {
   function bendir(t, dum, k = 1) { if (dum) { ton(104, t, .26 * k, .003, .34, { f2: 72, y: .45 }); hisir(t, .1, 260, .8, .09 * k, { y: .3 }); } else { ton(236, t, .06 * k, .002, .09, { f2: 190, y: .4 }); hisir(t, .05, 1900, 1.1, .055 * k, { y: .4 }); } }
   const NEY = [[[4, 1.2], [3, .4], [2, .5], [1, .5], [0, 1.6]], [[0, .5], [2, .5], [3, .9], [4, 1.5]], [[7, 1.1], [6, .4], [5, .4], [4, 1.4]], [[3, .7], [4, .4], [3, .4], [2, .6], [0, 1.5]], [[4, .5], [5, .4], [4, .4], [3, .5], [1, .5], [0, 1.8]]];
   const KAN = [[0, 2, 3, 4], [4, 3, 2, 3], [7, 6, 4, 5], [3, 2, 1, 0], [4, 6, 7, 6], [2, 3, 1, 0]];
+  const muz = f => { mzCal = true; try { f(); } finally { mzCal = false; } };
   function ezgi() { // her karede çağrılır, ileriyi çalar
     if (!var_() || A.state !== 'running') return; const t = A.currentTime;
-    if (sahne === 'sabah' || sahne === 'sayfa') { if (t > kusT) { Math.random() < .72 ? S.serce() : S.guvercin(); kusT = t + r(1.4, 4.2); } if (t > sonNota) { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { ney(MAKAM[n], z, s, .8, on); on = MAKAM[n]; z += s; } sonNota = z + r(3.5, 6); } }
-    else if (sahne === 'gece') { if (t > kusT) { S.cirlak(); kusT = t + r(.7, 1.7); } if (t > sonNota) { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { const f = MAKAM[n] / 2; ney(f, z, s * 1.35, .95, on); on = f; z += s * 1.35; } bendir(z + .1, 1, .5); sonNota = z + r(4, 7); } }
-    else if (sahne === 'carsi') { const v = .29; while (sonNota < t + .25) { const a = adim % 8, o = adim >> 3; if (a === 0 || a === 4) bendir(sonNota, 1, .72); if (a === 1 || a === 3 || a === 6) bendir(sonNota, 0, .8); if (a % 2 === 0 && o % 4 !== 3) kanun(MAKAM[KAN[(o * 5 + (o >> 2)) % 6][a >> 1]], sonNota, .05); if (a === 7 && o % 2) kanun(MAKAM[4], sonNota, .03); adim++; sonNota += v; } if (t > kusT) { S.serce(); kusT = t + r(5, 11); } }
+    if (sahne === 'sabah' || sahne === 'sayfa') { if (t > kusT) { Math.random() < .72 ? S.serce() : S.guvercin(); kusT = t + r(1.4, 4.2); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { ney(MAKAM[n], z, s, .8, on); on = MAKAM[n]; z += s; } sonNota = z + r(3.5, 6); }); }
+    else if (sahne === 'gece') { if (t > kusT) { S.cirlak(); kusT = t + r(.7, 1.7); } if (mzVar && t > sonNota) muz(() => { let z = t + .1, on = 0; for (const [n, s] of sec(NEY)) { const f = MAKAM[n] / 2; ney(f, z, s * 1.35, .95, on); on = f; z += s * 1.35; } bendir(z + .1, 1, .5); sonNota = z + r(4, 7); }); }
+    else if (sahne === 'carsi') { const v = .29; if (mzVar) muz(() => { while (sonNota < t + .25) { const a = adim % 8, o = adim >> 3; if (a === 0 || a === 4) bendir(sonNota, 1, .72); if (a === 1 || a === 3 || a === 6) bendir(sonNota, 0, .8); if (a % 2 === 0 && o % 4 !== 3) kanun(MAKAM[KAN[(o * 5 + (o >> 2)) % 6][a >> 1]], sonNota, .05); if (a === 7 && o % 2) kanun(MAKAM[4], sonNota, .03); adim++; sonNota += v; } }); if (t > kusT) { S.serce(); kusT = t + r(5, 11); } }
   }
   return Object.assign(S, {
     ezgi, kur,
     uyan() { try { if (!A) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; kur(new C()); S.sahne(sahne); } if (A.state !== 'running') A.resume().catch(() => {}); } catch (e) {} },
     sustur(k) { kapali = k; if (k) S.dokBit(); if (ana) ana.gain.setTargetAtTime(k ? 0 : 1.9, A.currentTime, .03); }, sessiz: () => kapali,
+    muzik(k) { mzVar = k; if (A) { for (const g of [mz, mzY]) g.gain.setTargetAtTime(k ? 1 : 0, A.currentTime, .06); if (k) S.sahne(sahne); } }, muzikVar: () => mzVar,
     durum: () => A && A.state, uyut() { S.dokBit(); if (A && A.state === 'running') A.suspend().catch(() => {}); },
   });
 })();

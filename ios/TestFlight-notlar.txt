@@ -1,14 +1,15 @@
-Yeni: akşam vakti! 2. günden sonra, çarşıyla gece kasası arasında.
+Yeni
+• Titreşim: çayda, parada, kepenkte ve zikirde bendire her vuruşta.
+• Ayarlar: sağ üstteki dişli. Ses, müzik ve titreşim ayrı ayrı açılıp kapanır, oyun o sırada durur.
+• 15 başarım: dişliden ya da defterden bakılır, oyuna baştan başlayınca silinmez.
+• Akşam ekranları hızlandı (önceki sürümde zikir takılıyordu).
 
-• Zikir halkası: tesbih taneleri gelir, tane halkaya girince bendire vur. Uzun tanede basılı tut. Uyum artınca yeni kişiler gelip oturur.
-• Kavanoz ortada: para girer ama müritmetre iner.
-• Sohbet: üç kişi soru sorar. Cevabı seç, basılı tutup anlat, uyutmadan bırak.
-• Halka günden güne büyür, 12, 22 ve 33 kişide yeni bir şey açılır.
-• Müritmetre artık daha zor yükseliyor.
-• Akşam ekranları hızlandırıldı.
+Önceki sürümden: akşam vakti
+• Zikir halkası: tane halkaya girince bendire vur, uzun tanede basılı tut.
+• Sohbet: cevabı seç, basılı tutup anlat, uyutmadan bırak.
+• Halka büyüdükçe 12, 22 ve 33 kişide yeni bir şey açılır.
 
 Lütfen dene
-• Bendire vurduğunda ses hemen geliyor mu, ritim tanelere oturuyor mu? Varsa kulaklıkla da dene.
-• Mırıltı ve ney kulağa hoş geliyor mu?
-• Halka ekranı akıcı mı?
-• Sohbette bırakma anı belli oluyor mu?
+• Titreşim zikirde vuruşla aynı anda mı geliyor, gücü rahat mı?
+• Ritim tanelere oturuyor mu? Varsa kulaklıkla da dene.
+• Zikrin ortasında ayarları açıp dön: ritim kaldığı yerden sürüyor mu?

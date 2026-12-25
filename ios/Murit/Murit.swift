@@ -52,6 +52,7 @@ struct OyunGorunumu: UIViewRepresentable {
         // Oyunun sesi dokunuş beklemeden açılabilsin.
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.allowsInlineMediaPlayback = true
+        ayar.userContentController.add(context.coordinator, name: "titre")
         #if DEBUG
         ayar.userContentController.addUserScript(WKUserScript(
             source: "window.hataListesi=[];addEventListener('error',e=>hataListesi.push(String(e.message)));addEventListener('unhandledrejection',e=>hataListesi.push(String(e.reason)));{const w=console.warn;console.warn=(...a)=>{hataListesi.push(a.join(' '));w(...a)}}",
@@ -72,8 +73,24 @@ struct OyunGorunumu: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {}
 
-    final class Koordinator: NSObject, WKNavigationDelegate {
+    final class Koordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
+        private let secim = UISelectionFeedbackGenerator()
+        private let bildirim = UINotificationFeedbackGenerator()
+        private let darbe: [String: UIImpactFeedbackGenerator] = [
+            "yumusak": .init(style: .soft), "hafif": .init(style: .light), "orta": .init(style: .medium), "agir": .init(style: .heavy),
+        ]
+
+        /// Oyundan gelen titreşim isteği. Motor her vuruştan sonra hazır tutulur, zikirde gecikme olmasın.
+        func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
+            guard let tur = ileti.body as? String else { return }
+            switch tur {
+            case "secim": secim.selectionChanged(); secim.prepare()
+            case "basari": bildirim.notificationOccurred(.success)
+            case "uyari": bildirim.notificationOccurred(.warning)
+            default: darbe[tur]?.impactOccurred(); darbe[tur]?.prepare()
+            }
+        }
 
         override init() {
             super.init()
@@ -133,12 +150,13 @@ struct OyunGorunumu: UIViewRepresentable {
                  else if(sahne==='gece')git(Gece)
                  else if(sahne==='sayfa'){S.haber=[['yeni:mufettis',SOZ.haber.yeni.mufettis],['kazan',SOZ.haber.tabak(8)]];git(Sayfa)}
                  else if(sahne==='defter')Defter.ac(Sayfa);
+                 else if(sahne==='ayarlar'||sahne==='basarim'){git(Sokak);await new Promise(r=>setTimeout(r,1500));Panel.ac(sahne==='ayarlar'?'ayar':'basari');for(const t of Object.keys(Titre.MS))Titre.yap(t)}
                 }else{S=S||yeniOyun();Kayit.yaz()}
                 await new Promise(r=>setTimeout(r,2500));
                 let kare=0;const t0=performance.now();await new Promise(r=>{const f=()=>{kare++;performance.now()-t0<3000?requestAnimationFrame(f):r()};f()});
                 return JSON.stringify({sahne,en:innerWidth,boy:innerHeight,dpr:devicePixelRatio,H,ust:Math.round(sT),alt:Math.round(sB),kareSn:Math.round(kare/3),
                  yaziTipi:document.fonts.check('40px "Laila Oyun"'),ses:Ses.durum(),resim:Object.keys(RES).length,
-                 kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
+                 titre:Titre.varMi(),kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
                 """
                 webView.callAsyncJavaScript(js, arguments: ["sahne": sahne], in: nil, in: .page) { sonuc in
                     switch sonuc {

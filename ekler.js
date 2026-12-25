@@ -1,0 +1,85 @@
+// EKLER: titreşim, başarımlar ve ayarlar. Oyunun üstüne açılan panel oyunu durdurur, kapanınca kaldığı yerden sürer.
+const ayarOku = (k, y) => { try { return localStorage.getItem(KAYIT + k) ?? y; } catch (e) { return y; } }, ayarYaz = (k, v) => { try { localStorage.setItem(KAYIT + k, v); } catch (e) {} };
+
+// ================= TİTREŞİM: iPhone uygulamasında gerçek dokunuş motoru, Android tarayıcıda kısa titreşim =================
+const Titre = {
+  acik: true, son: {}, MS: { secim: 8, yumusak: 10, hafif: 12, orta: 20, agir: 38, basari: [14, 60, 22], uyari: [22, 70, 22] },
+  kopru: () => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.titre,
+  varMi() { return !!this.kopru() || (!!navigator.vibrate && /Android/i.test(navigator.userAgent)); },
+  yap(t) { if (!this.acik) return; const n = performance.now(); if (n - (this.son[t] || -999) < 45) return; this.son[t] = n; const k = this.kopru(); try { k ? k.postMessage(t) : this.varMi() && navigator.vibrate(this.MS[t]); } catch (e) {} },
+  // hangi ses hangi titreşimle gelir
+  bagla() {
+    const M = { dokun: 'secim', cam: 'hafif', seker: 'hafif', tepsi: 'yumusak', kepenk: 'agir', lamba: 'orta', sevinc: 'basari', burus: 'uyari', basamak: 'basari', miyav: 'yumusak', kapi: () => Sahne.su === Zikir ? null : 'orta', tikir: () => Sahne.su === Carsi ? 'yumusak' : null, bendir: (dum, k) => dum ? k >= 1 ? 'orta' : 'hafif' : 'yumusak' };
+    for (const ad in M) { const f = Ses[ad], t = M[ad]; Ses[ad] = (...a) => { const q = typeof t === 'function' ? t(...a) : t; if (q) this.yap(q); return f(...a); }; }
+  },
+};
+Titre.bagla();
+
+// ================= BAŞARIMLAR: oyun baştan başlasa da silinmez =================
+const BASARI = [
+  { id: 'ilkcay', ad: 'İlk demlik', t: 'Bir çayı tam istendiği gibi ver', k: s => [s.iyi || 0, 1] },
+  { id: 'demli', ad: 'Eli ayarında', t: 'Toplam 25 çayı tam istendiği gibi ver', k: s => [s.iyi || 0, 25] },
+  { id: 'sofra', ad: 'Tabaklar boş', t: 'Sofradan beş kez herkesi tok kaldır', k: s => [s.sofra || 0, 5] },
+  { id: 'gonul', ad: 'Kırk yıllık hatır', t: 'Bir esnafın güvenini 90’a çıkar', k: () => [Math.round(Math.max(...Object.values(S.guven))), 90] },
+  { id: 'kepenk', ad: 'Fazla ısrar', t: 'Israrınla bir esnafa kepenk indirt', k: s => [s.kepenk || 0, 1] },
+  { id: 'zikir', ad: 'Halkaya katıldı', t: 'Bir zikri uyumla bitir', k: s => [s.zikir || 0, 1] },
+  { id: 'tane', ad: 'Otuz üç tane', t: 'Tek zikirde 33 tanenin hepsini tuttur', k: s => [s.tane || 0, 33] },
+  { id: 'halka', ad: 'Minder yetmedi', t: 'Halkayı 33 kişiye çıkar', k: () => [S.halka, 33] },
+  { id: 'soz', ad: 'Tadında bıraktı', t: 'Bir sohbette üç sözü de tadında bırak', k: s => [s.soz || 0, 3] },
+  { id: 'uyku', ad: 'Ninni gibi', t: 'Tek sohbette 5 kişiyi uyut', k: s => [s.uyku || 0, 5] },
+  { id: 'dam', ad: 'Tas kalktı', t: 'Dergâhın damını onart', k: () => [Math.min(S.top.tamir, G.dam), G.dam] },
+  { id: 'dilek', ad: 'Dilek ortağı', t: 'Tek oyunda beş dileği yerine getir', k: () => [S.yildiz, 5] },
+  { id: 'ust', ad: AYAR.mm.basamak[AYAR.mm.basamak.length - 1].ad, t: 'Müritmetrede en üst basamağa çık', k: () => [basamakNo(S.mm), MM.basamak.length - 1] },
+  { id: 'alt', ad: 'Kedi gördü', t: `Müritmetrede ${AYAR.mm.basamak[0].ad} basamağına düş`, k: () => [S.gun > 1 && basamakNo(S.mm) === 0 ? 1 : 0, 1] },
+  { id: 'son', ad: 'On dört sabah', t: 'On dört günü tamamla', k: () => [S.bitti ? AYAR.gunSayisi : Math.min(AYAR.gunSayisi, S.gun - 1), AYAR.gunSayisi] },
+];
+const Basari = {
+  v: { a: {}, s: {} }, sira: [], su: null, t: 0,
+  oku() { try { const q = JSON.parse(ayarOku('-basari', '')); if (q && q.a && q.s) this.v = q; } catch (e) {} }, yaz() { ayarYaz('-basari', JSON.stringify(this.v)); },
+  sayi() { return BASARI.filter(b => this.v.a[b.id]).length; },
+  say(k, n = 1) { this.v.s[k] = (this.v.s[k] || 0) + n; this.yaz(); this.bak(); }, en(k, n) { if (n > (this.v.s[k] || 0)) { this.v.s[k] = n; this.yaz(); } this.bak(); },
+  bak() { if (!S) return; let y = 0; for (const b of BASARI) { if (this.v.a[b.id]) continue; const [n, h] = b.k(this.v.s); if (n >= h) { this.v.a[b.id] = 1; this.sira.push(b); y = 1; } } if (y) this.yaz(); },
+  yuru(dt) { if (!this.su) { if (!this.sira.length || Sahne.gecis < 1) return; this.su = this.sira.shift(); this.t = 0; Ses.basamak(); } this.t += dt; if (this.t > 3.2) this.su = null; },
+  ciz() { const b = this.su; if (!b) return; const a = Math.min(1, this.t * 4, (3.2 - this.t) * 4), y = Ust.y + 84; c.save(); c.globalAlpha = Math.max(0, a); c.translate(540, y - (1 - cik(a)) * 160); kalip('bildiri', [-540, -110, 1080, 230], 1, () => Kalem.kitabe(c, 980, 176, { f: '#fbdc8c', sd: '#dcae3f', icr: '#b3712a' })); this.resim(b.id, -370, 0, 66, 1); yaz('Başarım kazandın', -284, -22, 34, { a: 'left', f: 'govde', c: '#8a3b1c' }); yaz(b.ad, -284, 38, 54, { a: 'left' }); c.restore(); },
+  resim(id, x, y, r, oldu) { // yuvarlak rozet; kazanılmamışsa soluk
+    c.save(); c.translate(x, y); c.scale(r / 82, r / 82); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(0, 0, 87, 0, 7); c.fill(); c.fillStyle = oldu ? '#dca32e' : '#b9ab90'; c.beginPath(); c.arc(0, 0, 82, 0, 7); c.fill(); c.beginPath(); c.arc(0, 0, 72, 0, 7); c.fillStyle = { kepenk: '#8f6fc0', alt: '#8f6fc0', uyku: '#4a5cb0', halka: '#4a5cb0', soz: '#8fc4d6', son: '#8fc4d6', ust: '#f9a88c' }[id] || '#fff1c4'; c.fill(); c.clip();
+    const yz = t => yaz(t, 0, 24, 66, { f: 'sayi', c: '#fff8e2', k: Kalem.INK, kw: 12 });
+    if (id === 'ilkcay') bardak(0, 62, .62, { dem: .3, su: .5 }); else if (id === 'demli') for (const [q, d] of [[-36, .2], [36, .55], [0, .34]]) bardak(q, q ? 44 : 62, .48, { dem: d, su: .8 - d }); else if (id === 'sofra') sp('kazan', 0, 54, { s: .46 }); else if (id === 'gonul') kalp(0, 2, 50, 1); else if (id === 'kepenk') sp('i_kapali', -82, 6, { s: .92 }); else if (id === 'zikir') Zikir.bendirCiz.call({ zip: 0, dalga: [] }, 0, 0, 50);
+    else if (id === 'tane') { for (let i = 0; i < 11; i++) { const u = i * .571 - 1.57; c.fillStyle = Kalem.INK; c.beginPath(); c.arc(Math.cos(u) * 52, Math.sin(u) * 52, 13, 0, 7); c.fill(); c.fillStyle = i ? '#ee8b34' : '#35b3a4'; c.beginPath(); c.arc(Math.cos(u) * 52, Math.sin(u) * 52, 10, 0, 7); c.fill(); } yaz('33', 0, 17, 46, { f: 'sayi' }); }
+    else if (id === 'halka') { sp('postaci', -46, 74, { s: .3 }); sp('teyze', 46, 74, { s: .3 }); sp('ruya', 0, 86, { s: .34 }); } else if (id === 'soz') { c.translate(0, -8); Kalem.balon(c, 112, 70, 14, 52); c.fillStyle = '#e4472c'; for (const q of [-26, 0, 26]) { c.beginPath(); c.arc(q, 0, 7, 0, 7); c.fill(); } } else if (id === 'uyku') { yaz('z', -30, 40, 60, { c: '#fff8e2' }); yaz('z', 6, 12, 76, { c: '#fff8e2' }); yaz('z', 40, -20, 52, { c: '#fff8e2' }); }
+    else if (id === 'dam') sp('takim', 0, 50, { s: .44 }); else if (id === 'dilek') sp('yildiz', 0, 0, { s: 1.5 }); else if (id === 'ust') Metre.govde(0, 4, .62, 97); else if (id === 'alt') sp('gkedi0', 0, 74, { s: .5 }); else yz('14'); c.restore(); if (!oldu) { c.save(); c.globalAlpha *= .62; c.fillStyle = '#e9dcbc'; c.beginPath(); c.arc(x, y, r * .88, 0, 7); c.fill(); c.restore(); }
+  },
+};
+
+// ================= PANEL: ayarlar ve başarımlar =================
+const Panel = {
+  su: null, a: 0, foto: null, b: null, sec: null,
+  ac(n) { if (!this.su) { const q = this.foto || document.createElement('canvas'); q.width = tuval.width; q.height = tuval.height; q.getContext('2d').drawImage(tuval, 0, 0); this.foto = q; this.a = 0; this.kok = n; } this.su = n; this.b = null; this.sec = null; this.yer(); },
+  kapat() { this.su = null; if (this.foto) this.foto.width = this.foto.height = 1; Zikir.s0 = null; }, // zikir ritmi durduğu yerden sürer
+  yer() { const h = this.su === 'ayar' ? 1000 + (this.evde() ? 0 : 140) : Math.min(H - sT - sB - 60, 1760); this.h = h; this.y = sT + (H - sT - sB - h) / 2; if (this.foto && (this.foto.width !== tuval.width || this.foto.height !== tuval.height)) this.foto.width = 1; },
+  evde: () => Sahne.su === Giris,
+  satir() { return [['ses', 'Ses', !Ses.sessiz(), ''], ['muzik', 'Müzik', Ses.muzikVar(), Ses.sessiz() ? 'önce sesi aç' : ''], ['titre', 'Titreşim', Titre.acik && Titre.varMi(), Titre.varMi() ? '' : 'yalnızca iPhone uygulamasında']]; },
+  dugme() { const y = this.y, h = this.h; if (this.su === 'basari') return [[this.kok === 'basari' ? 'kapat' : 'ayar', 540, y + h - 100, 420, this.kok === 'basari' ? 'Kapat' : 'Geri', 1]]; const L = [['basari', 540, y + 700, 700, `Başarımlar ${Basari.sayi()}/${BASARI.length}`, 0]]; if (!this.evde()) L.push(['ev', 540, y + 840, 700, 'Ana ekrana dön', 0]); L.push(['kapat', 540, y + h - 120, 700, this.evde() ? 'Tamam' : 'Oyuna dön', 1]); return L; },
+  hangi(p) { for (const [n, x, y, w] of this.dugme()) if (Math.abs(p.x - x) < w / 2 + 10 && Math.abs(p.y - y) < 64) return n; if (this.su === 'ayar') { if (p.x > 90 && p.x < 990) { const i = Math.floor((p.y - this.y - 190) / 140); if (i >= 0 && i < 3) return this.satir()[i][0]; } } else { const [u, rh] = this.izgara(), i = Math.floor((p.y - u) / rh), j = Math.floor((p.x - 75) / 310); if (i >= 0 && i < 5 && j >= 0 && j < 3) return 'r' + (i * 3 + j); } return p.y < this.y || p.y > this.y + this.h || p.x < 50 || p.x > 1030 ? 'dis' : null; },
+  izgara() { const u = this.y + 196; return [u, (this.h - 196 - 360) / 5]; },
+  bas(p) { this.b = this.hangi(p); if (this.b && this.b !== 'dis') Ses.dokun(); },
+  birak(p, iptal) {
+    const b = this.b; this.b = null; if (iptal || !b || this.hangi(p) !== b) return; if (b[0] === 'r' && b.length < 4) { this.sec = +b.slice(1); return; }
+    if (b === 'ses') { Ses.sustur(!Ses.sessiz()); ayarYaz('-ses', Ses.sessiz() ? '0' : '1'); Ses.cam(.6); } else if (b === 'muzik') { Ses.muzik(!Ses.muzikVar()); ayarYaz('-muzik', Ses.muzikVar() ? '1' : '0'); } else if (b === 'titre') { if (!Titre.varMi()) return; Titre.acik = !Titre.acik; ayarYaz('-titre', Titre.acik ? '1' : '0'); Titre.yap('orta'); }
+    else if (b === 'basari' || b === 'ayar') this.ac(b); else if (b === 'ev') { this.kapat(); git(Giris); } else this.kapat();
+  },
+  yuru(dt) { this.a = Math.min(1, this.a + dt * 5); },
+  ciz() {
+    const { y, h } = this, a = cik(this.a); if (this.foto && this.foto.width > 1) c.drawImage(this.foto, 0, 0, W, H); c.fillStyle = `rgba(16,12,52,${.62 * a})`; c.fillRect(0, 0, W, H); c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 90);
+    kalip('panel' + [y, h].map(Math.round), [30, y - 20, 1020, h + 50], 1, () => { const K = (d, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(50 - d, y - d, 980 + 2 * d, h + 2 * d, 46 + d); c.fill(); }; c.save(); c.translate(6, 12); K(4, 'rgba(10,8,40,.4)'); c.restore(); K(5, Kalem.INK); c.save(); c.beginPath(); c.roundRect(50, y, 980, h, 46); c.clip(); kagit(y, h); c.restore(); c.strokeStyle = '#dca32e'; c.lineWidth = 5; c.beginPath(); c.roundRect(70, y + 20, 940, h - 40, 32); c.stroke(); });
+    if (this.su === 'ayar') {
+      yaz('Ayarlar', 540, y + 128, 76, { c: '#1b2f73' }); this.satir().forEach(([n, ad, ac, alt], i) => { const Y = y + 260 + i * 140; c.strokeStyle = 'rgba(122,90,58,.3)'; c.lineWidth = 3; c.beginPath(); c.moveTo(120, Y + 70); c.lineTo(960, Y + 70); c.stroke(); c.save(); if (alt) c.globalAlpha *= .6; yaz(ad, 130, Y + (alt ? 2 : 18), 52, { a: 'left' }); if (alt) yaz(alt, 130, Y + 44, 32, { a: 'left', f: 'govde', c: '#7a5a3a' }); this.anahtar(880, Y, ac); c.restore(); });
+    } else {
+      yaz('Başarımlar', 540, y + 122, 68, { c: '#1b2f73' }); yaz(`${BASARI.length} başarımdan ${Basari.sayi()} tanesi senin`, 540, y + 170, 33, { f: 'govde', c: '#7a5a3a' }); const [u, rh] = this.izgara(), r = Math.min(78, rh * .33);
+      BASARI.forEach((b, i) => { const x = 230 + (i % 3) * 310, Y = u + (i / 3 | 0) * rh + r + 14, o = Basari.v.a[b.id]; if (this.sec === i) { c.fillStyle = 'rgba(251,220,140,.75)'; c.beginPath(); c.roundRect(x - 150, Y - r - 14, 300, rh - 4, 26); c.fill(); } const g = r + 12; if (RES.oda22 && RES.d_kasap) { c.save(); c.translate(x, Y); kalip('rz' + [b.id, o ? 1 : 0, Math.round(r)], [-g, -g, 2 * g, 2 * g], 1, () => Basari.resim(b.id, 0, 0, r, o)); c.restore(); } else Basari.resim(b.id, x, Y, r, o); yaz(b.ad, x, Y + r + 38, 32, { c: o ? '#8a3b1c' : '#7a6a52' }); });
+      const b = BASARI[this.sec], Y = y + h - 252; if (b) { const [n, t] = b.k(Basari.v.s), o = Basari.v.a[b.id]; yaz(b.t, 540, Y, 38, { f: 'govde' }); yaz(o ? 'Kazandın' : t > 1 ? `${Math.min(n, t)} / ${t}` : 'Henüz değil', 540, Y + 50, 36, { c: o ? '#2a8f8a' : '#ab2830' }); } else yaz('Birine dokun, nasıl kazanıldığını gör', 540, Y + 22, 34, { f: 'govde', c: '#7a5a3a' });
+    }
+    for (const [n, x, Y, w, t, ana] of this.dugme()) dugmeCiz(x, Y, w, t, ana, this.b === n); c.restore();
+  },
+  anahtar(x, y, ac) { c.fillStyle = Kalem.INK; c.beginPath(); c.roundRect(x - 74, y - 40, 148, 80, 40); c.fill(); c.fillStyle = ac ? '#2a8f8a' : '#c9bfae'; c.beginPath(); c.roundRect(x - 69, y - 35, 138, 70, 35); c.fill(); const X = x + (ac ? 34 : -34); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(X, y, 34, 0, 7); c.fill(); c.fillStyle = '#fff7e3'; c.beginPath(); c.arc(X, y, 29.5, 0, 7); c.fill(); },
+};

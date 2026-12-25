@@ -12,6 +12,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `sozler.js` | Misafir, esnaf ve haber sözleri |
 | `olaylar.js` | Kapıyı çalan hikâyeler ve günün dilekleri |
 | `aksam.js` | Akşam: zikir halkası, sohbet, erken yatma |
+| `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
 | `sohbet.js` | Sohbette sorulan sorular ve cevaplar |
 | `oyun.js` | Ekranlar, kurallar ve kayıt |
 | `motor.js` | Ekran, dokunma, zaman ve çizim yardımcıları |
