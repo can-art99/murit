@@ -8,7 +8,7 @@ const HANIM = ['teyze', 'ogretmen', 'terzi', 'hemsire']; // akşam halkasında o
 const halkaDurak = () => HR.durak.filter(d => S.halka >= d[0]).length;
 function halkaKisi() { // bugün gelenler: rüyacı dede başta, sonra misafirler ve güveni yüksek esnaf
   const m = acik(AYAR.misafirler).filter(k => k !== 'ruya' && !HANIM.includes(k)), e = Object.keys(AYAR.esnaflar).filter(k => !HANIM.includes(k) && S.gun >= AYAR.esnaflar[k].gunden && !(S.kapali[k] > 0) && S.guven[k] >= HR.esnafGuven);
-  e.forEach(k => yukle('e_' + k).catch(() => {})); const l = []; for (let i = 0; i < Math.max(m.length, e.length); i++) { const a = m[(i + S.gun) % Math.max(1, m.length)], b = e[(i + S.gun) % Math.max(1, e.length)]; if (i < m.length) l.push(a); if (i < e.length) l.push(b); } return ['ruya', ...l].filter(k => RES[HARITA[k][0]]);
+  e.forEach(k => yukle('e_' + k).catch(() => {})); const l = []; for (let i = 0; i < Math.max(m.length, e.length); i++) { const a = m[(i + S.gun * 5) % Math.max(1, m.length)], b = e[(i + S.gun) % Math.max(1, e.length)]; if (i < m.length) l.push(a); if (i < e.length) l.push(b); } return ['ruya', ...l].filter(k => RES[HARITA[k][0]]);
 }
 // Hız: kıpırdamayan şekiller (halı, minder, diz, bendir, düğme) bir kez çizilir, sonra resmi kullanılır. b: [sol, üst, en, boy]
 const kalipBellek = new Map();
