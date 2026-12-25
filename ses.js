@@ -54,6 +54,20 @@ const Ses = (() => {
     sevinc() { if (!var_()) return; const t = sim(); [0, 2, 4].forEach((n, i) => kanun(MAKAM[n + 2], t + i * .09, .1)); },
     burus() { if (!var_()) return; const t = sim(); [3, 2, 0].forEach((n, i) => kanun(MAKAM[n] / 2, t + i * .12, .09)); },
   };
+  // --- akşam: bendir, topluluğun mırıltısı, ney. gec: şu andan kaç saniye sonra duyulsun ---
+  let sonNefes = null;
+  const gecikme = () => Math.min(.3, A.outputLatency || A.baseLatency || 0);
+  S.saat = () => A && A.state === 'running' ? A.currentTime - gecikme() : null; // duyulan sesin saati
+  const ileri = g => Math.max(A.currentTime + .003, A.currentTime + g - gecikme());
+  S.bendir = (dum, k = 1) => { if (!var_()) return; const t = A.currentTime + .002; bendir(t, dum, dum ? 2.5 * k : 2.2 * k); if (dum) { ton(208, t, .17 * k, .002, .16, { f2: 150, y: .5 }); for (let i = 0; i < 3; i++) hisir(t + .012 + i * .014, .03, 5200, 2.4, .018 * k); } };
+  S.bendirPlan = (g, dum, k) => { if (var_()) bendir(ileri(g), dum, k * (dum ? 1 : 1.5)); };
+  S.neyPlan = (g, bt, i, k) => { if (!var_()) return; const C = NEY[(i >> 2) % NEY.length], z = ileri(g), top = C.reduce((a, q) => a + q[1], 0); let u = z, on = 0; for (const [n, s] of C) { const d = s / top * bt * 3.8; ney(MAKAM[n], u, d, .62 * k, on); on = MAKAM[n]; u += d; } };
+  S.nefes = (sure, k = 1) => { // kalabalığın kapalı ağızla mırıltısı, söz yok
+    if (!var_()) return; const t = A.currentTime + .004, g = A.createGain(), l = A.createBiquadFilter(), b = A.createBiquadFilter(), bg = A.createGain(), at = Math.min(.09, sure * .3); l.type = 'lowpass'; l.frequency.value = 520; l.Q.value = .8; b.type = 'bandpass'; b.frequency.value = 820; b.Q.value = 3; bg.gain.value = .35; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.046 * k, t + at); g.gain.setValueAtTime(.046 * k, t + Math.max(at, sure - .12)); g.gain.linearRampToValueAtTime(.0001, t + sure + .14); l.connect(g); b.connect(bg); bg.connect(g); cik(g, .8);
+    const L = [1, .5, .994, 1.007, .7492].map((m, i) => { const v = A.createOscillator(); v.type = 'sawtooth'; v.frequency.setValueAtTime(RE / 2 * m * .97, t + i * .006); v.frequency.linearRampToValueAtTime(RE / 2 * m, t + .1); const q = A.createGain(); q.gain.value = i === 4 ? .45 : .8; v.connect(q); q.connect(l); q.connect(b); v.start(t); v.stop(t + sure + .2); return v; }); sonNefes = { g, L };
+  };
+  S.nefesBit = () => { if (!sonNefes) return; const t = A.currentTime; try { sonNefes.g.gain.cancelScheduledValues(t); sonNefes.g.gain.setTargetAtTime(0, t, .05); } catch (e) {} sonNefes = null; };
+  S.laf = () => { if (!var_()) return; const t = sim(), f = r(150, 205); ton(f, t, .05, .012, r(.05, .1), { tip: 'triangle', f2: f * r(.85, 1.2), y: .25 }); ton(f * r(3.4, 5), t, .012, .01, .05, { y: .2 }); }; // sohbetin mırıl mırıl sesi
   // --- ezgi: uşşak tadında dizi, ney ve kanun; cümleler bu oyun için yazıldı ---
   const RE = 293.66, MAKAM = [0, 1.5, 3, 5, 7, 8, 10, 12, 13.5, 15].map(n => RE * Math.pow(2, n / 12));
   function ney(f, t, s, k = 1, once) {

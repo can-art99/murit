@@ -1,13 +1,13 @@
-Mürit Simülatörü'nün ilk deneme sürümü.
+Yeni: akşam vakti! 2. günden sonra, çarşıyla gece kasası arasında.
 
-• Dikey oynanır: sabah çay doldur, öğlen yemek dağıt ve çarşıya çık, kapıyı çalana cevap ver, gece parayı paylaştır.
-• Çayda sıra yok, istediğin misafirden başla.
-• Çarşıda günde üç dükkânı sen seçersin.
-• 14 gün sürer, sonra "Mahallede kal" ile devam eder.
+• Zikir halkası: tesbih taneleri gelir, tane halkaya girince bendire vur. Uzun tanede basılı tut. Uyum artınca yeni kişiler gelip oturur.
+• Kavanoz ortada: para girer ama müritmetre iner.
+• Sohbet: üç kişi soru sorar. Cevabı seç, basılı tutup anlat, uyutmadan bırak.
+• Halka günden güne büyür, 12, 22 ve 33 kişide yeni bir şey açılır.
+• Müritmetre artık daha zor yükseliyor.
 
 Lütfen dene
-• Üstteki yazılar ve alttaki düğmeler rahat görünüp basılıyor mu?
-• Oyun akıcı mı, telefon ısınıyor mu?
-• Sesler çalıyor mu, sessize alınca susuyor mu?
-• Kapatıp açınca kaldığın yerden sürüyor mu?
-• Müritmetre fazla kolay mı yükseliyor?
+• Bendire vurduğunda ses hemen geliyor mu, ritim tanelere oturuyor mu? Varsa kulaklıkla da dene.
+• Mırıltı ve ney kulağa hoş geliyor mu?
+• Halka ekranı akıcı mı?
+• Sohbette bırakma anı belli oluyor mu?

@@ -39,7 +39,7 @@ const OLAY = [
     a: { y: 'Duvara asalım', k: 'Herkes görsün', s: 'Astık. Zengin bey “kim bu abi” diyor.', mm: 1, g: 6 }, b: { y: 'Sakla, bende dursun', k: 'Kimse bilmesin', s: 'Bilmesin. Ben de bilmiyorum.', mm: 3 } },
   { id: 'vitrin', kim: 'berber', gun: [6, 13], t: 'Kavanozu benim vitrine koy. Traş olan atar, atmayan kolonyayı koklar.',
     a: { y: 'Koyalım', k: '+60 ₺', s: 'İlk günden doldu. Bir de düğme atmışlar.', para: 60 }, b: { y: 'Kendim gezerim', k: 'Selam da lazım', s: 'Doğru. Kavanoz hâl hatır soramaz.', mm: 1.5, g: { berber: 15 } } },
-  { id: 'sohbet', kim: 'ruya', gun: [4, 11], t: 'Bu akşam sohbeti sen yapacaksın evladım. Ne anlatırsın?',
+  { id: 'sohbet', kim: 'ruya', gun: [4, 11], t: 'Kahveden haber geldi, “bir gün de bizde konuşsun” diyorlar. Ne anlatırsın evladım?',
     a: { y: 'Kendi hatalarımı', k: 'Uzun sürebilir', s: 'Herkes güldü. Sonra herkes bir tane daha anlattı.', mm: 3, g: 3 }, b: { y: 'Kendi başarılarımı', k: 'Zengin bey +70 ₺ verir', s: 'Güzeldi. İkinci saatinde uyumuşum.', para: 70, mm: -2.5 } },
   { id: 'sube', kim: 'zengin', gun: [8, 10], tam: 8, t: 'Aklımda bir iş var: Dergâh Ekspres. Şube açalım, yarı yarıya!',
     a: { y: 'Şubesi olmaz bunun', k: 'Bir ocak, bir kedi', s: 'Yazık. Tabelası bile hazırdı.', mm: 3 }, b: { y: 'Kaç şube?', k: '+200 ₺ peşin', s: 'Bravo! Önce kasa alıyoruz, çayı sonra düşünürüz.', para: 200, mm: -5 } },
@@ -64,6 +64,8 @@ const DILEK = [
   { id: 'kazan', t: 'Bu gece kazana 60 ₺ koy', k: (b, p) => p.kazan >= 60 },
   { id: 'koli', t: 'Bu gece fakire 60 ₺ ayır', k: (b, p) => p.fakir >= 60 },
   { id: 'dam', t: 'Dama 50 ₺ ayır, tas doldu', e: h => h.dam > 0, k: (b, p) => p.tamir >= 50 },
+  { id: 'tane', t: 'Halkada 28 taneyi tuttur', e: h => h.gun >= 2, k: b => b.tane >= 28 },
+  { id: 'uyutma', t: 'Sohbette kimseyi uyutma', e: h => h.gun >= 2, k: b => b.sohbet === 2 },
   { id: 'selam', t: 'Küsen esnafa selam bırak', e: h => h.kapali > 0, k: b => b.selam },
   { id: 'cep', t: 'Cebine 80 ₺ koy, kedi görmesin', e: h => h.bas <= 1, k: (b, p) => p.cep >= 80 },
 ];

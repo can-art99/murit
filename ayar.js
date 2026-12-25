@@ -21,7 +21,7 @@ const AYAR = {
   mm: {
     bas: 50, uc: .35,                                   // başlangıç; uçlara yaklaştıkça adımlar küçülür (uc: en küçük pay)
     iyiCay: .25, rica: .2, selam: .8, israrVurus: -.2, kepenk: -2, // o anda oynatanlar
-    gece: 4.6, pay: { kazan: .9, fakir: 1, tamir: .35, cep: -2.2 },   // gece: bütün para tek yere giderse ibrenin oynayacağı pay
+    gece: 4, pay: { kazan: .8, fakir: .9, tamir: .25, cep: -2.3 },   // gece: bütün para tek yere giderse ibrenin oynayacağı pay
     // esik: bu sayıdan başlar. zarf: zengin beyin zarfı, sabir: ısrar ederken esnafın sabrı kaç katı, ek: esnafın kendiliğinden eklediği, bahsis: her bahşişe ek
     basamak: [
       { ad: 'Fırıldak', esik: 0, zarf: 100, sabir: 1.25, ek: 0, bahsis: 0 },
@@ -50,8 +50,15 @@ const AYAR = {
     tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır']],
     cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar']],
   },
-  sofra: { esik: 30, enCok: 8, satis: 5, tok: .6, ac: -.4, satMm: -.35 }, // dün kazana en az esik konduysa öğlen sofra kurulur
+  sofra: { esik: 30, enCok: 8, satis: 5, tok: .4, ac: -.4, satMm: -.35 }, // dün kazana en az esik konduysa öğlen sofra kurulur
   dilek: { para: 25 },
+  // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
+  halka: {
+    gunden: 2, bas: 5, esnafGuven: 58,
+    durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir']],
+    zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
+    sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
+  },
   gece: {
     tabak: 10,                                          // 10 ₺ = 1 tabak
     tok: 60, bol: 120,                                  // kazan seviyeleri

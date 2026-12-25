@@ -25,6 +25,10 @@ targets:
         buildPhase: resources
       - path: ../motor.js
         buildPhase: resources
+      - path: ../sohbet.js
+        buildPhase: resources
+      - path: ../aksam.js
+        buildPhase: resources
       - path: ../oyun.js
         buildPhase: resources
       - path: ../img

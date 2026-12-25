@@ -1,0 +1,172 @@
+// AKŞAM: çarşıdan sonra, gece kasasından önce. Zikir halkası (ritim), sohbet (sözü tadında bırakmak) ya da erken yatmak.
+// Halka oyunun topluluğudur: S.halka kaç kişi olduğunu tutar, güzel geçen akşamlarda büyür.
+const HR = AYAR.halka;
+// oturulan yerler, geliş sırasıyla: x, zeminden yükseklik, boy
+const YER = [[540, -268, .70], [346, -246, .73], [734, -246, .73], [168, -166, .82], [912, -166, .82], [62, -18, .95], [1018, -18, .95], [440, -338, .62], [640, -338, .62]];
+const DIZ = { ruya: ['#8a5cb8', '#5f3a8c'], genc: ['#2ba39c', '#1b7470'], teyze: ['#5aa845', '#3b7a30'], postaci: ['#3a66cc', '#26458f'], balikci: ['#f2b52c', '#bb8315'], zengin: ['#e4472c', '#a62a22'], ogretmen: ['#e8622c', '#b43f1c'], mufettis: ['#dcb987', '#a98352'], baharat: ['#d9737b', '#a84a58'], manav: ['#3f9a58', '#28693b'], terzi: ['#f0a52c', '#b57614'], saat: ['#8a2f4c', '#5e1d33'], berber: ['#26a69f', '#17696f'], kasap: ['#a3203a', '#701330'] };
+const halkaDurak = () => HR.durak.filter(d => S.halka >= d[0]).length;
+function halkaKisi() { // bugün gelenler: rüyacı dede başta, sonra misafirler ve güveni yüksek esnaf
+  const m = acik(AYAR.misafirler).filter(k => k !== 'ruya'), e = Object.keys(AYAR.esnaflar).filter(k => S.gun >= AYAR.esnaflar[k].gunden && !(S.kapali[k] > 0) && S.guven[k] >= HR.esnafGuven);
+  e.forEach(k => yukle('e_' + k).catch(() => {})); const l = []; for (let i = 0; i < Math.max(m.length, e.length); i++) { const a = m[(i + S.gun) % Math.max(1, m.length)], b = e[(i + S.gun) % Math.max(1, e.length)]; if (i < m.length) l.push(a); if (i < e.length) l.push(b); } return ['ruya', ...l].filter(k => RES[HARITA[k][0]]);
+}
+function oturan(id, x, y, s, o = {}) { // bağdaş kurmuş kişi: minder, gövde, dizler
+  const es = !!AYAR.esnaflar[id], [f, sd] = DIZ[id] || DIZ.genc, ad = (id === 'genc' && o.genc2 ? 'genc2' : id) + (o.yuz ? '_' + o.yuz : ''); c.save(); c.translate(x, y); c.scale(s, s);
+  Kalem.ciz(c, '-176,-16 -168,-40 -90,-50 90,-50 168,-40 176,-16 160,12 60,20 -60,20 -160,12', { f: o.minder || '#c9385a', sd: '#8c1f42', golge: 0 }); c.save(); c.rotate(o.r || 0); es ? sp(ad, 0, -48 + 204 * .6, { s: .6 }) : sp(ad, 0, -48); c.restore();
+  Kalem.ciz(c, '-158,-14 -170,-50 -128,-92 -60,-82 0,-66 60,-82 128,-92 170,-50 158,-14 84,2 0,-8 -84,2', { f, sd, golge: 0 }); c.strokeStyle = sd; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-104, -20); c.quadraticCurveTo(-30, -58, 34, -26); c.moveTo(108, -22); c.quadraticCurveTo(60, -54, 22, -44); c.stroke();
+  if (o.uyku) { const t = T * .5 + x; for (let i = 0; i < 2; i++) { const q = (t + i * .5) % 1; c.globalAlpha = Math.sin(q * Math.PI); yaz('z', 96 + q * 60, -440 - q * 90, 52 + i * 14, { c: '#fff8e2', k: Kalem.INK, kw: 9 }); } } c.restore();
+}
+const MINDER = ['#c9385a', '#2b6cb8', '#e0962a', '#2b9b82', '#8f4fb0'];
+function haliCiz(P1) { // ortadaki halı
+  const E = (rx, ry, f, w) => { c.beginPath(); c.ellipse(540, P1 - 128, rx, ry, 0, 0, 7); c.fillStyle = f; c.fill(); if (w) { c.strokeStyle = Kalem.INK; c.lineWidth = w; c.stroke(); } };
+  c.save(); c.beginPath(); c.rect(0, P1 - 420, W, 420); c.clip(); E(640, 232, '#1f3f96', 5); E(604, 214, '#f0b42e', 3); E(584, 204, '#b3263a', 3); E(430, 144, '#8c1a34', 2.5); E(408, 135, '#d5382f', 0);
+  for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, x = 540 + Math.cos(a) * 508, y = P1 - 128 + Math.sin(a) * 174; c.save(); c.translate(x, y); c.scale(1, .42); c.rotate(a); c.fillStyle = i % 2 ? '#f9dd7d' : '#fff8e2'; c.beginPath(); c.moveTo(0, -22); c.lineTo(15, 0); c.lineTo(0, 22); c.lineTo(-15, 0); c.fill(); c.restore(); }
+  c.translate(540, P1 - 128); c.scale(1, .33); c.fillStyle = '#f9dd7d'; for (let i = 0; i < 12; i++) { c.save(); c.rotate(i * .5236); c.beginPath(); c.moveTo(0, -330); c.quadraticCurveTo(44, -270, 0, -210); c.quadraticCurveTo(-44, -270, 0, -330); c.fill(); c.restore(); } c.restore();
+}
+// üç akşam ekranının ortak sahnesi
+const Halka = {
+  yer(o) { o.band = Ust.yer(); o.P1 = Math.min(H - sB * .8 - 640, o.band + 1236); },
+  kur(o) { this.yer(o); o.h = hal(); const l = halkaKisi(); o.l = l; o.kisi = l.slice(0, Math.min(YER.length, Math.max(3, S.halka))).map((id, i) => ({ id, gir: 1, yuz: '', z: i })); o.gerid = Math.min(12, Math.max(0, S.halka - o.kisi.length)); o.isik = .4; },
+  ciz(o, sal = () => 0) {
+    const { P1, h, band } = o, gy = P1 - 1440, z = kol(h.z); c.fillStyle = '#1a2558'; c.fillRect(0, 0, W, H); sp(`oda${h.dam}${z}`, 0, P1); sp('cam' + (h.m < 42 ? 0 : h.fakir >= G.koli ? 3 : 1), 0, P1); if (z) sp('perde' + z, 0, P1); haliCiz(P1);
+    c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(560, P1 - 420, 30, 560, P1 - 420, 700); g.addColorStop(0, `rgba(255,185,90,${.1 + .26 * o.isik})`); g.addColorStop(1, 'rgba(255,185,90,0)'); c.fillStyle = g; c.fillRect(0, band, W, P1 - band); c.restore(); sp(z > 1 ? 'avize' : 'kandil', 690, 262 + gy, { r: Math.sin(T * .9) * .025 });
+    // arka sıralar: halka büyüdükçe loşta çoğalan yüzler
+    const ad = ['teyze', 'genc', 'balikci', 'postaci', 'ruya']; for (let i = 0; i < o.gerid; i++) { const sol = i % 2 ? 1 : -1, n = i >> 1, x = 540 + sol * (84 + n * 92), y = P1 - 372 - (n % 2) * 26, q = golge(ad[i % 5], '#35266e'), m = HARITA[ad[i % 5]]; if (!q) continue; c.save(); c.globalAlpha = .92; c.translate(x, y); c.rotate(sal(i + 9) * .8); c.scale(.5, .5); c.drawImage(q, m[5], m[6]); c.restore(); }
+    const sira = o.kisi.map((k, i) => [k, i]).sort((a, b) => YER[a[1]][1] - YER[b[1]][1]); for (const [k, i] of sira) { const [x, y, s] = YER[i], dis = (1 - cik(k.gir)) * (x < 540 ? -700 : 700); oturan(k.id, x + dis, P1 + y - Math.abs(Math.sin(k.gir * 9)) * (1 - k.gir) * 30, s, { yuz: k.yuz, r: sal(i), uyku: k.uyku, minder: MINDER[i % 5], genc2: h.kt.fakir >= 1 }); if (i === 0 && o.orta) o.orta(); }
+    if (S.gun > 0) sp('gkedi' + (h.z ? 1 : 0), 540 + (o.kavanoz ? 120 : 0), P1 - 34, { s: .56, r: sal(3) * .5 }); if (o.kavanoz) sp('kavanoz' + (o.kavanoz > 1 ? 3 : 1), 470, P1 - 24, { s: .62 });
+    kagit(P1, H - P1, 1); sp('cetvel', 0, P1 + 4); Ust.ciz(2, true, true, 'akşam');
+  },
+  agiz(i, P1) { const [x, y, s] = YER[i]; return [x, P1 + y - s * 470]; },
+  bitir(o) { Kayit.yaz(); git(Gece); },
+};
+function aksama() { S.vakit = 2; S.adim = 0; S.aksam = S.gun >= HR.gunden ? 'sec' : null; Kayit.yaz(); git(S.aksam ? Aksam : Gece); }
+
+// ================= AKŞAM NE YAPALIM =================
+const Aksam = {
+  yer() { Halka.yer(this); this.y0 = this.P1 + 96; this.rh = Math.min(186, (H - sB * .8 - this.y0 - 16) / 4); },
+  basla() { S.vakit = 2; Halka.kur(this); this.yer(); Ust.para = S.para; Ses.sahne('gece'); this.t = 0; this.b = -1; this.soz = null; if (!S.halkaTanit) { S.halkaTanit = 1; Kayit.yaz(); bekle(.7, () => { const s = this.soz = { t: SOZ.aksam.tanit, a: 0 }; canlan(.3, t => s.a = t); }); } },
+  liste() { const n = S.halka, d = HR.durak.find(q => n < q[0]); return [['Zikir halkası', d ? `Bendir sende. ${n} kişilik halka, ${d[0]} olunca ${d[1].toLocaleLowerCase('tr')}` : `Bendir sende. Halka ${n} kişi oldu`], ['Zikir, kavanoz ortada', 'Para girer, müritmetre iner'], ['Sohbet', 'Söz sende. Uyutmadan bitir'], ['Erken yat', 'Doğrudan kasaya geç']]; },
+  hangi(p) { const i = Math.floor((p.y - this.y0) / this.rh); return i >= 0 && i < 4 ? i : -1; },
+  bas(p) { if (this.t < .3) return; this.b = this.hangi(p); if (this.b >= 0) Ses.dokun(); },
+  birak(p, iptal) { const b = this.b; this.b = -1; if (iptal || b < 0 || this.hangi(p) !== b) return; if (b < 2) { Zikir.para = b === 1; git(Zikir); } else if (b === 2) git(Sohbet); else { S.aksam = null; Halka.bitir(); } },
+  yuru(dt) { this.t += dt; if (Math.random() < dt * .8) { const k = sec(this.kisi); k.yuz = 'kirp'; k.kt = .14; } for (const k of this.kisi) if (k.kt > 0 && (k.kt -= dt) <= 0) k.yuz = ''; },
+  ciz() {
+    Halka.ciz(this, i => Math.sin(T * .8 + i) * .012); const P1 = this.P1; yaz('Bu akşam ne yapalım?', 540, P1 + 70, 50, { c: '#f9dd7d' });
+    this.liste().forEach(([a, b], i) => { const t = kisit((this.t - i * .07) * 5, 0, 1); if (t <= 0) return; const s = this.b === i ? .97 : 1; c.save(); c.globalAlpha = t; c.translate(540 + (1 - cik(t)) * 80, this.y0 + this.rh * (i + .5)); c.scale(s, s); const F = [{ f: '#e4472c', sd: '#ab2830', icr: '#f9dd7d' }, { f: '#d98a1c', sd: '#a3620e', icr: '#ffe9a0' }, { f: '#2a8f8a', sd: '#1a6663', icr: '#c9f0e2' }, { f: '#4a3d86', sd: '#332861', icr: '#a99be0' }][i]; Kalem.kitabe(c, 1010, this.rh - 16, F); yaz(a, 0, -6, 46, { c: '#fff8e2' }); const q = satirla(b, 31, 930, 'govde'); yaz(q.s[0], 0, 40, q.s.length > 1 ? 27 : 31, { c: '#fff1c4', f: 'govde' }); c.restore(); });
+    if (this.soz) { const [x, y] = Halka.agiz(0, P1); konus(this.soz.t, 540, y - 120, x, y, { a: this.soz.a, en: 720, z: 38 }); }
+  },
+};
+
+// ================= ZİKİR HALKASI: tesbih taneleri gelir, bendire vurulur =================
+// 1: vuruş, h: yarım vuruş, u: uzun nefes (2 vuruş basılı), U: son nefes (3 vuruş). Her zorlukta toplam 33 tane.
+const USUL = [
+  ['1 1 1 1 u 1 1 1 1 u', '1 1 1 1 1 1 h h 1 1 u', '1 1 h h 1 1 1 h h 1 1 U'],
+  ['1 1 1 1 u 1 1 1 1 u', '1 1 h h 1 1 1 h h 1 u', '1 h h 1 h h 1 1 h h 1 U'],
+  ['1 1 1 1 u 1 1 h h u', '1 h h 1 1 h h 1 h h u', 'h h 1 h h 1 h h h h 1 U'],
+];
+const Zikir = {
+  HIZ: 300, para: false,
+  yer() { Halka.yer(this); this.ly = this.P1 + 128; this.r = Math.min(262, (H - sB * .8 - this.P1 - 262) / 2); this.dy = this.P1 + 226 + this.r; },
+  kurTane() {
+    const n = S.zikirSay || 0, z = n < 2 ? 0 : n < 5 ? 1 : 2, b0 = [.84, .78, .73][z]; let t = 0; this.tane = []; this.vurus = []; USUL[z].forEach((s, b) => { const bt = b0 * [1, .9, .81][b]; const bas = t; let v = 0; for (const k of s.split(' ')) { const u = k === 'u' ? 2 : k === 'U' ? 3 : 0; this.tane.push({ t: bas + v * bt, u: u * bt, bt }); v += k === 'h' ? .5 : u ? u + 1 : 1; } v = Math.round(v); for (let i = 0; i < v; i++) this.vurus.push({ t: bas + i * bt, bt, dum: i % 4 === 0, b }); t = bas + v * bt; }); this.son = this.tane[this.tane.length - 1]; for (let i = 1; i < 4; i++) this.vurus.unshift({ t: -i * b0, bt: b0, dum: 0, b: 0 }); this.b0 = b0;
+  },
+  basla() { S.vakit = 2; Halka.kur(this); this.yer(); Ust.para = S.para; Ses.sahne('zikir'); this.kavanoz = this.para ? 1 : 0; this.kurTane(); this.t = -this.b0 * 3 - 1.3; this.s0 = null; this.don = 0; this.pi = 0; this.uyum = .5; this.tam = 0; this.yakin = 0; this.kacti = 0; this.seri = 0; this.zip = 0; this.dalga = []; this.tut = null; this.asama = 'cal'; this.soz = null; this.yeniT = 6; this.sonuc = null; this.kisi.forEach((k, i) => { k.yuz = 'kirp'; k.faz = rs(-1, 1); }); },
+  sal(i) { // birlikteyken herkes aynı yana sallanır, uyum bozulunca herkes kendi havasında
+    const v = this.faz || 0, k = this.kisi[i], kay = (1 - this.uyum) * ((k && k.faz) || Math.sin(i * 5)) * 1.7; return Math.sin(v * Math.PI + kay) * (az ? .02 : .035 + .05 * this.uyum);
+  },
+  bas(p) {
+    if (this.asama === 'bitti') { this.gec && this.gec(); return; } if (this.asama !== 'cal' || p.y < this.P1) return; this.zip = 1; this.dalga.push({ t: 0 }); let en = null, ed = .27; for (const n of this.tane) { if (n.d) continue; const d = Math.abs(n.t - this.t); if (d < ed) { ed = d; en = n; } if (n.t > this.t + .3) break; }
+    if (!en) { Ses.bendir(0, .5); if (this.t > 0) this.uyum = Math.max(0, this.uyum - .015); return; }
+    const iyi = ed <= .115; Ses.bendir(1, iyi ? 1 : .75); if (en.u) { en.d = 'tut'; en.iyi = iyi; this.tut = en; Ses.nefes(en.u + .15, .55 + .45 * this.uyum); } else { this.say(en, iyi); Ses.nefes(en.bt * .62, .35 + .55 * this.uyum); }
+  },
+  birak() { const n = this.tut; if (!n) return; this.tut = null; if (n.d !== 'tut') return; const kal = n.t + n.u - this.t; if (kal > n.u * .6) { this.kacir(n); Ses.nefesBit(); } else { this.say(n, n.iyi && kal < .3); if (kal > .12) Ses.nefesBit(); } },
+  say(n, iyi) { n.d = iyi ? 'tam' : 'yakin'; if (iyi) { this.tam++; this.seri++; this.uyum = Math.min(1, this.uyum + .06); if (this.seri % 8 === 0) { puan(sec(SOZ.zikir.seri), 540, this.P1 - 40, { z: 46, c: '#f9dd7d' }); this.kisi.forEach(k => { k.yuz = 'mutlu'; k.kt = 1.1; }); } } else { this.yakin++; this.uyum = Math.min(1, this.uyum + .02); } for (let i = 0; i < (iyi ? 5 : 2); i++) toz.push({ x: 540 + rs(-30, 30), y: this.ly, vx: rs(-120, 120), vy: rs(-200, -60), g: 260, t: 0, o: .6, s: rs(3, 6), c: '#ffe06a' }); },
+  kacir(n) { n.d = 'kacti'; this.kacti++; this.seri = 0; this.uyum = Math.max(0, this.uyum - .09); const k = sec(this.kisi); k.yuz = 'ters'; k.kt = .8; },
+  yuru(dt) {
+    this.zip *= Math.pow(.0006, dt); this.dalga = this.dalga.filter(d => (d.t += dt * 2.4) < 1); for (const k of this.kisi) if (k.kt > 0 && (k.kt -= dt) <= 0) k.yuz = 'kirp'; this.isik += ((this.asama === 'cal' ? this.uyum : .7) - this.isik) * Math.min(1, dt * 2);
+    if (this.asama === 'cal') { // saat sesten gelir; ses yoksa kareden
+      const s = Ses.saat(); if (s !== null) { this.don = 0; if (this.s0 === null) this.s0 = s - this.t; const e = s - this.s0 - this.t - dt; this.t += dt + (Math.abs(e) > .09 ? e : e * .12); } else if (this.s0 !== null && (this.don += dt) < 1.5); else { this.s0 = null; this.t += dt; }
+      while (this.pi < this.vurus.length && this.vurus[this.pi].t < this.t + .28) { const v = this.vurus[this.pi++], g = v.t - this.t; Ses.bendirPlan(g, v.dum, v.t < 0 ? .55 : .3); if (v.t >= 0 && v.dum) Ses.neyPlan(g, v.bt, this.pi, .55 + .45 * this.uyum); }
+      for (const n of this.tane) { if (n.d) continue; if (n.t < this.t - .27) this.kacir(n); else break; } const n = this.tut; if (n && this.t >= n.t + n.u) { this.tut = null; this.say(n, n.iyi); }
+      if ((this.yeniT -= dt) < 0) { this.yeniT = 5.5; if (this.uyum > .72 && this.kisi.length < Math.min(YER.length, this.l.length)) { const k = { id: this.l[this.kisi.length], yuz: 'mutlu', kt: 2, gir: 0, faz: rs(-1, 1) }; this.kisi.push(k); canlan(.8, t => k.gir = t); Ses.kapi(); } else if (this.uyum < .3) { const u = sec(this.kisi); u.uyku = 1; } } if (this.uyum > .6) this.kisi.forEach(k => k.uyku = 0);
+      if (this.uyum > .7 && Math.random() < dt * 9 && !az) toz.push({ x: rs(120, 960), y: this.P1 - rs(60, 380), vx: rs(-12, 12), vy: rs(-70, -30), g: -8, t: 0, o: 1.6, s: rs(2, 4), c: '#ffe9a0' });
+      if (this.t > this.son.t + this.son.u + .7) this.bitir();
+    }
+    let v = this.vurus[0], j = 0; for (let i = 0; i < this.vurus.length && this.vurus[i].t <= this.t; i++) { v = this.vurus[i]; j = i; } this.faz = this.asama === 'cal' ? j + kisit((this.t - v.t) / v.bt, 0, 1) : (this.faz || 0) + dt * .5;
+  },
+  bitir() {
+    const n = this.tane.length, oran = this.oran = (this.tam + .6 * this.yakin) / n, k = this.kavanoz, D = HR.zikir; this.asama = 'son'; const once = S.halka; let buyu = oran >= .88 ? 3 : oran >= .68 ? 2 : oran >= .42 ? 1 : 0; if (k) buyu = Math.max(-1, buyu - 2); S.halka = kisit(S.halka + buyu, 3, 99); S.zikirSay = (S.zikirSay || 0) + 1;
+    let mm = oran < .3 ? 0 : D.mm * oran * (halkaDurak() >= 3 ? 1.35 : 1); if (k) mm = D.kavanozMm + mm * .3; const para = k ? Math.max(10, Math.round((D.para + once * D.kisiPara) * (.4 + .6 * oran) / 5) * 5) : 0; if (!k) for (const e in S.guven) S.guven[e] = kisit(S.guven[e] + D.guven * oran, 5, 100);
+    S.mm = mmIt(S.mm, mm); if (para) S.para += para; S.bugun.tane = this.tam + this.yakin; S.bugun.halka = S.halka - once; S.aksam = null; Kayit.yaz(); // önce kaydedilir, sonra gösterilir
+    this.sonuc = { tut: this.tam + this.yakin, n, once, sim: S.halka, para, soz: sec(SOZ.zikir[k ? 'kavanoz' : oran >= .7 ? 'iyi' : oran >= .42 ? 'orta' : 'zor']), durak: HR.durak.find(d => once < d[0] && S.halka >= d[0]) }; this.kisi.forEach(q => { q.uyku = 0; q.yuz = oran >= .42 ? 'mutlu' : ''; q.kt = 0; });
+    bekle(.5, () => { if (Math.abs(mm) > .05) Metre.dur(mm); if (para) { this.kavanoz = 2; Ses.para(4); puan('+' + tl(para), 470, this.P1 - 220); } else Ses.sevinc(); const s = this.soz = { t: this.sonuc.soz, a: 0 }; canlan(.3, t => s.a = t); }); this.sT_ = 0; canlan(.6, t => this.sT_ = t, null, .7);
+    this.gec = () => { this.gec = null; Halka.bitir(); }; bekle(1.5, () => this.asama = 'bitti');
+  },
+  bendirCiz(x, y, r) {
+    const z = this.zip; c.save(); c.translate(x, y); c.scale(1 - z * .035, 1 - z * .035); for (const d of this.dalga) { c.globalAlpha = (1 - d.t) * .7; c.strokeStyle = '#ffe06a'; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, r + 14 + d.t * 90, 0, 7); c.stroke(); } c.globalAlpha = 1;
+    const D = (q, f) => { c.fillStyle = f; c.beginPath(); c.arc(0, 0, q, 0, 7); c.fill(); }; c.fillStyle = 'rgba(5,8,40,.4)'; c.beginPath(); c.ellipse(8, 18, r + 12, r + 10, 0, 0, 7); c.fill(); D(r + 9, Kalem.INK); D(r + 4, '#c2703a'); c.save(); c.beginPath(); c.arc(0, 0, r + 4, 0, 7); c.clip(); c.fillStyle = '#8f4a24'; c.beginPath(); c.arc(10, 14, r + 4, 0, 7); c.arc(-4, -6, r + 2, 0, 7, true); c.fill('evenodd'); c.restore(); D(r * .895 + 4, Kalem.INK);
+    const g = c.createRadialGradient(-r * .25, -r * .3, r * .1, 0, 0, r * .9); g.addColorStop(0, '#fff3d6'); g.addColorStop(.7, '#f4d9a6'); g.addColorStop(1, '#dcae72'); D(r * .895, g); c.strokeStyle = 'rgba(179,38,58,.85)'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, r * .74, 0, 7); c.stroke(); c.strokeStyle = '#1f3f96'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, r * .69, 0, 7); c.stroke();
+    for (let i = 0; i < 16; i++) { c.save(); c.rotate(i * .3927 + .196); c.translate(0, -r * .815); c.fillStyle = i % 2 ? '#1f3f96' : '#b3263a'; c.beginPath(); c.moveTo(0, -r * .045); c.lineTo(r * .034, 0); c.lineTo(0, r * .045); c.lineTo(-r * .034, 0); c.fill(); c.restore(); } for (let i = 0; i < 8; i++) { c.save(); c.rotate(i * .7854 + .39); c.translate(0, -r * .955); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(0, 0, r * .042, 0, 7); c.fill(); c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(0, 0, r * .028, 0, 7); c.fill(); c.restore(); }
+    sp('yildiz', 0, 0, { s: r / 72, a: .5 }); if (z > .05) { c.globalAlpha = z * .5; D(r * .895, '#fffbe8'); c.globalAlpha = 1; } c.restore();
+  },
+  taneCiz(n, x, y, r) {
+    const [f, sd, hl] = n.d === 'kacti' ? ['#6d6a96', '#4a4775', '#8f8cb8'] : n.d ? ['#ffe06a', '#e0a52a', '#fffbe0'] : n.u ? ['#35b3a4', '#1e7c74', '#a6eadb'] : ['#ee8b34', '#b35714', '#ffd19a'], w = n.u * this.HIZ, Y = q => this.ip(x + q); c.lineCap = 'round';
+    if (n.u) { const P = () => { c.beginPath(); c.moveTo(x, Y(0)); for (let q = 0; q <= w; q += 20) c.lineTo(x + q, Y(q)); c.lineTo(x + w, Y(w)); }; P(); c.strokeStyle = Kalem.INK; c.lineWidth = r * 2 + 8; c.stroke(); P(); c.strokeStyle = f; c.lineWidth = r * 2; c.stroke(); if (n.d === 'tut') { const u = kisit((this.t - n.t) / n.u, 0, 1) * w; c.beginPath(); c.moveTo(x, Y(0)); for (let q = 0; q <= u; q += 12) c.lineTo(x + q, Y(q)); c.strokeStyle = '#fffbe0'; c.lineWidth = r * 1.1; c.stroke(); } }
+    else { c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, r + 4, 0, 7); c.fill(); c.fillStyle = sd; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = f; c.beginPath(); c.arc(x - 2, y - 3, r - 4, 0, 7); c.fill(); } c.fillStyle = hl; c.beginPath(); c.ellipse(x - r * .3, y - r * .4, r * .3, r * .2, -.6, 0, 7); c.fill();
+  },
+  ip(x) { const u = (x - 540) / 540; return this.ly - 16 + u * u * 22; },
+  ciz() {
+    Halka.ciz(this, i => this.sal(i)); const { P1, ly, dy, r, t } = this;
+    if (this.asama === 'cal' || this.asama === 'son') {
+      c.save(); c.globalAlpha = this.asama === 'cal' ? 1 : 1 - (this.sT_ || 0); c.strokeStyle = Kalem.INK; c.lineWidth = 9; c.beginPath(); for (let x = -10; x <= 1090; x += 30) x < 0 ? c.moveTo(x, this.ip(x)) : c.lineTo(x, this.ip(x)); c.stroke(); c.strokeStyle = '#f0b42e'; c.lineWidth = 4; c.stroke();
+      const yk = kisit(1 - Math.min(...this.tane.map(n => n.d ? 9 : Math.abs(n.t - t))) / .3, 0, 1); for (const n of this.tane) { const x = 540 + (n.t - t) * this.HIZ; if (x < -60 - n.u * this.HIZ || x > 1140) continue; this.taneCiz(n, x, this.ip(x), 27); }
+      c.lineWidth = 15; c.strokeStyle = Kalem.INK; c.beginPath(); c.arc(540, this.ip(540), 47 + yk * 5, 0, 7); c.stroke(); c.lineWidth = 8; c.strokeStyle = this.tut ? '#a6eadb' : '#fff8e2'; c.stroke(); c.fillStyle = '#fff8e2'; c.strokeStyle = Kalem.INK; c.lineWidth = 4; c.beginPath(); c.moveTo(522, ly + 58); c.lineTo(558, ly + 58); c.lineTo(540, ly + 78); c.closePath(); c.stroke(); c.fill(); this.bendirCiz(540, dy, r);
+      const n = this.tane.find(q => !q.d), ip = t < -this.b0 ? 'Dinle, tane halkaya gelince vur' : this.tut ? 'Basılı tut' : n && n.u && n.t - t < 1.3 && (S.zikirSay || 0) < 3 ? 'Uzun tanede basılı tut' : t < 3 && !(S.zikirSay > 1) ? 'Bendire vur' : ''; if (ip) { c.font = fnt(34); const w = c.measureText(ip).width + 100; c.save(); c.translate(540, dy); Kalem.kitabe(c, w, 82); yaz(ip, 0, 12, 34); c.restore(); }
+      const say = this.tam + this.yakin; yaz(`${say}`, 96, dy - 6, 72, { f: 'sayi', c: '#ffe06a' }); yaz('tane', 96, dy + 36, 30, { f: 'govde', c: '#cfd4f2' }); // uyum: dik çubuk
+      const ux = 996, uh = Math.min(300, r * 1.5), u0 = dy + uh / 2; c.lineCap = 'round'; c.strokeStyle = Kalem.INK; c.lineWidth = 34; c.beginPath(); c.moveTo(ux, u0); c.lineTo(ux, u0 - uh); c.stroke(); c.strokeStyle = '#3a4790'; c.lineWidth = 25; c.stroke(); c.strokeStyle = this.uyum > .7 ? '#ffe06a' : this.uyum > .35 ? '#35b3a4' : '#e4472c'; c.beginPath(); c.moveTo(ux, u0); c.lineTo(ux, u0 - uh * Math.max(.02, this.uyum)); c.stroke(); yaz('uyum', ux, u0 + 52, 30, { f: 'govde', c: '#cfd4f2' }); c.restore();
+    }
+    const q = this.sonuc, a = this.sT_ || 0; if (q && a > 0) { const alt = H - sB * .8 - 92, ust = P1 + 40, ort = (ust + alt - 60) / 2; c.save(); c.globalAlpha = a; yaz(`${q.n} tanenin ${q.tut} tanesi tuttu`, 540, ort - 96, 54, { c: '#f9dd7d' }); const f = q.sim - q.once; yaz(f > 0 ? `Halka ${q.once} kişiden ${q.sim} kişiye çıktı` : f < 0 ? `Halka ${q.once} kişiden ${q.sim} kişiye indi` : `Halka ${q.sim} kişi`, 540, ort - 24, 42, { c: '#fff8e2' });
+      const d = q.durak || HR.durak.find(z => q.sim < z[0]); const yz = q.durak ? `${d[1]} açıldı: ${d[2]}` : d ? `${d[0]} kişi olunca ${d[1]}: ${d[2]}` : 'Tesbih tamam, halka tamam'; satirla(yz, 34, 920, 'govde').s.forEach((s, i) => yaz(s, 540, ort + 44 + i * 44, 34, { f: 'govde', c: q.durak ? '#ffe06a' : '#cfd4f2' })); dugmeCiz(540, alt, 420, 'Kasaya geç', 1, 0); c.restore(); }
+    if (this.soz) { const [x, y] = Halka.agiz(0, P1); konus(this.soz.t, 540, y - 110, x, y, { a: this.soz.a, en: 700, z: 40 }); }
+  },
+};
+
+// ================= SOHBET: soru gelir, cevap seçilir, basılı tutup anlatılır, uyutmadan bırakılır =================
+const Sohbet = {
+  yer() { Halka.yer(this); const h = H - sB * .8 - this.P1; this.rh = Math.min(188, (h - 100) / 3); this.y0 = this.P1 + 84; this.by = H - sB * .8 - 120; },
+  basla() {
+    S.vakit = 2; Halka.kur(this); this.yer(); Ust.para = S.para; Ses.sahne('gece'); this.kisi = this.kisi.slice(0, 7); const var_ = this.kisi.map(k => k.id); S.sorulan = S.sorulan || []; let l = SOHBET.map((q, i) => i).filter(i => var_.includes(SOHBET[i].kim) && !S.sorulan.includes(i)); if (l.length < 3) { S.sorulan = []; l = SOHBET.map((q, i) => i).filter(i => var_.includes(SOHBET[i].kim)); }
+    const s = []; l.sort(() => Math.random() - .5); for (const i of l) if (s.length < 3 && !s.some(j => SOHBET[j].kim === SOHBET[i].kim)) s.push(i); for (const i of l) if (s.length < 3 && !s.includes(i)) s.push(i); this.sorular = s; this.no = 0; this.puan = 0; this.mm = 0; this.kazanc = 0; this.uyutma = 0; this.not = []; this.sonuc = null; this.soz = null; this.soru();
+  },
+  soru() { const q = this.q = SOHBET[this.sorular[this.no]]; this.kim = Math.max(0, this.kisi.findIndex(k => k.id === q.kim)); this.asama = 'gel'; this.b = -1; this.sure = 0; this.tut = false; this.sec_ = null; this.kart = 0; this.sirala = [0, 1, 2].sort(() => Math.random() - .5); this.kisi.forEach(k => { k.uyku = 0; k.yuz = ''; k.kt = 0; }); bekle(this.no ? .2 : .6, () => { this.de(q.s, this.kim); Ses.tikir(.3); }); canlan(.35, t => this.kart = cik(t), () => this.asama = 'sec', this.no ? 1 : 1.5); },
+  de(t, i) { const s = this.soz = { t, i, a: 0 }; canlan(.3, u => s.a = u); },
+  hangi(p) { const i = Math.floor((p.y - this.y0) / this.rh); return i >= 0 && i < 3 ? i : -1; },
+  bas(p) {
+    if (this.asama === 'bitti') { this.gec && this.gec(); return; } if (p.y < this.P1) return; if (this.asama === 'sec') { this.b = this.hangi(p); if (this.b >= 0) Ses.dokun(); }
+    else if (this.asama === 'anlat' && !this.tut) { this.tut = true; Ses.dokun(); }
+  },
+  birak(p, iptal) {
+    if (this.asama === 'sec') { const b = this.b; this.b = -1; if (iptal || b < 0 || this.hangi(p) !== b) return; const s = this.sec_ = this.q.c[this.sirala[b]]; this.asama = 'anlat'; this.sure = 0; this.ideal = 1.1 + s.t.length * .031; this.uyuT = this.kisi.map((k, i) => this.ideal + .75 + rs(0, 1.6)); this.uyuT[(Math.random() * this.kisi.length) | 0] = this.ideal + .7; this.ek = sec(SOZ.sohbet.uzat); this.soz = null; return; }
+    if (this.asama === 'anlat' && this.tut) { this.tut = false; if (iptal && this.sure < .5) { this.sure = 0; return; } if (this.sure > .45) this.karar(); else this.sure = 0; }
+  },
+  karar() {
+    const s = this.sec_, u = this.kisi.filter(k => k.uyku).length, erken = this.sure < this.ideal - .3, k = erken ? 'erken' : u ? 'gec' : 'tam', D = HR.sohbet; this.asama = 'tepki'; if (u) this.uyutma += u; const pay = k === 'tam' ? 1 : k === 'erken' ? .4 : .2; let mm = D[s.tip] * (s.tip === 'ovun' ? 1 : pay); this.mm += mm; if (k === 'tam') this.puan++; this.not.push(k);
+    Metre.it(mm); if (s.tip === 'ovun') { this.kazanc += D.para; paraEkle(D.para, 540, this.P1 - 200, 3); puan('+' + tl(D.para), 540, this.P1 - 300); } if (k === 'tam' && s.tip !== 'ovun') for (const e in S.guven) S.guven[e] = kisit(S.guven[e] + .6, 5, 100);
+    this.kisi.forEach((q, i) => { q.uyku = 0; q.yuz = k === 'tam' ? (s.tip === 'ovun' && i % 2 ? 'ters' : 'mutlu') : k === 'erken' ? '' : 'kirp'; }); k === 'tam' && s.tip !== 'ovun' ? Ses.sevinc() : k === 'gec' ? Ses.burus() : Ses.tikir(.6); puan(k === 'tam' ? 'tadında bıraktın' : k === 'erken' ? 'erken kestin' : 'uyuttun', 540, this.P1 - 60, { z: 46, c: k === 'tam' ? '#f9dd7d' : '#fff8e2', o: 1.5 });
+    this.de(cek('sh_' + (k === 'tam' && s.tip === 'ovun' ? 'ovun' : k), SOZ.sohbet[k === 'tam' && s.tip === 'ovun' ? 'ovun' : k]), this.kim); const bit = this.no >= this.sorular.length - 1; if (bit) this.kaydet(); bekle(2.3, () => { this.soz = null; if (bit) this.bitir(); else { this.no++; this.soru(); } });
+  },
+  kaydet() { const once = S.halka; S.sorulan = [...(S.sorulan || []), ...this.sorular]; S.halka = kisit(S.halka + (this.puan >= 3 ? 2 : this.puan >= 1 ? 1 : 0), 3, 99); S.bugun.sohbet = this.uyutma ? 1 : 2; S.bugun.halka = S.halka - once; S.aksam = null; this.sonuc = { once, sim: S.halka, durak: HR.durak.find(d => once < d[0] && S.halka >= d[0]) }; Kayit.yaz(); },
+  bitir() { this.asama = 'son'; this.sT_ = 0; canlan(.5, t => this.sT_ = t); this.gec = () => { this.gec = null; Halka.bitir(); }; bekle(.8, () => this.asama = 'bitti'); },
+  yuru(dt) {
+    this.isik += (.55 - this.isik) * dt; if (Math.random() < dt * .8) { const k = sec(this.kisi); if (!k.yuz && !k.uyku) { k.yuz = 'kirp'; k.kt = .14; } } for (const k of this.kisi) if (k.kt > 0 && (k.kt -= dt) <= 0 && !k.uyku) k.yuz = '';
+    if (this.asama === 'anlat' && this.tut) { this.sure += dt; if ((this.lafT = (this.lafT || 0) - dt) < 0) { this.lafT = rs(.1, .17); Ses.laf(); } const e = this.sure / this.ideal; this.kisi.forEach((k, i) => { if (this.sure > this.uyuT[i]) { if (!k.uyku) { k.uyku = 1; Ses.puf(); } k.yuz = 'kirp'; k.kt = 0; } else if (e > .72 + (i % 3) * .06) { k.yuz = 'mutlu'; k.kt = 0; } }); if (this.sure > this.ideal + 4) { this.tut = false; this.karar(); } }
+  },
+  ciz() {
+    Halka.ciz(this, i => { const k = this.kisi[i]; return k && k.uyku ? .11 * (i % 2 ? 1 : -1) + Math.sin(T * 1.4 + i) * .02 : Math.sin(T * .9 + i * 1.3) * .012; }); const { P1, y0, rh } = this, a = this.kart;
+    if (this.asama === 'gel' || this.asama === 'sec') { yaz(`${this.no + 1}. soru. Ne anlatırsın?`, 540, P1 + 62, 40, { c: '#f9dd7d' }); this.sirala.forEach((j, i) => { const s = this.b === i ? .97 : 1; c.save(); c.globalAlpha = a; c.translate(540 + (1 - a) * (120 + i * 60), y0 + rh * (i + .5)); c.scale(s, s); Kalem.kitabe(c, 1000, rh - 22, { icr: '#dca32e' }); yaz(this.q.c[j].y, 0, 16, 46); c.restore(); }); }
+    else if (this.asama === 'anlat' || this.asama === 'tepki') {
+      const s = this.sec_, t = s.t, n = Math.floor(t.length * Math.min(1, this.sure / this.ideal)), q = satirla(t, 43, 930, 'govde'); let k = n; const y = P1 + 96; q.s.forEach((l, i) => { const g = Math.min(l.length, Math.max(0, k)); k -= l.length + 1; c.font = fnt(43, 'govde'); const x = 540 - c.measureText(l).width / 2; yaz(l, x, y + i * 58, 43, { a: 'left', f: 'govde', c: 'rgba(207,212,242,.32)' }); if (g > 0) yaz(l.slice(0, g), x, y + i * 58, 43, { a: 'left', f: 'govde', c: '#fff8e2' }); }); if (this.sure > this.ideal + .45) yaz(this.ek, 540, y + q.s.length * 58 + 4, 41, { f: 'govde', c: '#ff9f86' });
+      if (this.asama === 'anlat') { const by = this.by, bt = this.sure > this.ideal - .3 && this.tut; c.save(); c.translate(540, by); const z = this.tut ? .96 : 1 + Math.sin(T * 4) * .012; c.scale(z, z); Kalem.kitabe(c, 760, 150, bt ? { f: '#f0b42e', sd: '#b8801a', icr: '#fff8e2' } : { f: '#e4472c', sd: '#ab2830', icr: '#f9dd7d' }); yaz(!this.tut ? 'Basılı tut, anlat' : bt ? (this.kisi.some(k => k.uyku) ? 'Uyuyorlar, bırak!' : 'Şimdi bırak') : 'Anlatıyorsun…', 0, 18, 52, { c: bt ? Kalem.INK : '#fff8e2' }); c.restore(); if (!this.tut && !this.no) yaz('Söz bitince bırak, uzatırsan uyurlar', 540, by - 104, 34, { f: 'govde', c: '#cfd4f2' }); }
+    } else if (this.sonuc) { const q = this.sonuc, z = this.sT_ || 0, alt = H - sB * .8 - 92, ort = (P1 + 40 + alt - 60) / 2, f = q.sim - q.once; c.save(); c.globalAlpha = z; yaz(this.puan >= 3 ? 'Üç sözün üçü de yerini buldu' : this.uyutma ? `Sohbette ${this.uyutma} kişi uyudu` : 'Sohbet bitti, çay da bitti', 540, ort - 90, 50, { c: '#f9dd7d' }); yaz(f > 0 ? `Halka ${q.once} kişiden ${q.sim} kişiye çıktı` : `Halka ${q.sim} kişi`, 540, ort - 18, 42, { c: '#fff8e2' }); const d = q.durak || HR.durak.find(v => q.sim < v[0]); if (d) satirla(q.durak ? `${d[1]} açıldı: ${d[2]}` : `${d[0]} kişi olunca ${d[1]}: ${d[2]}`, 34, 920, 'govde').s.forEach((s, i) => yaz(s, 540, ort + 48 + i * 44, 34, { f: 'govde', c: q.durak ? '#ffe06a' : '#cfd4f2' })); dugmeCiz(540, alt, 420, 'Kasaya geç', 1, 0); c.restore(); }
+    if (this.soz) { const [x, y] = Halka.agiz(this.soz.i, P1); konus(this.soz.t, 540, Math.max(this.band + 120, Math.min(y, P1 - 640) - 110), x, y + 10, { a: this.soz.a, en: 760, z: 41 }); }
+  },
+};

@@ -103,6 +103,21 @@ const SOZ = {
   acele: { ilk: ['Sen beni kurtardın! Üstü kalsın.', 'Yetişirim! Yetişirim!', 'İşte çaycı dediğin!'], son: ['Kaçırdım gitti. Yavaş yavaş içeyim bari.', 'Acelem vardı. Vardı.'] },
   // öğlen sofrası
   sofra: { tok: ['Doydum, elinize sağlık.', 'Kaşığı da yalardım, ayıp olmasın.', 'Bir de tatlı olsa… Yok yok, şaka.'], ac: ['Kokusu da yeter… Yetmedi.', 'Olsun, yarın erken gelirim.'], sat: 'Kepçe sustu, kasa konuştu.', artan: 'Artanı kuşlar bitirdi.' },
+  aksam: { tanit: 'Akşamları halka kuruluyor evladım. İster bendiri al, ister sözü.' },
+  zikir: {
+    seri: ['tek nefes', 'hep birlikte', 'halka döndü'],
+    iyi: ['Halka tek nefes oldu evladım.', 'Bu gece bendir kendi çaldı sanki.', 'Kedi bile sallandı, gördüm.'],
+    orta: ['Arada kaydık, yine buluştuk.', 'Bir ara iki halka olduk, sonra bir.', 'Güzeldi. Dizim de tempo tuttu.'],
+    zor: ['Olsun evladım, yarın yine otururuz.', 'Bendir yeni, el de yeni. Alışır.', 'Ben ritmi kaçırınca uykuya bağlarım.'],
+    kavanoz: ['Kavanoz bendirden çok ses çıkardı.', 'Bozuk para da vuruş sayılıyor mu?', 'Gözüm kapalıydı ama kavanoza açıldı.'],
+  },
+  sohbet: {
+    uzat: ['…bir de şu var ki…', '…nerede kalmıştım…', '…uzatmayayım ama…', '…bu bana dedemi hatırlattı…', '…son bir şey daha…'],
+    tam: ['Tam yerinde kestin.', 'Bunu bir yere yazayım.', 'İçime oturdu, sıcak çay gibi.', 'Bak bunu evde de anlatırım.'],
+    erken: ['Eee, sonra?', 'Yarım mı kaldı bu?', 'Devamı yarın mı?'],
+    gec: ['Hı? Dinliyorum, dinliyorum.', 'Gözümü dinlendiriyordum.', 'Sabah mı oldu?'],
+    ovun: ['Maşallah. Kendine.', 'Anladık, sensin.', 'Alkış mı bekliyor bu?'],
+  },
   zarf: ['Buraya yakışır bir şey bırakayım.', 'Zarfı al, sayma. Sonra say.'],
   esnaf: {
     baharat: {
@@ -198,6 +213,7 @@ const SOZ = {
     damOldu: 'Usta geldi, dam artık damlamıyor.', damKotu: 'Damda ikinci bir delik açıldı.', boya: 'Dergâh boyandı. Kapının rengi konuşuluyor.', cesme: 'Avluya çeşme geldi. Kuşlar hemen öğrendi.',
     z1: 'Yeni hırkan hazır. Kapı da altın sarısı oldu.', z2: 'Avize takıldı. Damın sırtı güneşte parlıyor.', z3: 'Dama bir tavus kuşu kondu. Gitmeye niyeti yok.',
     tabak: n => `Kazan kaynadı, ${n} tabak yemek çıktı.`, bos: 'Kazan bugün boş.', koli: 'Kapılara koli bırakıldı.', ayakkabi: 'Gencin bir çift ayakkabısı oldu.',
+    halkaKur: 'Bu akşam dergâhta halka kuruluyor. Bendir boşta.', halka: n => `Dün halka büyüdü, ${n} kişi oldu.`, halkaPara: 'Ortak sofradan kavanoza 15 ₺ kaldı.',
     sofraPara: 'Mahalle sofrasından kavanoza 25 ₺ kondu.', yildiz: 'Dün dilek yerine geldi: bir yıldız, 25 ₺.',
     yeni: { teyze: 'Teyze artık çaya uğruyor. Örgüsü de yanında.', postaci: 'Postacı yolunu ocaktan geçirmeye başladı.', balikci: 'Balıkçı kıyıya döndü, çay soruyor.', ogretmen: 'Okula yeni öğretmen geldi, ilk teneffüste sizde.', mufettis: 'Mahallede şapkalı bir müfettiş dolaşıyor.', saat: 'Saatçi dükkânını açtı. Saat kaçta, belli değil.', berber: 'Çarşıya berber geldi. Bıyığı kendinden önce girdi.', kasap: 'Kasap köşeyi tuttu. Kedi ilk müşteri.' },
     kepenk: a => `${a} kepengi indirdi.`, perde: 'Komşular perdeleri çekti.', pencere: 'Komşular pencereleri açtı.', sakin: 'Mahalle uyandı, fırından ses geliyor.',
