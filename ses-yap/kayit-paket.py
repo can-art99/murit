@@ -84,6 +84,8 @@ n = int(1.9 * SR); t = np.arange(n) / SR; o = np.zeros(n)
 for i in range(70): f = 380 * 24 ** R.uniform(0, 1); o += np.sin(2 * np.pi * f * t + R.uniform(0, 6)) * np.exp(-t / (.75 * (900 / f) ** .45)) * R.uniform(.3, 1) * min(1, f / 1500)
 h = suz(R.normal(0, 1, n), 3500, 11000) * np.exp(-t / .16); koy('zil', kirp((o / np.abs(o).max() + .3 * h / np.abs(h).max()) * np.clip(t / .002, 0, 1)), .7, 56)
 
+koy('alkis', kirp(oku('opengameart/applause-1'), 2.6), .7, 48)
+
 J = {}; top = 0
 for ad, l in CIK.items():
     for x, kb in l:

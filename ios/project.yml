@@ -33,6 +33,8 @@ targets:
         buildPhase: resources
       - path: ../dukkan.js
         buildPhase: resources
+      - path: ../gunler.js
+        buildPhase: resources
       - path: ../ekler.js
         buildPhase: resources
       - path: ../oyun.js

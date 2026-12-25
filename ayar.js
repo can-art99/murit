@@ -60,6 +60,8 @@ const AYAR = {
     zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
     sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
   },
+  // ÖZEL GÜNLER: hangi günde ne var. sure: saniye, tur: kaç tam karıştırma, damla: kaç damla düşer (saglam: dam onarılmışsa)
+  ozel: { gun: { 4: 'kandil', 6: 'pazar', 8: 'asure', 10: 'firtina', 12: 'dugun' }, kandil: { sure: 26, iyi: 18, orta: 9, mm: 2 }, asure: { tur: 3, kase: 40, guven: 6, mm: 2, yemek: 60 }, firtina: { damla: 22, saglam: 14, mm: 1.8 }, dugun: { para: 60, paraEk: 90, guven: 5, mm: 1.5 } },
   // ESKİCİ: her gün üç parça getirir. f: fiyat, gun: en erken gün, mm: alınca müritmetreye (gösterişli olan düşürür)
   dukkan: { gunden: 2, mal: [
     { id: 'kudum', tur: 'calgi', ad: 'Kudüm', f: 220, t: 'Uzun taneyi erken bıraksan da sayılır' }, { id: 'zilli', tur: 'calgi', ad: 'Zilli def', f: 160, t: 'Üst üste sekiz vuruş müritmetreyi iter' }, { id: 'halile', tur: 'calgi', ad: 'Halile', f: 280, gun: 4, t: 'Zikirde bir kez vur, uyum toplansın' },

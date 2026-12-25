@@ -14,6 +14,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `aksam.js` | Akşam: zikir halkası, sohbet, erken yatma |
 | `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
 | `dukkan.js` | Eskici dükkânı, dolap, çalgı, tesbih ve kedi eşyaları |
+| `gunler.js` | Özel günler: kandil, çarşı pazarı, aşure, fırtına, düğün |
 | `kayitlar.js` | Ses kayıtları ve üretilmiş zikir korosu; `ses-yap/kayit-paket.py` yazar. Kayıtlar CC0: Kenney, OpenGameArt, Freesound (github.com/ChrisWu132/game-sfx derlemesi) |
 | `sohbet.js` | Sohbette sorulan sorular ve cevaplar |
 | `oyun.js` | Ekranlar, kurallar ve kayıt |

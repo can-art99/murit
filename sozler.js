@@ -256,6 +256,13 @@ const SOZ = {
   // geceleri kedinin gördükleri
   cep: ['kimse görmedi', 'kedi bakıyor', 'kedi hâlâ bakıyor', 'cebin dikişi attı'],
   // yeni günün haberleri
+  gunler: {
+    kandil: { haber: 'Bu gece kandil. Pencereler süslendi, simitler fırında.', gir: 'Mahalle kandilleri yaktı. Simitçi tepsiyi sana bıraktı.', son: ['Tepside simit kaldı, sabah serçelerin.', 'Çoğu ev simidini aldı. Kalanı halkaya.', 'Bütün mahalle doydu. Pehlivan iki pencereden çıktı.'] },
+    pazar: { haber: 'Bugün çarşı pazarı. Eskicide her şey yarı fiyat.', gir: 'Pazar günü bugün, her şey yarı fiyat! Altı parça getirdim, sırtım gitti.' },
+    asure: { haber: 'Bugün aşure günü. Esnaf malzemeyi yola çıkardı.', gir: 'Baharatçı buğdayı, manav narı getirdi. Koca kazan avluda.', arada: ['Zengin bey altın tozu istedi. Nar koyduk, anlamadı.', 'Kasap bir kemik uzattı. Teşekkür edip geri verdik.', 'Teyze tarifi biliyor ama söylemiyor, kaşını oynatıyor.', 'Kedi üzümleri saydı. Bir eksik.'], son: ['Biraz karıştı, adı yine aşure.', 'Güzel oldu. Teyze ikinci kâseyi istedi.', 'Tam kıvamında. Teyze tarifi sana sordu!'] },
+    firtina: { haber: 'Akşama fırtına bekleniyor. Bekçi şemsiyesini arıyor.', gir: 'Mahalle dergâha sığındı, dam da her yerden akıyor.', saglam: 'Mahalle dergâha sığındı. Dam onarıldı, az damlıyor.', son: ['Herkes ıslandı. Çorap ipi doldu.', 'Halının yarısı kuru. Hangi yarısı, tartışılıyor.', 'Halı kupkuru. Şoför dolmuşunu da getirmek istiyor.'] },
+    dugun: { haber: 'Bugün düğün var! Öğretmenle berber evleniyor.', gir: 'Öğretmenle berber evleniyor. Bütün mahalle avluda, davulcu gelmedi.', son: ['Ritim kaçtı ama kimse durmadı.', 'Teyze oynadı, terzi ağladı, zengin bey fotoğraf çektirdi.', 'Böyle düğün görülmedi. Berber kendi saçını yaptırmayı unuttu.'] },
+  },
   eskici: {
     tanit: 'Eski demem, yaşanmış derim. Üç parça getirdim, birine dokun da sesini duy.',
     gel: ['Bugünkü üç parça bunlar. Yarın başka.', 'Pazarlık olur. Sen yüksek söylersen kabul ederim.', 'Hepsi tek sahipliydi. Sahibi tekti, mal çoktu.', 'Bunu bir paşa kullanmış. Hangi paşa, sorma.', 'Al götür, pişman olursan ben de olmam.'],

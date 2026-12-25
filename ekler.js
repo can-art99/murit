@@ -55,7 +55,7 @@ const Basari = {
 const Panel = {
   su: null, a: 0, foto: null, b: null, sec: null,
   ac(n) { if (!this.su) { const q = this.foto || document.createElement('canvas'); q.width = tuval.width; q.height = tuval.height; q.getContext('2d').drawImage(tuval, 0, 0); this.foto = q; this.a = 0; this.kok = n; } this.su = n; this.b = null; this.sec = null; this.yer(); },
-  kapat() { this.su = null; if (this.foto) this.foto.width = this.foto.height = 1; Zikir.s0 = null; }, // zikir ritmi durduğu yerden sürer
+  kapat() { this.su = null; if (this.foto) this.foto.width = this.foto.height = 1; Zikir.s0 = null; Dugun.s0 = null; }, // zikir ritmi durduğu yerden sürer
   yer() { const h = this.su === 'dolap' ? 1350 : this.su === 'ayar' ? 1000 + (this.evde() ? 0 : 140) : Math.min(H - sT - sB - 60, 1760); this.h = h; this.y = sT + (H - sT - sB - h) / 2; if (this.foto && (this.foto.width !== tuval.width || this.foto.height !== tuval.height)) this.foto.width = 1; },
   evde: () => Sahne.su === Giris,
   satir() { return [['ses', 'Ses', !Ses.sessiz(), ''], ['muzik', 'Müzik', Ses.muzikVar(), Ses.sessiz() ? 'önce sesi aç' : ''], ['titre', 'Titreşim', Titre.acik && Titre.varMi(), Titre.varMi() ? '' : 'yalnızca iPhone uygulamasında']]; },

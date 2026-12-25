@@ -148,6 +148,10 @@ struct OyunGorunumu: UIViewRepresentable {
                  else if(sahne==='zikir'){S.halka=20;git(Zikir)}
                  else if(sahne==='sohbet'){S.halka=14;git(Sohbet)}
                  else if(sahne==='dukkan'){S.para=400;git(Dukkan)}
+                 else if(sahne==='kandil'){S.gun=4;git(KandilGece)}
+                 else if(sahne==='asure'){S.gun=8;git(Asure)}
+                 else if(sahne==='firtina'){S.gun=10;S.halka=20;git(Firtina)}
+                 else if(sahne==='dugun'){S.gun=12;git(Dugun)}
                  else if(sahne==='gece')git(Gece)
                  else if(sahne==='sayfa'){S.haber=[['yeni:mufettis',SOZ.haber.yeni.mufettis],['kazan',SOZ.haber.tabak(8)]];git(Sayfa)}
                  else if(sahne==='defter')Defter.ac(Sayfa);
