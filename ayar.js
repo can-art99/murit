@@ -45,11 +45,13 @@ const AYAR = {
   },
   // YOLLAR: her pay kendi yolunu açar. [toplam para, ad, ne işe yarar]
   yol: {
-    kazan: [[150, 'Büyük kepçe', 'Güzel çaya bahşiş +5 ₺'], [800, 'Mahalle sofrası', 'Her sabah kavanozda 25 ₺'], [2000, 'Taşan kazan', 'Esnaf sana daha çok güvenir']],
-    fakir: [[60, 'Ayakkabı', 'Genç daha çok bahşiş bırakır'], [600, 'Bisiklet', 'Günde bir dükkân fazla'], [1700, 'İmece', 'İnen kepenk ertesi gün açılır']],
-    tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır']],
-    cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar']],
+    kazan: [[150, 'Büyük kepçe', 'Güzel çaya bahşiş +5 ₺'], [800, 'Mahalle sofrası', 'Her sabah kavanozda 25 ₺'], [2000, 'Taşan kazan', 'Esnaf sana daha çok güvenir'], [2600, 'Bakır tabaklar', 'Artan her tabak 10 ₺ eder'], [3400, 'İkinci kazan', 'Her sabah kavanozda 25 ₺ daha'], [4400, 'Aşevi', 'Halkaya her akşam bir kişi fazla gelir']],
+    fakir: [[60, 'Ayakkabı', 'Genç daha çok bahşiş bırakır'], [600, 'Bisiklet', 'Günde bir dükkân fazla'], [1700, 'İmece', 'İnen kepenk ertesi gün açılır'], [2300, 'Kışlık mont', 'Her bahşişe 5 ₺ eklenir'], [3100, 'İkinci bisiklet', 'Günde bir dükkân daha'], [4100, 'Mahalle okulu', 'Esnafın güveni her gece artar']],
+    tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır'], [1800, 'Kandil dizisi', 'Zikirde vuruşu tutturmak kolaylaşır'], [2600, 'Gül bahçesi', 'Ricaya 10 ₺ daha eklenir'], [3600, 'Kubbe', 'Zikir müritmetreyi daha çok iter']],
+    cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar'], [2600, 'Altın semaver', 'Zarf 150 ₺ olur'], [3600, 'Kadife koltuk', 'Zengin bey her sabah gelir'], [5000, 'Saltanat kayığı', 'Zarf 220 ₺ olur']],
   },
+  // yol bitince her 'ara' lirada bir yıldız gelir; yol hiç bitmez
+  yildiz: { ara: 1200, iyi: ['Hayır yıldızı', 'Her sabah kavanozda 5 ₺ daha'], cep: ['Şan yıldızı', 'Zarfa 10 ₺ eklenir'] },
   sofra: { esik: 30, enCok: 8, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4 }, // dün kazana en az esik konduysa öğlen sofra kurulur. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar, satis: herkes doyunca artan tabağın parası
   dilek: { para: 25 },
   // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
