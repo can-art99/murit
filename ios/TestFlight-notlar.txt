@@ -1,13 +1,8 @@
 Yeni
-• Yeni uygulama ikonu: solda sade mürit, sağda kaftanlı mürit.
-• Zikirde çalgının sesi öne çıktı. Vurduğunda nefes geri çekiliyor. Bendir ve def telefon hoparlöründe de duyuluyor.
-• Gece kasasındaki dört yola yeni bölümler geldi: 12 yeni durak, sonrasında bitmeyen yıldızlar. Bir kısmı avluda da görünüyor.
-• Müritmetreye dokun: hangi kademedesin, sıradakine kaç puan var, her kademe neye yarıyor, ibreyi ne oynatıyor.
-• Cebine koyduğun para artık cüzdanında birikiyor. Gece kasasında cep kartındaki "Harca" ile yarın için bir şey alabilir ya da müridi süsleyebilirsin. Eskiden cebine koydukların da orada.
-• Ayarlarda "İlerlemeyi sıfırla". Sorduktan sonra her şeyi siler, birinci günden başlarsın.
-• Ney, rebap, tambur ve kanun çalınıyor. Akşam ekranındaki Dolap düğmesinden tak.
+• Hikâyeler: 10 misafirin üçer bölümlük bir derdi var. Verdiğin cevaba göre sürüyor, sonunda sana dost olabiliyor. Defterdeki "Hikâyeler" düğmesinden izle.
+• Müfettiş baskını: cebin dolunca sabah haberi geliyor, öğleden sonra kapıda. İtiraf et, çay ısmarla ya da parayı kedinin minderine sakla. Kedi miyavlayınca bırak.
+• 5 yeni misafir: pilot, muhtar, fotoğrafçı, sihirbaz, arıcı. 3 yeni esnaf: dondurmacı, nalbur, oyuncakçı. Kaldığın günden sonra birer ikişer gelirler.
 
 Lütfen dene
-• Bendir ve neyle birer zikir çal: çalgı artık net mi, nefes çok mu geride kaldı?
-• Cüzdandaki fiyatlar nasıl, en çok hangisini aldın?
-• Yeni durakların fiyatı nasıl, çabuk mu geç mi açılıyor?
+• Bu gece cebine para koy, baskın gelsin. Saklama kolay mı, zor mu?
+• Hikâyeler sık mı geliyor, seyrek mi?

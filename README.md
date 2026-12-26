@@ -15,6 +15,8 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
 | `dukkan.js` | Eskici dükkânı, dolap, çalgı, tesbih ve kedi eşyaları |
 | `cuzdan.js` | Cüzdan: cepte biriken parayla yarın için alınanlar ve süsler |
+| `kafile.js` | Sonradan gelen misafir ve esnaf: sözleri, soruları, kapı işleri |
+| `hikaye.js` | Misafirlerin üç bölümlük hikâyeleri ve müfettiş baskını |
 | `gunler.js` | Özel günler: kandil, çarşı pazarı, aşure, fırtına, düğün |
 | `cesit-soz.js` | Sonradan eklenen kişiler, sözler, ocak soruları, kapı işleri, günün hâlleri |
 | `cesit.js` | Hafıza (duyulmamış söz önce gelir), ocakta soru-cevap, günün hâli, her gün değişen dükkânlar |
