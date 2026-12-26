@@ -20,7 +20,7 @@ function boyutla() {
 const RES = {}, bekleyen = {};
 function yukle(ad) { return bekleyen[ad] = bekleyen[ad] || new Promise((ok, no) => { const i = new Image(); i.onload = () => { const son = () => { RES[ad] = i; ok(i); }; i.decode ? i.decode().then(son, son) : son(); }; i.onerror = () => { delete bekleyen[ad]; no(new Error(ad)); }; i.src = 'img/' + ad + '.webp'; }); }
 // parça çiz: (x,y) parçanın çapası
-function sp(ad, x, y, o) { sp_(ad, x, y, o); const t = TK[ad]; if (t) sp_(t, x, y, o); } // takılı takımın deseni üstüne gelir
+function sp(ad, x, y, o) { sp_(YERINE[ad] || ad, x, y, o); const t = TK[ad]; if (t) sp_(t, x, y, o); } // takılı takımın deseni üstüne gelir
 function sp_(ad, x, y, o) {
   const m = HARITA[ad]; if (!m) return; const i = RES[m[0]]; if (!i) return;
   if (!o) { c.drawImage(i, m[1], m[2], m[3], m[4], x + m[5], y + m[6], m[3], m[4]); return; }
@@ -34,9 +34,11 @@ function kagit(y, h, gece) { const i = RES[gece ? 'kagit_g' : 'kagit']; if (!i) 
 // ---- yazı ----
 const YAZI = { baslik: '"Laila Oyun"', govde: '"Laila Oyun Ince"', sayi: '"Baloo Oyun"' };
 const fnt = (z, f) => `${z}px ${YAZI[f || 'baslik']}, Georgia, serif`;
-function yaz(t, x, y, z, o = {}) { c.font = fnt(z, o.f); c.textAlign = o.a || 'center'; c.textBaseline = 'alphabetic'; if (o.k) { c.lineJoin = 'round'; c.lineWidth = o.kw || 9; c.strokeStyle = o.k; c.strokeText(t, x, y); } c.fillStyle = o.c || Kalem.INK; c.fillText(t, x, y); }
+function yaz(t, x, y, z, o = {}) { t = tirnak(t, o.f); c.font = fnt(z, o.f); c.textAlign = o.a || 'center'; c.textBaseline = 'alphabetic'; if (o.k) { c.lineJoin = 'round'; c.lineWidth = o.kw || 9; c.strokeStyle = o.k; c.strokeText(t, x, y); } c.fillStyle = o.c || Kalem.INK; c.fillText(t, x, y); }
 const satirBellek = new Map();
-function satirla(t, z, en, f) { const k = t + z + en + f; let q = satirBellek.get(k); if (q) return q; c.font = fnt(z, f); const s = []; let l = ''; for (const w of t.split(' ')) { const y = l ? l + ' ' + w : w; if (c.measureText(y).width > en && l) { s.push(l); l = w; } else l = y; } s.push(l); q = { s, en: Math.max(...s.map(x => c.measureText(x).width)) }; if (satirBellek.size > 300) satirBellek.clear(); satirBellek.set(k, q); return q; }
+const tirnak = (t, f) => f === 'govde' && typeof t === 'string' ? t.replace(/“/g, '‘‘') : t; // ince yazı tipinde açılış tırnağı bozuk
+let denge_ = false;
+function satirla(t, z, en, f) { const k = t + z + en + f; let q = satirBellek.get(k); if (q) return q; c.font = fnt(z, f); t = tirnak(t, f); const s = []; let l = ''; for (const w of t.split(' ')) { const y = l ? l + ' ' + w : w; if (c.measureText(y).width > en && l) { s.push(l); l = w; } else l = y; } s.push(l); if (s.length > 1 && !denge_) { /* son kelime tek başına kalmasın: satır sayısı artmadan en dar kutu */ denge_ = true; let a = en * .5, b = en; for (let i = 0; i < 7; i++) { const o = (a + b) / 2; satirla(t, z, o, f).s.length > s.length ? a = o : b = o; } const d = satirla(t, z, b, f); denge_ = false; if (d.s.length === s.length) { s.length = 0; s.push(...d.s); } c.font = fnt(z, f); } q = { s, en: Math.max(...s.map(x => c.measureText(x).width)) }; if (satirBellek.size > 300) satirBellek.clear(); satirBellek.set(k, q); return q; }
 const tl = n => n + ' ₺';
 // ---- zaman ----
 let isler = [];
@@ -46,7 +48,7 @@ function islerYuru(dt) { const L = isler; isler = []; const kal = []; for (const
 // ---- parçacıklar ----
 let toz = [];
 function tozYuru(dt) { for (const p of toz) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g || 0) * dt; } toz = toz.filter(p => p.t < p.o && !(p.dur && p.y > p.dur)); }
-function tozCiz() { for (const p of toz) { const k = p.t / p.o; c.save(); c.globalAlpha = p.sol === 0 ? 1 : Math.min(1, (1 - k) * 2); if (p.yazi) yaz(p.yazi, p.x, p.y, p.z || 52, { f: 'sayi', c: p.c || '#fff8e2', k: Kalem.INK, kw: 12 }); else if (p.sp) sp(p.sp, p.x, p.y, { s: p.s || 1, r: (p.r || 0) * p.t }); else { c.fillStyle = Kalem.INK; c.beginPath(); c.arc(p.x, p.y, p.s + 2, 0, 7); c.fill(); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.s, 0, 7); c.fill(); } c.restore(); } }
+function tozCiz() { for (const p of toz) { const k = p.t / p.o; c.save(); c.globalAlpha = p.sol === 0 ? 1 : Math.min(1, (1 - k) * 2); if (p.yazi) yaz(p.yazi, (c.font = fnt(p.z || 52, 'sayi'), kisit(p.x, c.measureText(p.yazi).width / 2 + 16, W - c.measureText(p.yazi).width / 2 - 16)), p.y, p.z || 52, { f: 'sayi', c: p.c || '#fff8e2', k: Kalem.INK, kw: 12 }); else if (p.sp) sp(p.sp, p.x, p.y, { s: p.s || 1, r: (p.r || 0) * p.t }); else { c.fillStyle = Kalem.INK; c.beginPath(); c.arc(p.x, p.y, p.s + 2, 0, 7); c.fill(); c.fillStyle = p.c; c.beginPath(); c.arc(p.x, p.y, p.s, 0, 7); c.fill(); } c.restore(); } }
 const puan = (t, x, y, o = {}) => toz.push({ yazi: t, x, y, vx: 0, vy: -120, g: 90, t: 0, o: 1.1, ...o });
 const sicra = (x, y, renk, n, v = 260) => { for (let i = 0; i < n; i++) toz.push({ x, y, vx: rs(-v, v) * .5, vy: rs(-v, -v * .3), g: 1100, t: 0, o: .5, s: rs(2.5, 6), c: renk }); };
 // ---- buhar ----

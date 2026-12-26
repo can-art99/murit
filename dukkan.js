@@ -101,7 +101,7 @@ const Dukkan = {
     else this.l.forEach((id, i) => { const a = kisit((this.t - i * .08) * 5, 0, 1); if (a <= 0) return; const m = malBul(id), v = sende(id), yet = S.para >= fiyat(m), y = P1 + rh * (i + .5) + 6, r = Math.min(76, rh / 2 - 24); c.save(); c.globalAlpha = a; c.translate(540 + (1 - cik(a)) * 80, y); const s = this.b === 'bak' + i ? .98 : 1; c.scale(s, s); kitabeK(1020, rh - 16, v ? { f: '#dcefdc', sd: '#a9cfae', icr: '#2a8f8a' } : {}); malCiz(id, -392, 0, r); yaz(m.ad, -298, -12, 44, { a: 'left' }); satirla(m.t, 31, 480, 'govde').s.forEach((q, j) => yaz(q, -298, 30 + j * 36, 31, { a: 'left', f: 'govde', c: m.mm ? '#ab2830' : '#7a5a3a' }));
       c.translate(358, 0); const z = this.b === 'al' + i ? .94 : 1; c.scale(z, z); if (v) yaz('Senin', 0, 14, 42, { c: '#1a6663' }); else { kitabeK(236, 96, yet ? { f: '#e4472c', sd: '#ab2830', icr: '#f9dd7d' } : { f: '#d8cbb2', sd: '#b5a686', icr: '#a08f70' }); yaz(tl(fiyat(m)), 0, 15, 42, { f: 'sayi', c: yet ? '#fff8e2' : '#7a6a52' }); } c.restore(); });
     dugmeCiz(236, this.alt, 340, 'Dolabım', 0, this.b === 'dolap'); dugmeCiz(736, this.alt, 560, this.son ? 'Dergâha dön' : 'Sokağa dön', this.son, this.b === 'git');
-    if (this.soz) konus(this.soz.t, 540, Math.max(band + 190, P1 - 700 * k), 552, P1 - 548 * k + 26, { a: this.soz.a, en: 720, z: 38 });
+    if (this.soz) { /* yer darsa balon yüzün üstüne değil sağına gelir */ if (P1 - band < 760) konus(this.soz.t, 860, Math.max(band + 210, P1 - 470 * k), 650, P1 - 400 * k, { a: this.soz.a, en: 330, z: 35 }); else { const y = Math.max(band + 160, P1 - 730 * k); konus(this.soz.t, 540, y, 552, Math.max(y + 104, P1 - 560 * k + 26), { a: this.soz.a, en: 800, z: 38 }); } }
   },
 };
 

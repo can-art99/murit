@@ -1,4 +1,8 @@
 Yeni
+• Görünüşler: Ayarlar > Görünüşler. Takımların yanına 4 kedi (Sarman, Kömür, Pamuk, Tekir) ve 3 dergâh görünüşü (Gül kurusu, Limon, Lavanta) geldi. İstediğin an değiştir, eskisine dön. Denemede hepsi açık.
+• Kıyafet: Ayarlar > Kıyafet. Cüzdandan aldıklarını günün her saatinde takıp çıkarabilirsin.
+• Esnafın üstündeki komşu pencereleri artık yerinde, sarı kirişin üstüne taşmıyor.
+• Balonlardaki yazılar daha düzgün bölünüyor, ekrandan taşan yazılar düzeldi.
 • Fötr şapka takınca altındaki takke çıkmıyor. Papyon, atkı ya da köstekli saat takınca kolye kalkıyor, üst üste binmiyor.
 • Kısa tanıtım: oyuna yeni başlayana Rüyacı dede bir günü altı sayfada anlatıyor. Sende kayıt olduğu için Ayarlar > Tanıtımı izle ile aç.
 • Takımlar: Ayarlar > Takımlar. Demlik, semaver, bardak, tabak, kazan ve kepçe için 4 yeni görünüş: Lale, Telkâri, Gece, Karpuz. Denemede hepsi açık.

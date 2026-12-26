@@ -15,7 +15,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
 | `dukkan.js` | Eskici dükkânı, dolap, çalgı, tesbih ve kedi eşyaları |
 | `cuzdan.js` | Cüzdan: yarın için alınanlar, kıyafet, oda ve kedi süsleri (24 parça) |
-| `takim.js` | Takımlar: demlik, semaver, bardak, tabak, kazan, kepçe görünüşleri. `satis` açılınca yalnız alınanlar takılır |
+| `takim.js` | Görünüşler: çay ve sofra takımları, kediler, dergâhın hâli. `satis` açılınca yalnız alınanlar takılır |
 | `tanit.js` | Rüyacı dedenin altı sayfalık kısa tanıtımı |
 | `dugun.js` | Avluda düğün: kadınlar ve erkekler ayrı, kadınların başı örtülü |
 | `kafile.js` | Sonradan gelen misafir ve esnaf: sözleri, soruları, kapı işleri |
