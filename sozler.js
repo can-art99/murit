@@ -142,14 +142,18 @@ const SOZ = {
   mm: {
     tanit: 'Müritmetre seçimlerinle oynar. Dokun, bak',
     yarar: [ // panelde: her kademe neye yarar, iki satır
-      ['Zengin bey sık uğrar, zarfı en az 100 ₺.', 'Esnaf ısrara uzun dayanır. Halkadan 2 kişi gider.'],
-      ['Zengin bey sık uğrar, zarfı en az 60 ₺.', 'Esnaf ısrara biraz dayanır. Halkadan 1 kişi gider.'],
+      ['Zengin bey sık uğrar, zarfı en az 120 ₺.', 'Demliğin altın. Esnaf ısrara çok uzun dayanır.'],
+      ['Zengin bey sık uğrar, zarfı en az 90 ₺.', 'Demliğin altın. Esnaf ısrara uzun dayanır.'],
+      ['Zengin bey sık uğrar, zarfı en az 60 ₺.', 'Esnaf ısrara biraz dayanır.'],
+      ['Zengin bey uğrarsa zarfı en az 30 ₺.', 'Halka yerinde sayar, ne gelen var ne giden.'],
       ['Ne zarf ne ek para, iki yol da açık.', 'Halkaya her akşam 1 kişi gelir.'],
+      ['Rica edince esnaf 5 ₺ fazla verir.', 'Halkaya her akşam 1 kişi gelir.'],
       ['Rica edince esnaf 10 ₺ fazla verir.', 'Halkaya her akşam 2 kişi gelir.'],
-      ['Rica edince 15 ₺ fazla, her bahşişe 5 ₺ ek.', 'Komşu lokum bırakır. Halkaya 2 kişi gelir.']],
+      ['Rica edince 15 ₺ fazla, her bahşişe 5 ₺ ek.', 'Komşu ocağa lokum bırakır. Halkaya 2 kişi gelir.'],
+      ['Rica edince 20 ₺ fazla, her bahşişe 10 ₺ ek.', 'Komşu ocağa lokum bırakır. Halkaya 3 kişi gelir.']],
     arti: ['Güzel çay, rica, selam, zikir,', 'gece kazana ve fakire koyduğun para'], eksi: ['Israr, inen kepenk, övünmek,', 'gece cebine koyduğun para'],
-    satir: ['Demliğin altın, zarfların kalın', 'Zengin bey sana zarf hazırlıyor', 'İbre ortada, iki taraf da açık', 'Esnaf istemeden de ekliyor', 'Komşudan lokum, misafirden bol bahşiş'],
-    haber: ['Müritmetre Fırıldak diyor. Demliğin altın oldu, zengin bey kalın zarfla geliyor.', 'Müritmetre Uyanık diyor. Zengin bey sık uğrayacak.', 'Müritmetre yine Çırak diyor.', 'Müritmetre Mürit diyor. Esnaf kendiliğinden ekliyor.', 'Müritmetre Gönül Ehli diyor. Komşular ocağa lokum bıraktı.'],
+    satir: ['Demliğin altın, zarfların kalın', 'Köşeyi döndün, arkana bakan yok', 'Zengin bey sana zarf hazırlıyor', 'İbre kaşınıyor, dikkat', 'İbre ortada, iki taraf da açık', 'Elin alıştı, esnaf fark etti', 'Esnaf istemeden de ekliyor', 'Ocakta lokum var, komşudan', 'Misafirden bol bahşiş, halkada yer yok'],
+    haber: ['Müritmetre Fırıldak diyor. Zengin bey en kalın zarfını hazırladı.', 'Müritmetre Köşe Dönen diyor. Demliğin altın oldu, komşular güneş gözlüğü taktı.', 'Müritmetre Uyanık diyor. Zengin bey sık uğrayacak.', 'Müritmetre Acemi diyor. Halka bekliyor, bakalım ne yapacaksın.', 'Müritmetre Çırak diyor. İki yol da açık.', 'Müritmetre Kalfa diyor. Esnaf ricana 5 ₺ ekliyor.', 'Müritmetre Mürit diyor. Esnaf kendiliğinden ekliyor.', 'Müritmetre Derviş diyor. Komşular ocağa lokum bıraktı.', 'Müritmetre Gönül Ehli diyor. İbre kalbe dayandı, geri gelmek istemiyor.'],
   },
   // çayda acelesi olan
   acele: { ilk: ['Sen beni kurtardın! Üstü kalsın.', 'Yetişirim! Yetişirim!', 'İşte çaycı dediğin!'], son: ['Kaçırdım gitti. Yavaş yavaş içeyim bari.', 'Acelem vardı. Vardı.'] },

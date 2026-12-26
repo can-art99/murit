@@ -9,7 +9,7 @@ const AYAR = {
     bahsis: { iyi: 10, orta: 5, kotu: 0 }, zenginEk: 10, tokEk: 5, // tokEk: dün kazan kaynadıysa
     aceleEk: 10,                         // acelesi olan ilk çayı alırsa
   },
-  // KADRO: kim ne zaman açılır. gunden: hangi günden sonra gelir, mm: müritmetrenin hangi basamaklarında gelir ([en az, en çok], 0 Fırıldak - 4 Gönül Ehli; yoksa hep).
+  // KADRO: kim ne zaman açılır. gunden: hangi günden sonra gelir, mm: müritmetrenin hangi bölgelerinde gelir ([en az, en çok], 0-4; yoksa hep).
   // Yeni kişi eklemek: buraya satır, sozler.js'ye sözleri, cizim/ içine resmi.
   misafirler: { ruya: { gunden: 1 }, zengin: { gunden: 1 }, genc: { gunden: 1 }, teyze: { gunden: 2 }, postaci: { gunden: 2 }, balikci: { gunden: 4 }, ogretmen: { gunden: 6 }, mufettis: { gunden: 9 }, simitci: { gunden: 3 }, sofor: { gunden: 4 }, hemsire: { gunden: 5 }, pehlivan: { gunden: 7 }, bekci: { gunden: 8 } },
   esnaflar: { baharat: { ad: 'Baharatçı', gunden: 1 }, manav: { ad: 'Manav', gunden: 1 }, terzi: { ad: 'Terzi', gunden: 1 }, saat: { ad: 'Saatçi', gunden: 3 }, berber: { ad: 'Berber', gunden: 5 }, kasap: { ad: 'Kasap', gunden: 8 } },
@@ -19,16 +19,21 @@ const AYAR = {
     ['bekci', 'balikci', 'teyze'], ['mufettis', 'zengin', 'sofor'], ['genc', 'ruya', 'hemsire'], ['pehlivan', 'postaci', 'zengin'], ['mufettis', 'simitci', 'bekci'], ['teyze', 'ruya', 'sofor'], ['zengin', 'pehlivan', 'genc']],
   // MÜRİTMETRE: 0-100 arası gizli sayı, ekranda yalnız ibre ve basamak adı görünür
   mm: {
-    bas: 50, uc: .35,                                   // başlangıç; uçlara yaklaştıkça adımlar küçülür (uc: en küçük pay)
+    bas: 50, uc: .1, yokus: 1.5, inis: 1.1,                                   // başlangıç; uçlara yaklaştıkça adımlar küçülür (uc: en küçük pay, yokus / inis: büyükse yukarıdaki / aşağıdaki ünvanlar daha zor)
     iyiCay: .25, rica: .2, selam: .8, israrVurus: -.2, kepenk: -2, // o anda oynatanlar
     gece: 4, pay: { kazan: .8, fakir: .9, tamir: .25, cep: -2.3 },   // gece: bütün para tek yere giderse ibrenin oynayacağı pay
-    // esik: bu sayıdan başlar. zarf: zengin beyin zarfı, sabir: ısrar ederken esnafın sabrı kaç katı, ek: esnafın kendiliğinden eklediği, bahsis: her bahşişe ek
+    // esik: bu sayıdan başlar. zarf: zengin beyin zarfı, sabir: ısrar ederken esnafın sabrı kaç katı, ek: ricada esnafın kendiliğinden eklediği, bahsis: her bahşişe ek,
+    // halka: her akşam kendiliğinden gelen (eksiyse giden) kişi, bolge: sözlerin ve resimlerin baktığı beş bölge (0 en kurnaz, 4 en gönlü bol)
     basamak: [
-      { ad: 'Fırıldak', esik: 0, zarf: 100, sabir: 1.25, ek: 0, bahsis: 0 },
-      { ad: 'Uyanık', esik: 20, zarf: 60, sabir: 1.12, ek: 0, bahsis: 0 },
-      { ad: 'Çırak', esik: 40, zarf: 0, sabir: 1, ek: 0, bahsis: 0 },
-      { ad: 'Mürit', esik: 60, zarf: 0, sabir: 1, ek: 10, bahsis: 0 },
-      { ad: 'Gönül Ehli', esik: 80, zarf: 0, sabir: 1, ek: 15, bahsis: 5 },
+      { ad: 'Fırıldak', esik: 0, zarf: 120, sabir: 1.3, ek: 0, bahsis: 0, halka: -3, bolge: 0, renk: '#7b2f8f' },
+      { ad: 'Köşe Dönen', esik: 14, zarf: 90, sabir: 1.2, ek: 0, bahsis: 0, halka: -2, bolge: 0, renk: '#c23a8a' },
+      { ad: 'Uyanık', esik: 24, zarf: 60, sabir: 1.12, ek: 0, bahsis: 0, halka: -1, bolge: 1, renk: '#e8663a' },
+      { ad: 'Acemi', esik: 34, zarf: 30, sabir: 1.05, ek: 0, bahsis: 0, halka: 0, bolge: 2, renk: '#f2b632' },
+      { ad: 'Çırak', esik: 44, zarf: 0, sabir: 1, ek: 0, bahsis: 0, halka: 1, bolge: 2, renk: '#3d63c4' },
+      { ad: 'Kalfa', esik: 52, zarf: 0, sabir: 1, ek: 5, bahsis: 0, halka: 1, bolge: 2, renk: '#4aa7dc' },
+      { ad: 'Mürit', esik: 60, zarf: 0, sabir: 1, ek: 10, bahsis: 0, halka: 2, bolge: 3, renk: '#2a9c96' },
+      { ad: 'Derviş', esik: 74, zarf: 0, sabir: 1, ek: 15, bahsis: 5, halka: 2, bolge: 4, renk: '#7ab648' },
+      { ad: 'Gönül Ehli', esik: 88, zarf: 0, sabir: 1, ek: 20, bahsis: 10, halka: 3, bolge: 4, renk: '#f0728c' },
     ],
   },
   ilkSiparis: [['tavsan', 2], ['demli', 3], ['acik', 1]],
@@ -52,12 +57,11 @@ const AYAR = {
   },
   // yol bitince her 'ara' lirada bir yıldız gelir; yol hiç bitmez
   yildiz: { ara: 1200, iyi: ['Hayır yıldızı', 'Her sabah kavanozda 5 ₺ daha'], cep: ['Şan yıldızı', 'Zarfa 10 ₺ eklenir'] },
-  sofra: { esik: 30, enCok: 8, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4 }, // dün kazana en az esik konduysa öğlen sofra kurulur. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar, satis: herkes doyunca artan tabağın parası
+  sofra: { esik: 30, enCok: 8, acik: 2, kepce: 2, dok: .42, satis: 5, tok: .4, ac: -.4 }, // dün kazana en az esik konduysa öğlen sofra kurulur. enCok tabak herkesi doyurur, azsa en çok acik tabak eksik kalır. kepce: bir kepçe kaç tabak doldurur, dok: bir tabak kaç saniyede dolar, satis: herkes doyunca artan tabağın parası
   dilek: { para: 25 },
   // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
   halka: {
     gunden: 2, bas: 5, esnafGuven: 58,
-    gunluk: [-2, -1, 1, 2, 2],                               // her akşam kendiliğinden gelen kişi, müritmetre basamağına göre (Fırıldak … Gönül Ehli)
     durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir'], [50, 'Kalabalık avlu', 'her sabah kavanoza 30 ₺ daha']],
     zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
     sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
