@@ -51,10 +51,14 @@ const AYAR = {
   },
   // YOLLAR: her pay kendi yolunu açar. [toplam para, ad, ne işe yarar]
   yol: {
-    kazan: [[150, 'Büyük kepçe', 'Güzel çaya bahşiş +5 ₺'], [800, 'Mahalle sofrası', 'Her sabah kavanozda 25 ₺'], [2000, 'Taşan kazan', 'Esnaf sana daha çok güvenir'], [2600, 'Bakır tabaklar', 'Artan her tabak 10 ₺ eder'], [3400, 'İkinci kazan', 'Her sabah kavanozda 25 ₺ daha'], [4400, 'Aşevi', 'Halkaya her akşam bir kişi fazla gelir']],
-    fakir: [[60, 'Ayakkabı', 'Genç daha çok bahşiş bırakır'], [600, 'Bisiklet', 'Günde bir dükkân fazla'], [1700, 'İmece', 'İnen kepenk ertesi gün açılır'], [2300, 'Kışlık mont', 'Her bahşişe 5 ₺ eklenir'], [3100, 'İkinci bisiklet', 'Günde bir dükkân daha'], [4100, 'Mahalle okulu', 'Esnafın güveni her gece artar']],
-    tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır'], [1800, 'Kandil dizisi', 'Zikirde vuruşu tutturmak kolaylaşır'], [2600, 'Gül bahçesi', 'Ricaya 10 ₺ daha eklenir'], [3600, 'Kubbe', 'Zikir müritmetreyi daha çok iter']],
-    cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar'], [2600, 'Altın semaver', 'Zarf 150 ₺ olur'], [3600, 'Kadife koltuk', 'Zengin bey her sabah gelir'], [5000, 'Saltanat kayığı', 'Zarf 220 ₺ olur']],
+    kazan: [[150, 'Büyük kepçe', 'Güzel çaya bahşiş +5 ₺'], [800, 'Mahalle sofrası', 'Her sabah kavanozda 25 ₺'], [2000, 'Taşan kazan', 'Esnaf sana daha çok güvenir'], [2600, 'Bakır tabaklar', 'Artan her tabak 10 ₺ eder'], [3400, 'İkinci kazan', 'Her sabah kavanozda 25 ₺ daha'], [4400, 'Aşevi', 'Halkaya her akşam bir kişi fazla gelir'],
+      [5600, 'Taş ocak', 'Her sabah kavanozda 35 ₺ daha'], [6800, 'Bal küpü', 'Güzel çaya bahşiş 5 ₺ daha'], [8200, 'Kış turşusu', 'Artan her tabak 15 ₺ eder'], [9700, 'Komşu bostanı', 'Esnafın güveni her gece artar'], [11300, 'Üçüncü kazan', 'Halkaya her akşam bir kişi daha gelir'], [13100, 'Mahalle şenliği', 'Her sabah kavanozda 60 ₺ daha']],
+    fakir: [[60, 'Ayakkabı', 'Genç daha çok bahşiş bırakır'], [600, 'Bisiklet', 'Günde bir dükkân fazla'], [1700, 'İmece', 'İnen kepenk ertesi gün açılır'], [2300, 'Kışlık mont', 'Her bahşişe 5 ₺ eklenir'], [3100, 'İkinci bisiklet', 'Günde bir dükkân daha'], [4100, 'Mahalle okulu', 'Esnafın güveni her gece artar'],
+      [5300, 'Dikiş atölyesi', 'Her bahşişe 5 ₺ daha eklenir'], [6500, 'Oyun parkı', 'Müritmetre her gece biraz yükselir'], [7900, 'Ücretsiz berber', 'Esnafın güveni daha da artar'], [9400, 'Okuma bursu', 'Ricaya 10 ₺ eklenir'], [11000, 'Sıcak yuva', 'Halkaya her akşam bir kişi gelir'], [12800, 'İyilik vakfı', 'Her bahşişe 10 ₺ daha eklenir']],
+    tamir: [[100, 'Dam', 'Artık damlamaz'], [450, 'Boya', 'Ricaya 5 ₺ eklenir'], [1200, 'Çeşme', 'Çayı tutturmak kolaylaşır'], [1800, 'Kandil dizisi', 'Zikirde vuruşu tutturmak kolaylaşır'], [2600, 'Gül bahçesi', 'Ricaya 10 ₺ daha eklenir'], [3600, 'Kubbe', 'Zikir müritmetreyi daha çok iter'],
+      [4800, 'Şadırvan', 'Çayı tutturmak daha da kolaylaşır'], [6000, 'Ahşap balkon', 'Ricaya 10 ₺ daha eklenir'], [7400, 'Saat kulesi', 'Esnaf ısrara daha uzun dayanır'], [8900, 'Yeni minderler', 'Halkaya her akşam bir kişi gelir'], [10500, 'Kitaplık', 'Zikir müritmetreyi daha da çok iter'], [12300, 'Fenerli yol', 'Güzel zikirde bir kişi daha gelir']],
+    cep: [[150, 'Yeni hırka', 'Zengin bey 60 ₺ zarf verir'], [800, 'Avize', 'Zarf 100 ₺ olur'], [1700, 'Tavus kuşu', 'Bakan bir daha bakar'], [2600, 'Altın semaver', 'Zarf 150 ₺ olur'], [3600, 'Kadife koltuk', 'Zengin bey her sabah gelir'], [5000, 'Saltanat kayığı', 'Zarf 220 ₺ olur'],
+      [6200, 'İpek perde', 'Zarf 250 ₺ olur'], [7400, 'Altın tepsi', 'Her bahşişe 5 ₺ eklenir'], [8900, 'Süslü fayton', 'Zarf 290 ₺ olur'], [10500, 'Eskici ahbabı', 'Eskicide her şey onda bir ucuz'], [12300, 'Yazlık köşk', 'Zarf 340 ₺ olur'], [14300, 'Kendi heykelin', 'Zarf 400 ₺ olur, güvercinler de sever']],
   },
   // yol bitince her 'ara' lirada bir yıldız gelir; yol hiç bitmez
   yildiz: { ara: 1200, iyi: ['Hayır yıldızı', 'Her sabah kavanozda 5 ₺ daha'], cep: ['Şan yıldızı', 'Zarfa 10 ₺ eklenir'] },
@@ -63,7 +67,8 @@ const AYAR = {
   // AKŞAM: gunden: hangi günden sonra kurulur. bas: ilk halka kaç kişi. durak: [kişi, ad, ne işe yarar]
   halka: {
     gunden: 2, bas: 5, esnafGuven: 58,
-    durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir'], [50, 'Kalabalık avlu', 'her sabah kavanoza 30 ₺ daha']],
+    durak: [[12, 'Ortak sofra', 'her sabah kavanoza 15 ₺'], [22, 'Esnaf halkada', 'esnafın güveni her gece artar'], [33, 'Tesbih tamam', 'zikir müritmetreyi daha çok yükseltir'], [50, 'Kalabalık avlu', 'her sabah kavanoza 30 ₺ daha'], [120, 'Dolup taşan avlu', 'her sabah kavanoza 40 ₺ daha'], [160, 'Komşu mahalle', 'ricaya 10 ₺ eklenir'], [220, 'Bütün çarşı', 'zikir müritmetreyi daha da çok yükseltir'], [300, 'Şehir duydu', 'her sabah kavanoza 80 ₺ daha']],
+    enCok: 999,
     zikir: { mm: 1.7, guven: 1.5, kavanozMm: -1.4, para: 25, kisiPara: 3 },   // mm: hepsi tutarsa. kavanoz ortadaysa para + kişi × kisiPara
     sohbet: { icten: .55, guldur: .3, ovun: -.8, para: 20 },                 // söz başına
   },

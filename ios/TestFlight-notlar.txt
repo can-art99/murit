@@ -1,4 +1,9 @@
 Yeni
+• Halka artık 99 kişide durmuyor. 120, 160, 220 ve 300 kişide yeni kazançlar açılıyor, salon da kalabalıklaşıyor.
+• Zikir baştan sona hızlanıyor. Bazı geceler uzun zikir var: altı tur, sonu en hızlısı, ödülü daha büyük.
+• Hu sesi daha önde, çalgı onu bastırmıyor.
+• Defter iki sayfa oldu: Yollar ve Kişiler. Bir yola dokununca öbür bölümleri görünüyor.
+• Kazana, fakire, tamire ve cebe altışar yeni aşama geldi: her yolda 12 aşama.
 • Görünüşler: Ayarlar > Görünüşler. Takımların yanına 4 kedi (Sarman, Kömür, Pamuk, Tekir) ve 3 dergâh görünüşü (Gül kurusu, Limon, Lavanta) geldi. İstediğin an değiştir, eskisine dön. Denemede hepsi açık.
 • Kıyafet: Ayarlar > Kıyafet. Cüzdandan aldıklarını günün her saatinde takıp çıkarabilirsin.
 • Esnafın üstündeki komşu pencereleri artık yerinde, sarı kirişin üstüne taşmıyor.
