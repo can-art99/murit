@@ -3,7 +3,7 @@
 const DN = (() => {
   const duz = () => !ozel(), gun = d => () => ozel() === d, kisi = () => acik(AYAR.misafirler).filter(k => k !== 'zengin').sort(() => Math.random() - .5).slice(0, 3);
   return [ // ad, düğme yazısı, uygun gün, hazırlık, sahne
-    ['ayak', 'Ayakkabılık', duz, () => { delete S.ayakGun; return Ayakkabi; }], ['lokma', 'Hayır lokması', duz, () => { delete S.lokmaSay; S.olay = 'is_lokma'; return Lokma; }],
+    ['ayak', 'Ayakkabılık', duz, () => { delete S.ayakGun; return Ayakkabi; }], ['lokma', 'Hayır lokması', duz, () => { delete S.lokmaSay; S.olay = 'is_lokma'; return Lokma; }], ['hali', 'Halı yıkama', duz, () => { S.olay = 'is_hali'; return Hali; }], ['tespih', 'Tespih dizme', duz, () => { S.olay = 'is_tespih'; return Tespih; }], ['hat', 'Hat yazma', duz, () => { S.olay = 'is_hat'; return Hat; }],
     ['zikir', 'Zikir', () => !ozel() && S.gun % 3, () => { S.aksam = 'zikir'; Zikir.para = false; return Zikir; }], ['uzun', 'Uzun zikir', () => !ozel() && S.gun % 3 === 0, () => { S.aksam = 'zikir'; Zikir.para = false; return Zikir; }],
     ['sohbet', 'Akşam sohbeti', duz, () => { S.aksam = 'sohbet'; return Sohbet; }], ['cay', 'Çay ocağı', duz, () => Cay],
     ['corba', 'Çorba sofrası', duz, () => { S.sofra = { kalan: 8, kisi: kisi().map((id, i) => ({ id, ister: 2 + (i > 0), ver: 0 })) }; return Sofra; }], ['koli', 'Koli dağıtımı', duz, () => { S.olay = 'is_koli'; return Koli; }],
@@ -32,7 +32,7 @@ const Deneme = {
 };
 { // oyunun dosyalarına dokunmadan araya girer
   const git0 = git, P = Panel, { yer, dugme, ciz, birak } = P; git = (s, h) => { if (!Deneme.cik(s)) git0(s, h); };
-  P.yer = function () { yer.call(this); const h = this.su === 'deneme' ? 1440 : this.su !== 'ayar' ? 0 : Deneme.on ? 800 : this.h + 128; if (h) { this.h = h; this.y = sT + (H - sT - sB - h) / 2; } };
+  P.yer = function () { yer.call(this); const h = this.su === 'deneme' ? 1600 : this.su !== 'ayar' ? 0 : Deneme.on ? 800 : this.h + 128; if (h) { this.h = h; this.y = sT + (H - sT - sB - h) / 2; } };
   P.dugme = function () {
     const { y, h } = this; if (this.su === 'deneme') return Deneme.dugme(y, h); const L = dugme.call(this); if (this.su !== 'ayar') return L;
     return Deneme.on ? [...L.filter(q => ['ses', 'muzik', 'titre', 'kapat'].includes(q[0])).map(q => q[0] === 'kapat' ? ['kapat', 540, y + h - 130, 620, 'Oyuna dön', 1] : q), ['denbit', 540, y + 510, 620, 'Test listesine dön', 0]] : [...L, ['deneme', 540, y + h - 344, 620, 'Mini oyun testi', 0]];
