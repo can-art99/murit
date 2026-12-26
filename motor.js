@@ -20,7 +20,8 @@ function boyutla() {
 const RES = {}, bekleyen = {};
 function yukle(ad) { return bekleyen[ad] = bekleyen[ad] || new Promise((ok, no) => { const i = new Image(); i.onload = () => { const son = () => { RES[ad] = i; ok(i); }; i.decode ? i.decode().then(son, son) : son(); }; i.onerror = () => { delete bekleyen[ad]; no(new Error(ad)); }; i.src = 'img/' + ad + '.webp'; }); }
 // parça çiz: (x,y) parçanın çapası
-function sp(ad, x, y, o) {
+function sp(ad, x, y, o) { sp_(ad, x, y, o); const t = TK[ad]; if (t) sp_(t, x, y, o); } // takılı takımın deseni üstüne gelir
+function sp_(ad, x, y, o) {
   const m = HARITA[ad]; if (!m) return; const i = RES[m[0]]; if (!i) return;
   if (!o) { c.drawImage(i, m[1], m[2], m[3], m[4], x + m[5], y + m[6], m[3], m[4]); return; }
   const s = o.s ?? 1; if (o.a !== undefined && o.a <= 0) return;

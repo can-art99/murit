@@ -1,4 +1,8 @@
 Yeni
+• Kısa tanıtım: oyuna yeni başlayana Rüyacı dede bir günü altı sayfada anlatıyor. Sende kayıt olduğu için Ayarlar > Tanıtımı izle ile aç.
+• Takımlar: Ayarlar > Takımlar. Demlik, semaver, bardak, tabak, kazan ve kepçe için 4 yeni görünüş: Lale, Telkâri, Gece, Karpuz. Denemede hepsi açık.
+• Başarımlar 15'ten 45'e çıktı, üç sayfa: Başlangıç, Ustalık, Merak.
+• Esnaf listesinde kalplerin altında küçük bilgi: geçen sefer kaç ₺ verdi, kaç gündür uğramadın. Her gün bir esnaf keyifli, ricaya 15 ₺ ekliyor.
 • Müritmetre 5 kademeden 9 kademeye çıktı: Fırıldak, Köşe Dönen, Uyanık, Acemi, Çırak, Kalfa, Mürit, Derviş, Gönül Ehli. Alete dokun, satıra dokun, neye yaradığını gör.
 • En uçtaki ünvanlar artık daha zor kazanılıyor.
 • Çorba: gece kazana 80 ₺ koyarsan ertesi gün herkes doyar. Azsa kaç tabak eksik olduğu yazıyor.

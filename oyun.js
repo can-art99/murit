@@ -89,7 +89,7 @@ function bardak(x, y, s, b, o = {}) { // b: {dem, su, kar (karışma 0-1), dalga
     if (b.halka) { c.strokeStyle = 'rgba(255,235,190,.8)'; c.lineWidth = 2; for (let i = 0; i < 2; i++) { const f = (T * 2.2 + i * .5) % 1; c.globalAlpha = 1 - f; c.beginPath(); c.ellipse(b.hx || 0, yy, 8 + f * 34, 1.5 + f * 5, 0, 0, 7); c.stroke(); } c.globalAlpha = 1; }
   }
   c.fillStyle = 'rgba(230,246,244,.85)'; c.fillRect(-60, -13, 120, 14); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.moveTo(-45, -186); c.lineTo(-37, -186); c.quadraticCurveTo(-34, -140, -25, -106); c.lineTo(-32, -104); c.quadraticCurveTo(-42, -136, -45, -186); c.fill(); c.beginPath(); c.ellipse(-37, -48, 4, 17, 0, 0, 7); c.fill(); c.globalAlpha = .55; c.beginPath(); c.moveTo(40, -182); c.lineTo(46, -182); c.quadraticCurveTo(42, -146, 34, -126); c.lineTo(31, -128); c.fill(); c.restore();
-  const q = Kalem.sekil(CAM, 3.4); c.fillStyle = Kalem.INK; c.fill(q.ink, 'evenodd'); c.strokeStyle = Kalem.INK; c.lineWidth = 2.6; c.beginPath(); c.ellipse(0, -200, 54, 9, 0, 0, 7); c.fillStyle = 'rgba(244,253,251,.5)'; c.fill(); c.stroke(); c.strokeStyle = '#dca32e'; c.lineWidth = 3.2; c.beginPath(); c.ellipse(0, -191, 51, 8, 0, .15, 2.99); c.stroke(); c.strokeStyle = 'rgba(249,221,125,.8)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, -50, 49, 8, 0, .2, 2.94); c.stroke();
+  const q = Kalem.sekil(CAM, 3.4); c.fillStyle = Kalem.INK; c.fill(q.ink, 'evenodd'); c.strokeStyle = Kalem.INK; c.lineWidth = 2.6; c.beginPath(); c.ellipse(0, -200, 54, 9, 0, 0, 7); c.fillStyle = 'rgba(244,253,251,.5)'; c.fill(); c.stroke(); const tk = Takim.cam(); if (tk) { c.strokeStyle = tk[1]; c.lineWidth = 6; c.beginPath(); c.ellipse(0, -178, 49, 8, 0, .16, 2.98); c.stroke(); c.fillStyle = tk[2]; for (let i = 0; i < 6; i++) { const u = .42 + i * .46; c.beginPath(); c.arc(Math.cos(u) * 47, -165 + Math.sin(u) * 8, 3.6, 0, 7); c.fill(); } } c.strokeStyle = tk ? tk[0] : '#dca32e'; c.lineWidth = tk ? 4.4 : 3.2; c.beginPath(); c.ellipse(0, -191, 51, 8, 0, .15, 2.99); c.stroke(); c.strokeStyle = tk ? tk[0] : 'rgba(249,221,125,.8)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, -50, 49, 8, 0, .2, 2.94); c.stroke();
   if (o.cizgi) { const yy = -14 - o.cizgi * 172, en = yy < -150 ? 47 : yy < -115 ? 37 : yy < -85 ? 35 : 43, a = .75 + .25 * Math.sin(T * 5); for (const [ww, r] of [[6, '#fff'], [3.4, '#e4472c']]) { c.strokeStyle = r; c.lineWidth = ww; c.beginPath(); c.ellipse(0, yy, en, 7, 0, .1, 3.04); c.stroke(); } c.globalAlpha = a; c.fillStyle = Kalem.INK; c.beginPath(); c.moveTo(en + 8, yy + 3); c.lineTo(en + 31, yy - 11); c.lineTo(en + 31, yy + 17); c.fill(); c.fillStyle = '#e4472c'; c.beginPath(); c.moveTo(en + 12, yy + 3); c.lineTo(en + 29, yy - 7.5); c.lineTo(en + 29, yy + 13.5); c.fill(); c.globalAlpha = 1; }
   c.restore();
 }
@@ -320,6 +320,8 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
 };
 
 // ================= ÇARŞI YOLU: hangi esnafa uğranacağını oyuncu seçer =================
+// her gün bir esnafın keyfi yerindedir: ricaya fazladan verir
+const keyifli = () => { const l = acikDukkan(); return l.length ? l[(S.gun * 5 + 2) % l.length] : null; };
 const Sokak = {
   liste: () => acikDukkan(),
   yer() { this.band = Ust.yer(); this.alt = H - sB - 96; const n = this.liste().length, y0 = this.band + 158; this.rh = Math.min(262, (this.alt - 84 - y0) / n); this.y0 = y0 + Math.max(0, (this.alt - 84 - y0 - this.rh * n) * .3); },
@@ -327,12 +329,16 @@ const Sokak = {
   hangi(p) { if (Dukkan.acik()) { if (Math.abs(p.y - this.alt) < 64) return p.x < 540 ? 98 : 99; } else if (Math.abs(p.y - this.alt) < 64 && Math.abs(p.x - 540) < 260) return 99; const i = Math.floor((p.y - this.y0) / this.rh); return i >= 0 && i < this.liste().length ? i : -1; },
   bas(p) { if (this.t < .25) return; this.b = this.hangi(p); if (this.b >= 0) Ses.dokun(); },
   birak(p, iptal) { const b = this.b; this.b = -1; if (iptal || b < 0 || this.hangi(p) !== b) return; if (b === 99) return carsiBitti(); if (b === 98) { Dukkan.son = 0; return git(Dukkan); } const k = this.liste()[b]; if (S.gezdi.includes(k)) return; S.esnaf = k; yukle('d_' + k); if (k === 'berber') yukle('e_saat'); git(Carsi); },
-  durum(k) { return S.gezdi.includes(k) ? 'Bugün uğradın' : S.kapali[k] > 0 ? 'Küstü, kepengi inik' : S.kese[k] >= 85 ? 'Kasası dolu' : S.kese[k] >= 50 ? 'Kasası yarım' : 'Kasası ince, daha dün verdi'; },
+  durum(k) { return S.gezdi.includes(k) ? 'Bugün uğradın' : S.kapali[k] > 0 ? 'Küstü, kepengi inik' : S.kese[k] >= 85 ? 'Kasası dolu' : S.kese[k] >= 50 ? 'Kasası yarım' : 'Kasası ince'; },
+  not(k) { // kalplerin altındaki küçük satır: [yazı, renk]
+    const g = S.gun - ((S.ugra || {})[k] || 0), v = (S.verdi || {})[k]; if (S.gezdi.includes(k)) return v ? [`Bugün ${tl(v)} verdi`, '#7a5a3a'] : null; if (S.kapali[k] > 0) return ['Selam ver, barışır', '#7a68a0']; if (keyifli() === k) return [`Bugün keyifli, +${AYAR.carsi.keyif} ₺`, '#1a7a74'];
+    if (!(S.ugra || {})[k]) return ['Seni bekliyor', '#7a5a3a']; if (g >= 6) return [`${g} gündür uğramadın`, '#ab2830']; return v ? [`Geçen sefer ${tl(v)} verdi`, '#7a5a3a'] : [g === 1 ? 'Dün uğradın' : `${g} gün önce uğradın`, '#7a5a3a'];
+  },
   ciz() {
     kagit(0, H); Ust.ciz(1, false, true); const n = Math.min(hak(), this.liste().length) - S.gezdi.length; yaz('Kime uğrayalım?', 46, this.band + 92, 58, { a: 'left', c: '#1b2f73' }); yaz(`${n} dükkân hakkın var`, 1034, this.band + 90, 34, { a: 'right', f: 'govde', c: '#7a5a3a' });
     this.liste().forEach((k, i) => { const a = kisit((this.t - i * .06) * 5, 0, 1); if (a <= 0) return; const y = this.y0 + this.rh * (i + .5), hh = this.rh - 26, r = Math.min(92, hh / 2 - 16), g = S.gezdi.includes(k), kp = S.kapali[k] > 0; c.save(); c.globalAlpha = a * (g ? .5 : 1); c.translate(540 + (1 - cik(a)) * 80, y); const s = this.b === i && !g ? .97 : 1; c.scale(s, s);
       Kalem.kitabe(c, 1010, hh, g ? { f: '#efe4c8' } : kp ? { f: '#d9cfe6', sd: '#a99bc0', icr: '#7a68a0' } : {}); portre(k, -388, 0, r, { yuz: kp ? '' : S.guven[k] > 74 ? 'mutlu' : S.guven[k] < 36 ? 'ters' : '', kepenk: kp && !g }); yaz(adi(k), -388 + r + 34, -8, 52, { a: 'left' }); yaz(this.durum(k), -388 + r + 34, 42, 33, { a: 'left', f: 'govde', c: '#7a5a3a' });
-      for (let q = 0; q < 5; q++) kalp(236 + q * 50, -18, 19, kisit(S.guven[k] / 20 - q, 0, 1)); c.restore(); });
+      for (let q = 0; q < 5; q++) kalp(236 + q * 50, -18, 19, kisit(S.guven[k] / 20 - q, 0, 1)); const nt = this.not(k); if (nt) yaz(nt[0], 454, 42, 29, { a: 'right', f: 'govde', c: nt[1] }); c.restore(); });
     if (Dukkan.acik()) { dugmeCiz(286, this.alt, 440, 'Eskiciye uğra', 1, this.b === 98); dugmeCiz(786, this.alt, 460, 'Dergâha dön', 0, this.b === 99); } else dugmeCiz(540, this.alt, 480, 'Dergâha dön', 0, this.b === 99);
   },
 };
@@ -385,7 +391,7 @@ const Defter = {
 // ================= ÖĞLE: ESNAFTAN BAĞIŞ =================
 const Carsi = {
   yer() { this.band = Ust.yer(); this.ch = kisit((H - this.band - sB) * .2, 300, 486); this.P1 = Math.min(H - sB * .8 - this.ch - 62, this.band + 1444); },
-  basla() { S.vakit = 1; this.yer(); Ses.sahne('carsi'); this.h = hal(); this.k = S.esnaf; const k = this.k; this.kese0 = S.kese[k] / 100; this.kapaliydi = S.kapali[k] > 0; this.kep = this.kapaliydi ? 1 : 0; this.asama = 'gel'; this.kolA = 0; this.soz = null; this.yuz = ''; this.sars = 0; this.bas_ = null; this.kepS = 0; this.kart = 0; this.ziplama = 0; this.goz = 0; this.kirp = 0; this.dolu = true; this.coin = null; this.ricaS = cek('ricaK', SOZ.ricaKart); this.israrS = S.gun === 1 && !S.gezdi.length ? SOZ.israrKart[0] : cek('israrK', SOZ.israrKart);
+  basla() { S.vakit = 1; this.yer(); Ses.sahne('carsi'); this.h = hal(); this.k = S.esnaf; const k = this.k; this.kese0 = S.kese[k] / 100; this.top_ = 0; this.kapaliydi = S.kapali[k] > 0; this.kep = this.kapaliydi ? 1 : 0; this.asama = 'gel'; this.kolA = 0; this.soz = null; this.yuz = ''; this.sars = 0; this.bas_ = null; this.kepS = 0; this.kart = 0; this.ziplama = 0; this.goz = 0; this.kirp = 0; this.dolu = true; this.coin = null; this.ricaS = cek('ricaK', SOZ.ricaKart); this.israrS = S.gun === 1 && !S.gezdi.length ? SOZ.israrKart[0] : cek('israrK', SOZ.israrKart);
     if (this.kapaliydi) { canlan(.35, t => this.kart = cik(t), () => this.asama = 'kapali', .7); } else { this.de(soz(SOZ.esnaf[k].gel, 'e_' + k, { guven: S.guven[k] }), .55); canlan(.35, t => this.kart = cik(t), () => this.asama = 'sec', 1); } },
   de(t, g = 0) { const s = this.soz = { t, a: 0 }; canlan(.3, u => s.a = u, null, g); },
   guven(n) { S.guven[this.k] = kisit(S.guven[this.k] + n, 0, 100); },
@@ -400,11 +406,12 @@ const Carsi = {
     if (this.asama === 'sec' && i === 0) this.rica(); else if (this.asama === 'kapali') i === 0 ? this.cal() : this.selam(); else if (this.asama === 'son' && this.bit) this.bit();
   },
   paraDus(n) { // eldeki para kavanoza
+    this.top_ += n;
     this.dolu = false; const y0 = this.P1 - 402, y1 = this.P1 - 336, q = this.coin = { y: y0 }; this.dip = 1; canlan(.11, t => q.y = ara(y0, y1, t * t), () => { this.coin = null; this.dolu = true; this.ziplama = 1; Ses.para(2, 1); S.para += n; Ust.zip = 1; puan('+' + n, 546 + rs(-50, 50), this.P1 - 420, { z: 50, vy: -190 }); sicra(546, y1, '#f9dd7d', 3, 240); });
   },
   rica() {
     this.asama = 'ver'; const g = S.guven[this.k], C = AYAR.carsi; let para = Math.max(5, Math.round((C.ricaTaban + C.ricaCarpan * g + rs(-6, 6)) * (C.keseTaban + (1 - C.keseTaban) * this.kese0) / 5) * 5); S.kese[this.k] = Math.max(0, S.kese[this.k] - C.keseRica); S.bugun.rica = (S.bugun.rica || 0) + 1; this.yuz = g > 35 ? 'mutlu' : ''; this.de(cek('r_' + this.k, SOZ.esnaf[this.k].rica)); canlan(.3, t => this.kolA = cik(t)); const n = para > 40 ? 4 : para > 25 ? 3 : 2, pay = Math.floor(para / n / 5) * 5; for (let i = 0; i < n; i++) bekle(.5 + i * .34, () => this.paraDus(i === n - 1 ? para - pay * (n - 1) : pay));
-    bekle(.45, () => Metre.it(MM.rica)); let sure = .7 + n * .34; const ek = g < 40 ? 0 : Math.max(g >= C.gonulden ? C.gonuldenEk : 0, 0) + MM.basamak[this.h.kd].ek + (this.h.kt.tamir >= 2 ? 5 : 0) + (this.h.kt.tamir >= 5 ? 10 : 0) + (kilik('gul') ? 5 : 0); if (ek) { bekle(sure + .5, () => { this.de(SOZ.gonulden); Ses.sevinc(); }); bekle(sure + 1, () => this.paraDus(ek)); sure += 1.2; } this.guven(C.ricaGuven + ((gunHal() || {}).guven || 0)); bekle(sure + .1, () => { canlan(.25, t => this.kolA = 1 - t); this.sonra(1.9); });
+    bekle(.45, () => Metre.it(MM.rica)); let sure = .7 + n * .34; const ek = g < 40 ? 0 : Math.max(g >= C.gonulden ? C.gonuldenEk : 0, 0) + MM.basamak[this.h.kd].ek + (this.h.kt.tamir >= 2 ? 5 : 0) + (this.h.kt.tamir >= 5 ? 10 : 0) + (kilik('gul') ? 5 : 0), ek_ = ek + (keyifli() === this.k ? C.keyif : 0); if (ek_) { bekle(sure + .5, () => { this.de(SOZ.gonulden); Ses.sevinc(); }); bekle(sure + 1, () => this.paraDus(ek_)); sure += 1.2; } this.guven(C.ricaGuven + ((gunHal() || {}).guven || 0)); bekle(sure + .1, () => { canlan(.25, t => this.kolA = 1 - t); this.sonra(1.9); });
   },
   israrBit(indi) {
     if (this.asama !== 'israr') return; const C = AYAR.carsi, f = Math.min(1, this.gt / this.sabir); this.asama = 'ver'; S.kese[this.k] = Math.max(0, S.kese[this.k] - C.keseIsrar); S.bugun.israr = 1; if (!this.say) { this.say = 1; this.paraDus(C.israrPara); Metre.it(MM.israrVurus); } canlan(.2, t => this.kolA = 1 - t, null, .15);
@@ -413,7 +420,7 @@ const Carsi = {
   },
   cal() { this.asama = 'ver'; Ses.kapi(); this.sars = .4; const g = S.guven[this.k], C = AYAR.carsi, acar = Math.random() < g / 100 * C.calSans; bekle(.8, () => { this.goz = 1; Ses.tikir(1); }); bekle(1.3, () => { this.de(cek(acar ? 'kgel' : 'kyok', acar ? SOZ.kapali.gel : SOZ.kapali.yok)); }); if (acar) bekle(2.4, () => { S.kapali[this.k] = 0; this.kapaliydi = false; this.goz = 0; Ses.kepenkAc(); canlan(.6, t => this.kep = 1 - yum(t), () => { this.asama = 'sec'; }); }); else { this.guven(-C.calGuven); this.sonra(3.6); } },
   selam() { this.asama = 'ver'; S.bugun.selam = 1; this.guven(AYAR.carsi.selamGuven); bekle(.7, () => Metre.it(MM.selam)); S.kapali[this.k] = 1; bekle(.3, () => { this.goz = 1; Ses.tikir(1); }); bekle(.7, () => { this.de(cek('kselam', SOZ.kapali.selam)); Ses.sevinc(); }); this.sonra(3); },
-  sonra(sn) { bekle(.5, () => { this.asama = 'son'; let y = false; this.bit = () => { if (y) return; y = true; S.gezdi.push(this.k); (S.ugra = S.ugra || {})[this.k] = S.gun; S.esnaf = null; Kayit.yaz(); if (S.gezdi.length >= hak() || S.gezdi.length >= Sokak.liste().length) Dukkan.ugra() ? (Dukkan.son = 1, git(Dukkan)) : carsiBitti(); else git(Sokak); }; bekle(sn - .5, this.bit); }); },
+  sonra(sn) { bekle(.5, () => { this.asama = 'son'; let y = false; this.bit = () => { if (y) return; y = true; S.gezdi.push(this.k); (S.ugra = S.ugra || {})[this.k] = S.gun; (S.verdi = S.verdi || {})[this.k] = this.top_; S.esnaf = null; Kayit.yaz(); if (S.gezdi.length >= hak() || S.gezdi.length >= Sokak.liste().length) Dukkan.ugra() ? (Dukkan.son = 1, git(Dukkan)) : carsiBitti(); else git(Sokak); }; bekle(sn - .5, this.bit); }); },
   yuru(dt) {
     this.sars *= Math.pow(.004, dt); this.ziplama *= Math.pow(.002, dt); this.dip = (this.dip || 0) * Math.pow(.0008, dt); this.kirp -= dt; if (Math.random() < dt * .35) this.kirp = .13;
     if (this.asama === 'israr') { const C = AYAR.carsi; this.gt += dt; const f = this.gt / this.sabir; if (this.gt > this.sonraki + .16) { this.sonraki += C.israrAra; this.say++; this.paraDus(C.israrPara); Metre.it(MM.israrVurus); Ses.tikir(Math.min(1, f)); } this.kep = .045 + .19 * f * f; this.yuz = f > .72 ? 'kizgin' : f > .34 ? 'ters' : ''; if (f > .72) { this.sars = Math.max(this.sars, .22); if (Math.random() < dt * 7) { Ses.puf(); for (const k of [-1, 1]) toz.push({ x: 546 + k * 130, y: this.P1 - 830, vx: k * rs(120, 220), vy: rs(-120, -40), g: -60, t: 0, o: .5, s: rs(10, 18), c: '#fff' }); } } if (f >= 1) this.israrBit(true); }
@@ -441,7 +448,7 @@ const PRES = { kazan: 'kazan', fakir: 'koli', tamir: 'takim' }, PAD = { kazan: '
 const Gece = {
   yer() { this.band = Ust.yer(); this.ch = kisit((H - this.band - sB) * .166, 256, 400); this.P1 = Math.min(H - sB * .8 - this.ch * 2 - 92, this.band + 1236); },
   kutu(i) { return { x: i % 2 ? 803 : 277, y: this.P1 + 34 + (i >> 1) * (this.ch + 24) }; },
-  basla() {
+  basla() { Basari.en('kasa', S.para);
     S.vakit = 2; this.yer(); Ses.sahne('gece'); this.h = hal(); if (!S.gunPay) { S.gunPay = { kazan: 0, fakir: 0, tamir: 0, cep: 0 }; Kayit.yaz(); } this.tasi = null; this.karanlik = 0; this.kedi = 0; this.ruh = 0; this.zipla = [0, 0, 0, 0]; this.kirp = 0; this.kkirp = 0; this.bitti = false; this.damT = 0; this.damla = [];
     const dag = S.para - PAY.reduce((a, p) => a + S.gunPay[p], 0); let n = Math.max(0, Math.round(dag)); /* küsuru son desteye eklenir, toplam hep kasadaki kadar olur */ this.p = []; const al = v => { this.p.push({ v }); n -= v; }; while (n >= 300) al(100); let y = 0; while (n >= 130 && y++ < 4) al(50); while (n >= 40 && this.p.length < 14) al(20); while (n >= 10 && this.p.length < 20) al(10); if (n > 0) { if (this.p.length) this.p[this.p.length - 1].v += n; else this.p.push({ v: n }); }
     const yer = []; this.p.sort((a, b) => b.v - a.v).forEach((p, i) => { let en = null; for (let k = 0; k < 40; k++) { const a = rs(0, 6.28), r = Math.sqrt(Math.random()), q = [560 + Math.cos(a) * r * 285, 1244 + Math.sin(a) * r * 58]; const d = Math.min(...yer.map(z => Math.hypot(z[0] - q[0], (z[1] - q[1]) * 1.9)), 999); if (!en || d > en[2]) en = [...q, d]; } yer.push(en); p.x = en[0]; p.y = en[1]; p.r = rs(-.16, .16); p.g = 0; canlan(.35, t => p.g = yay(t), () => i % 3 ? 0 : Ses.para(1, .5), .4 + i * .05); });
@@ -522,7 +529,7 @@ const Giris = {
   dugme() { const y = this.P + 170; return this.eski ? [[540, y, 640, `Devam et: ${this.eski.gun}. gün, ${GUNLER[this.eski.vakit]}`, 1], [300, y + 146, 400, 'Baştan başla', 0], [776, y + 146, 360, 'Defter', 0]] : [[540, y + 40, 460, 'Başla', 1]]; },
   ciz() { const h = hal(); kagit(0, H); const ust = Ust.y + 272; c.save(); c.beginPath(); c.rect(0, ust, W, this.P - ust); c.clip(); vitrin(this.P, h, 1); c.restore(); sp('bant_gun', 0, ust); sp('cetvel', 0, this.P); yaz('Mürit Simülatörü', 540, Ust.y + 150, 82, { c: '#1b2f73' }); yaz('çay, çarşı, halka, gece kasası', 540, Ust.y + 204, 34, { f: 'govde', c: '#7a5a3a' }); this.dugme().forEach(([x, y, w, t, a], i) => dugmeCiz(x, y, w, t, a, this.b === i)); Ust.ses(); },
   bas(p) { this.b = this.dugme().findIndex(([x, y, w]) => Math.abs(p.x - x) < w / 2 + 20 && Math.abs(p.y - y) < 62); if (this.b >= 0) Ses.dokun(); },
-  birak(p, i) { const b = this.b; this.b = -1; if (i || b < 0) return; const d = this.dugme()[b]; if (Math.abs(p.y - d[1]) > 90) return; if (this.eski && b === 0) { S = this.eski; devam(); } else if (this.eski && b === 2) { S = this.eski; Defter.ac(this); } else { S = yeniOyun(); Kayit.yaz(); git(Cay); } },
+  birak(p, i) { const b = this.b; this.b = -1; if (i || b < 0) return; const d = this.dugme()[b]; if (Math.abs(p.y - d[1]) > 90) return; if (this.eski && b === 0) { S = this.eski; devam(); } else if (this.eski && b === 2) { S = this.eski; Defter.ac(this); } else { S = yeniOyun(); Kayit.yaz(); Tanit.geri = null; git(Tanit); } },
 };
 function dugmeCiz(x, y, w, t, ana, bas) { c.save(); c.translate(x, y); const s = bas ? .95 : ana ? 1 + Math.sin(T * 3) * .012 : 1; c.scale(s, s); ana ? Kalem.kitabe(c, w, 116, { f: '#e4472c', sd: '#ab2830', icr: '#f9dd7d' }) : Kalem.kitabe(c, w, 100); yaz(t, 0, 15, 42, { c: ana ? '#fff8e2' : Kalem.INK }); c.restore(); }
 const SAYI = ['', 'Bir', 'İki', 'Üç', 'Dört', 'Beş', 'Altı', 'Yedi', 'Sekiz', 'Dokuz', 'On'];
@@ -535,7 +542,7 @@ const Son = {
 };
 // ================= AÇILIŞ =================
 async function baslat(sicak) {
-  boyutla(); dinle(); Basari.oku(); if (ayarOku('-ses') === '0') Ses.sustur(true); if (ayarOku('-muzik') === '0') Ses.muzik(false); Titre.acik = ayarOku('-titre') !== '0';
+  boyutla(); dinle(); Basari.oku(); if (ayarOku('-ses') === '0') Ses.sustur(true); if (ayarOku('-muzik') === '0') Ses.muzik(false); Titre.acik = ayarOku('-titre') !== '0'; Takim.oku();
   if (sicak && sicak.v === 1 && !Kayit.oku()) { S = sicak; Kayit.yaz(); S = null; }
   const cub = document.getElementById('cubuk'), bir = ['ortak', 'kagit', 'avlu', 'cay', 'kisi', 'kisi2', 'kisi3', 'kisi4', 'kisi5', 'isler', 'tezgah', 'gunduz', 'gok', 'sofra']; let n = 0; const ilerle = () => { n++; if (cub) cub.style.width = n / (bir.length + 1) * 100 + '%'; };
   try { await Promise.all([Promise.all([document.fonts.load('40px "Laila Oyun"', 'ğşİ'), document.fonts.load('40px "Laila Oyun Ince"', 'ğşİ'), document.fonts.load('40px "Baloo Oyun"', '1₺')]).then(ilerle, ilerle), ...bir.map(a => yukle(a).then(ilerle))]); } catch (e) { document.getElementById('durum').textContent = 'Resimler inmedi. Sayfayı yenileyip tekrar dener misin?'; return; }

@@ -38,6 +38,7 @@ const AYAR = {
   },
   ilkSiparis: [['tavsan', 2], ['demli', 3], ['acik', 1]],
   carsi: {
+    keyif: 15,                                          // günün keyifli esnafı ricaya kaç ₺ ekler
     hak: 3,                                             // günde kaç dükkâna uğranır (bisikletle bir fazla)
     keseRica: 45, keseIsrar: 32, keseGun: 34, keseTaban: .3, // esnafın kasası: verdikçe incelir, her gün biraz dolar
     guvenBas: 60,
