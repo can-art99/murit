@@ -483,7 +483,7 @@ const Gece = {
   ciz() {
     const { P1, h, band } = this, gy = P1 - 1440, z = kol(h.z); c.fillStyle = '#1a2558'; c.fillRect(0, 0, W, H); sp(`oda${h.dam}${z}`, 0, P1); sp('cam' + (h.m < 42 ? 0 : h.fakir >= G.koli ? 3 : 1), 0, P1); if (z) sp('perde' + z, 0, P1); odaCiz(P1);
     c.fillStyle = '#a5dcf4'; for (const d of this.damla) { c.beginPath(); c.moveTo(d.x, d.y + gy - 20); c.quadraticCurveTo(d.x + 14, d.y + gy + 6, d.x, d.y + gy + 12); c.quadraticCurveTo(d.x - 14, d.y + gy + 6, d.x, d.y + gy - 20); c.strokeStyle = Kalem.INK; c.lineWidth = 5; c.stroke(); c.fill(); }
-    const nef = Math.sin(T * 1.5) * 3, yz = this.kirp > 0 ? '_kirp' : this.ruh > 0 ? '_mutlu' : ''; sp('cayci' + z + yz, 540, P1 + nef); kilikCiz(540, P1 + nef, 1); const kd = 'kedi' + (h.z ? '_t' : ''); sp(kd + (this.kedi > 0 ? '_iri' : this.kkirp > 0 ? '_kirp' : ''), 906, P1, { sy: 1 + Math.sin(T * 2.1) * .004 }); c.save(); c.translate(906, P1); kediSus(1); c.restore(); sp('yumruk' + z, 540, P1 + nef); sp('sofra', 0, P1); if (this.kalan() > 0) sp('devrik', 0, P1);
+    const nef = Math.sin(T * 1.5) * 3, yz = this.kirp > 0 ? '_kirp' : this.ruh > 0 ? '_mutlu' : ''; muritCiz('cayci', z, yz, 540, P1 + nef); const kd = 'kedi' + (h.z ? '_t' : ''); sp(kd + (this.kedi > 0 ? '_iri' : this.kkirp > 0 ? '_kirp' : ''), 906, P1, { sy: 1 + Math.sin(T * 2.1) * .004 }); c.save(); c.translate(906, P1); kediSus(1); c.restore(); sp('yumruk' + z, 540, P1 + nef); sp('sofra', 0, P1); if (this.kalan() > 0) sp('devrik', 0, P1);
     for (const q of this.p.slice().sort((a, b) => a.y - b.y)) if (q !== this.tasi && q.g > 0) sp(this.resim(q), q.x, q.y + gy - (1 - q.g) * 60 - (q.el || 0) * 30, { r: q.r, s: q.g });
     const sal = Math.sin(T * .9) * .025, isik = 1 - this.karanlik; c.save(); c.globalCompositeOperation = 'lighter'; const g = c.createRadialGradient(690, 470 + gy, 20, 690, 470 + gy, 330); g.addColorStop(0, `rgba(255,190,90,${(.2 + Math.sin(T * 11) * .012) * isik})`); g.addColorStop(1, 'rgba(255,190,90,0)'); c.fillStyle = g; c.fillRect(300, 100 + gy, 780, 760); c.restore(); sp(z > 1 ? 'avize' : 'kandil', 690, 262 + gy, { r: sal });
     kagit(P1, H - P1, 1); sp('cetvel', 0, P1 + 4); Ust.ciz(2, true, true); const kal = this.kalan();
@@ -522,7 +522,7 @@ const Sayfa = {
 };
 // ================= GİRİŞ VE SON =================
 function vitrin(P, h, kisi) { // dergâh resmi: P resmin alt kenarı
-  Cay.sahneCiz(h, P + 40, Ust.y); sp('agac', 0, P + 40); if (h.kazan >= G.tok) [96, 176, 372].forEach((x, i) => sp('guvercin', x, P - 760, { s: .56, sx: i % 2 ? -1 : 1 })); const n = Math.sin(T * 1.5) * 3; if (kisi) { sp('gunduz' + kol(h.z), 540, P + n); kilikCiz(540, P + n, 0); sp('gkedi' + (h.z ? 1 : 0), 852, P + 2); }
+  Cay.sahneCiz(h, P + 40, Ust.y); sp('agac', 0, P + 40); if (h.kazan >= G.tok) [96, 176, 372].forEach((x, i) => sp('guvercin', x, P - 760, { s: .56, sx: i % 2 ? -1 : 1 })); const n = Math.sin(T * 1.5) * 3; if (kisi) { muritCiz('gunduz', kol(h.z), '', 540, P + n); sp('gkedi' + (h.z ? 1 : 0), 852, P + 2); }
 }
 const Giris = {
   yer() { Ust.yer(); this.P = H - sB * .8 - 470; }, basla() { this.yer(); this.eski = Kayit.oku(); if (this.eski && this.eski.bitti) this.eski = null; Ses.sahne('sabah'); this.b = -1; if (!S) S = this.eski || yeniOyun(); },
@@ -544,7 +544,7 @@ const Son = {
 async function baslat(sicak) {
   boyutla(); dinle(); Basari.oku(); if (ayarOku('-ses') === '0') Ses.sustur(true); if (ayarOku('-muzik') === '0') Ses.muzik(false); Titre.acik = ayarOku('-titre') !== '0'; Takim.oku();
   if (sicak && sicak.v === 1 && !Kayit.oku()) { S = sicak; Kayit.yaz(); S = null; }
-  const cub = document.getElementById('cubuk'), bir = ['ortak', 'kagit', 'avlu', 'cay', 'kisi', 'kisi2', 'kisi3', 'kisi4', 'kisi5', 'isler', 'tezgah', 'gunduz', 'gok', 'sofra']; let n = 0; const ilerle = () => { n++; if (cub) cub.style.width = n / (bir.length + 1) * 100 + '%'; };
+  const cub = document.getElementById('cubuk'), bir = ['ortak', 'kagit', 'avlu', 'cay', 'kisi', 'kisi2', 'kisi3', 'kisi4', 'kisi5', 'isler', 'tezgah', 'gunduz', 'gok', 'sofra', 'sade']; let n = 0; const ilerle = () => { n++; if (cub) cub.style.width = n / (bir.length + 1) * 100 + '%'; };
   try { await Promise.all([Promise.all([document.fonts.load('40px "Laila Oyun"', 'ğşİ'), document.fonts.load('40px "Laila Oyun Ince"', 'ğşİ'), document.fonts.load('40px "Baloo Oyun"', '1₺')]).then(ilerle, ilerle), ...bir.map(a => yukle(a).then(ilerle))]); } catch (e) { document.getElementById('durum').textContent = 'Resimler inmedi. Sayfayı yenileyip tekrar dener misin?'; return; }
   document.getElementById('acilis').hidden = true; git(Giris, true); requestAnimationFrame(t => { sonT = t; kare(t); });
   for (const a of ['carsi', 'kepenk', 'd_baharat', 'e_baharat', 'd_manav', 'e_manav', 'gece', 'kagit_g', 'd_terzi', 'e_terzi', 'd_saat', 'e_saat', 'oda10', 'd_berber', 'e_berber', 'd_kasap', 'e_kasap', 'oda00', 'oda11', 'oda01', 'oda12', 'oda02', 'oda20', 'oda21', 'oda22']) { await new Promise(r => setTimeout(r, 160)); try { await yukle(a); } catch (e) { setTimeout(() => yukle(a).catch(() => {}), 4000); } }

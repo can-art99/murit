@@ -1,4 +1,8 @@
 const HARITA = {
+"sade_cayci1":["sade",2,2,104,140,-50,-487],
+"sade_cayci2":["sade",110,2,104,180,-50,-487],
+"sade_gunduz1":["sade",218,2,96,122,-45,-251],
+"sade_gunduz2":["sade",318,2,96,162,-45,-251],
 "semaver@lale":["takim_lale",2,2,380,551,-190,-538],
 "s_kepce@lale":["takim_lale",386,2,235,360,-71,-282],
 "demlik@lale":["takim_lale",2,557,420,291,-238,-164],

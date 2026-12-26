@@ -1,4 +1,5 @@
 Yeni
+• Fötr şapka takınca altındaki takke çıkmıyor. Papyon, atkı ya da köstekli saat takınca kolye kalkıyor, üst üste binmiyor.
 • Kısa tanıtım: oyuna yeni başlayana Rüyacı dede bir günü altı sayfada anlatıyor. Sende kayıt olduğu için Ayarlar > Tanıtımı izle ile aç.
 • Takımlar: Ayarlar > Takımlar. Demlik, semaver, bardak, tabak, kazan ve kepçe için 4 yeni görünüş: Lale, Telkâri, Gece, Karpuz. Denemede hepsi açık.
 • Başarımlar 15'ten 45'e çıktı, üç sayfa: Başlangıç, Ustalık, Merak.

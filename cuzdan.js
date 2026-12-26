@@ -63,6 +63,11 @@ const KILIK = {
   tac() { kz('-44,0* -50,-46* -24,-24* 0,-58* 24,-24* 50,-46* 44,0*', '#ffd34d', '#c99a1c'); for (const [x, y, f] of [[-50, -48, '#e4472c'], [0, -60, '#3f6fd0'], [50, -48, '#e4472c']]) nk(x, y, 7, f, 3); for (const x of [-24, 0, 24]) nk(x, -10, 5, x ? '#2a9c96' : '#e4472c', 2.5); },
 };
 // müridin üstünde: gece masada ya da gündüz avluda
+// mürit + üstündekiler. Fötr şapka takılınca takke çizilmez; papyon, atkı ya da köstekli saat takılınca kolye çıkar
+function muritCiz(ad, z, ek, x, y) {
+  const gece = ad === 'cayci'; c.save(); if (kilik('sapka')) { const b = y + (gece ? -772 : -512); c.beginPath(); c.moveTo(x - 400, b + 8); c.lineTo(x + 400, b - 8); c.lineTo(x + 400, y + 60); c.lineTo(x - 400, y + 60); c.clip(); } sp(ad + z + ek, x, y); c.restore();
+  if (z && ['papyon', 'atki', 'kostek'].some(kilik)) sp(`sade_${ad}${z}`, x, y); kilikCiz(x, y, gece ? 1 : 0);
+}
 function kilikCiz(x, y, gece) { const P = gece ? { sapka: [-16, -768, 1.02], gozluk: [-7, -701, .96], biyik: [6, -612, .86], papyon: [4, -478, .82], atki: [4, -492, 1.02], bros: [-92, -414, 1.05], gul: [96, -442, 1], kostek: [56, -372, .8] } : { sapka: [-14, -508, .92], gozluk: [-5, -446, .86], biyik: [6, -366, .78], papyon: [2, -266, .74], atki: [2, -278, .92], bros: [-74, -190, .95], gul: [82, -214, .9], kostek: [38, -112, .74] }; for (const id of ['atki', 'papyon', 'bros', 'gul', 'kostek', 'biyik', 'gozluk', 'sapka']) { if (!kilik(id)) continue; const [a, b, s] = P[id]; c.save(); c.translate(x + a, y + b); c.scale(s, s); KILIK[id](); c.restore(); } }
 // gece odasında duranlar
 function odaCiz(P1) { for (const [k, x, y, s] of [['akvaryum', 214, -556, .92], ['tablo', 972, -836, .84], ['papagan', 476, -968, .6], ['gramofon', 118, -262, 1.02]]) if (kilik(k)) { c.save(); c.translate(x, P1 + y); c.scale(s, s); KILIK[k](); c.restore(); } }
