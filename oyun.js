@@ -53,9 +53,19 @@ const Ust = {
   yer() { this.y = Math.max(18, sT + 6); return this.y + 190; },
   ciz(v, gece, para, ad) {
     const y = this.y; kagit(0, y + 190, gece); sp(gece ? 'bant_gece' : 'bant_gun', 0, y + 190);
-    yaz(`${S.gun}. gün, ${ad || GUNLER[v]}`, 40, y + 48, 42, { a: 'left', c: gece ? '#f9dd7d' : '#1b2f73' }); sp('vakit' + v, 84, y + 108);
-    if (para) { this.para += (S.para - this.para) * .16; if (Math.abs(S.para - this.para) < .6) this.para = S.para; this.zip *= .86; c.save(); c.translate(this.PX, y + 74); c.scale(1 + this.zip * .12, 1 + this.zip * .12); Kalem.kitabe(c, 268, 92); sp('para_dik', -84, -10); const t = tl(Math.round(this.para)); yaz(t, 24, 16, t.length > 7 ? 39 : 45, { f: 'sayi' }); c.restore(); }
+    this.levha(222, 368, gece, 0, () => { this.simge(v, -110, -2, 32); yaz(`${S.gun}. gün`, 40, -8, S.gun > 99 ? 41 : 46, { c: '#1b2f73' }); yaz(ad || GUNLER[v], 40, 33, 34, { c: '#c8262b' }); });
+    if (para) { this.para += (S.para - this.para) * .16; if (Math.abs(S.para - this.para) < .6) this.para = S.para; this.zip *= .86; const t = tl(Math.round(this.para)); this.levha(this.PX, 264, gece, this.zip, () => { sp('para_dik', -84, -10); yaz(t, 24, 16, t.length > 7 ? 39 : 45, { f: 'sayi', c: '#1b2f73' }); }); }
     Metre.ciz(gece); this.ses(gece);
+  },
+  levha(x, w, gece, zip, ic) { // tavandan iki iple asılı tabela. Para değişince sallanır
+    const y = this.y + 80; c.save(); c.translate(x, 0); c.rotate(Math.sin(T * 1.1 + x) * .0035 + Math.sin(T * 16) * zip * .02); c.strokeStyle = gece ? '#dca32e' : Kalem.INK; c.lineWidth = 6; c.beginPath(); for (const d of [-w * .32, w * .32]) { c.moveTo(d, -20); c.lineTo(d, y - 44); } c.stroke();
+    c.translate(0, y); c.scale(1 + zip * .08, 1 + zip * .08); Kalem.kitabe(c, w, 104, { icr: '#dca32e' }); ic(); c.restore();
+  },
+  simge(v, x, y, r) { // sabah doğan güneş, öğle güneş, gece ay
+    const daire = (q, f) => { c.fillStyle = f; c.beginPath(); c.arc(0, 0, q, 0, 7); c.fill(); }; c.save(); c.translate(x, y); c.scale(r / 34, r / 34);
+    if (v === 2) { daire(38, '#dca32e'); daire(33.5, '#1b2f73'); c.fillStyle = '#f9dd7d'; c.beginPath(); c.arc(0, 0, 21, .75, 5.55); c.quadraticCurveTo(-8, 2, 15.4, 14.3); c.fill(); c.beginPath(); c.arc(14, -8, 3.5, 0, 7); c.arc(10, 6, 2.5, 0, 7); c.fill(); }
+    else { for (const [R, q, f] of [[44, 30, Kalem.INK], [38, 27, '#f3b92f']]) { c.fillStyle = f; c.beginPath(); for (let i = 0; i < 24; i++) { const u = i * Math.PI / 12 + T * .08, k = i % 2 ? q : R; c.lineTo(Math.cos(u) * k, Math.sin(u) * k); } c.closePath(); c.fill(); } daire(26, Kalem.INK); daire(22, '#ffd34d'); if (v === 0) { c.save(); c.clip(); c.fillStyle = '#1f9a94'; c.fillRect(-30, 6, 60, 30); c.fillStyle = Kalem.INK; c.fillRect(-30, 4, 60, 4); c.restore(); } }
+    c.restore();
   },
   ses() { // ayarlar düğmesi: dişli
     const x = 1004, y = this.y + 74; c.save(); c.translate(x, y); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(0, 0, 40, 0, 7); c.fill(); c.fillStyle = '#fff7e3'; c.beginPath(); c.arc(0, 0, 36.5, 0, 7); c.fill(); c.fillStyle = Kalem.INK; c.beginPath(); for (let i = 0; i < 8; i++) { const u = i * .7854; for (const [d, r] of [[-.3, 17], [-.2, 25.5], [.2, 25.5], [.3, 17]]) c.lineTo(Math.cos(u + d) * r, Math.sin(u + d) * r); } c.closePath(); c.fill(); c.fillStyle = '#fff7e3'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.restore();
@@ -173,7 +183,7 @@ const Cay = {
   },
   ciz() {
     const { YT, gy, h, b } = this, band = this.band; this.sahneCiz(h, YT, band); const kisa = YT - 999 < band - 110; if (kisa) sp('agac', 0, YT); Ust.ciz(0, false, S.para > 0); if (!kisa) sp('agac', 0, YT); Ust.ses();
-    for (const [i, k] of this.kus.entries()) if (i !== 4 || h.z < 3) { const zip = Math.max(0, Math.sin(k.t * 1.1)) > .97 ? -5 : 0, x = i === 0 ? 326 : k.x, y = i === 0 ? band - 12 : YT - 800; sp('guvercin', x, y + zip, { s: i ? .56 : .62, sx: k.f ? -1 : 1, r: Math.sin(k.t * 2.3) > .8 ? .12 : 0 }); }
+    for (const [i, k] of this.kus.entries()) if (i !== 4 || h.z < 3) { const zip = Math.max(0, Math.sin(k.t * 1.1)) > .97 ? -5 : 0, x = i === 0 ? 222 : k.x, y = i === 0 ? Ust.y + 32 : YT - 800; sp('guvercin', x, y + zip, { s: i ? .56 : .62, sx: k.f ? -1 : 1, r: Math.sin(k.t * 2.3) > .8 ? .12 : 0 }); }
     const aktif = this.m ? this.i : this.soz ? this.soz.i : -1;
     S.gelen.forEach((m, i) => { const g = this.gir[i]; if (g <= 0) return; const id = m.id === 'genc' && h.fakir >= G.koli && S.gun > 1 ? 'genc2' : m.id, r = this.laf && this.laf.i === i && this.laf.ruh || this.ruh[i], gz = this.kirp[i] > 0 && !r ? '_kirp' : r ? '_' + r : '', ko = this.soz && this.soz.i === i ? Math.abs(Math.sin(T * 7)) * 4 * (this.soz.a) : 0; const dy = (1 - g) * 420 - ko + Math.sin(T * 1.7 + i * 2) * 2.2; c.save(); c.beginPath(); c.rect(0, 0, W, YT - 6); c.clip(); sp(id + gz, X3[i], YT + dy); c.restore(); });
     sp('tezgah', 0, YT); sp('pervaz', 0, YT); if (h.bas === 4) sp('lokum', 740, YT + 66); ocakCiz(YT); this.verilen.forEach((v, i) => { if (!v) return; const x = X3[i] + (i === 1 ? -122 : i === 0 ? 122 : 100); bardak(x, YT + 6, .56, v); buhar(x, YT - 104, .38, T + i, .7); });
@@ -455,7 +465,7 @@ const Carsi = {
     sp(k + '_on', 0, P1); const jy = P1 - 24 - this.ziplama * 9, z = kol(h.z), p = S.para, sev = p <= 0 ? 0 : p < 60 ? 1 : p < 150 ? 2 : p < 280 ? 3 : 4; if (this.coin) sp('para_orta', 552, this.coin.y, { s: .9 }); sp('el_arka' + z, 546, jy); sp('kavanoz' + sev, 546, jy); sp('el_on' + z, 546, jy); c.restore();
     c.save(); c.beginPath(); c.rect(0, P1, W, H); c.clip(); kagit(P1, H - P1); c.restore(); sp('cetvel', 0, P1 + 4); Ust.ciz(1, false, true);
     // kaçıncı dükkân
-    for (let i = 0, n = Math.min(hak(), Sokak.liste().length), j = S.gezdi.length; i < n; i++) { const x = Ust.PX + (i - (n - 1) / 2) * 34, y = Ust.y + 138; c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, i === j ? 11 : 8, 0, 7); c.fill(); c.fillStyle = i < j ? '#dca32e' : i === j ? '#e4472c' : '#fff7e3'; c.beginPath(); c.arc(x, y, i === j ? 8 : 5.5, 0, 7); c.fill(); }
+    for (let i = 0, n = Math.min(hak(), Sokak.liste().length), j = S.gezdi.length; i < n; i++) { const x = Ust.PX + (i - (n - 1) / 2) * 34, y = Ust.y + 152; c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, i === j ? 11 : 8, 0, 7); c.fill(); c.fillStyle = i < j ? '#dca32e' : i === j ? '#e4472c' : '#fff7e3'; c.beginPath(); c.arc(x, y, i === j ? 8 : 5.5, 0, 7); c.fill(); }
     if (this.soz) konus(this.soz.t, 842, this.kep >= 1 ? P1 - 1010 : P1 - 952, this.kep >= 1 ? 640 : 690, this.kep >= 1 ? P1 - 880 : P1 - 806, { a: this.soz.a, en: this.kep >= 1 ? 480 : 340 });
     const kap = this.kapaliydi && this.asama !== 'sec', soluk = this.asama === 'sec' || this.asama === 'kapali' || this.asama === 'gel' ? 1 : .5; this.kartlar().forEach(({ x, y }, i) => {
       const bz = this.bas_ === i, israr = this.asama === 'israr' && i === 1, hh = this.ch, a = this.kart, al = israr ? 1 : soluk, s = bz ? .96 : 1; if (a <= 0) return; c.save(); c.translate(0, (1 - a) * 500); c.globalAlpha = al; kartCiz(kap ? ['k_saf', 'k_mor'][i] : ['k_tur', 'k_zin'][i], x, y, hh, { s }); c.translate(x, y + hh / 2); c.scale(s, s); const k_ = hh / 486; sp(kap ? ['i_cal', 'i_selam'][i] : ['i_acik', 'i_kapali'][i], 0, -hh * .18, { s: kisit(k_ * 1.02, .66, 1) }); const f1 = { c: '#fff8e2' }, y0 = hh * .5; const b = kap ? ['Kapıyı çal', 'Selam bırak'][i] : ['Rica et', 'Israr et'][i], z1 = kap ? ['Belki açar', 'Yarına kalsın'][i] : [this.ricaS, this.israrS][i], z2 = kap ? '' : i ? 'basılı tut' : '';

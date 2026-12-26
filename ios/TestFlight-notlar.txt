@@ -1,4 +1,5 @@
 Yeni
+• Üst panel yenilendi: gün ve para iki yanda asılı tabelalarda, müritmetre tam ortada. Para gelince tabela sallanıyor.
 • Halka artık 99 kişide durmuyor. 120, 160, 220 ve 300 kişide yeni kazançlar açılıyor, salon da kalabalıklaşıyor.
 • Zikir baştan sona hızlanıyor. Bazı geceler uzun zikir var: altı tur, sonu en hızlısı, ödülü daha büyük.
 • Hu sesi daha önde, çalgı onu bastırmıyor.
