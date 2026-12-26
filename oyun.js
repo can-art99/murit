@@ -24,7 +24,7 @@ const kademe = () => MM.basamak[basamakNo(S.mm)];
 const mmIt = (m, d) => kisit(m + d * Math.max(MM.uc, Math.min(1, (d > 0 ? 100 - m : m) / 50) ** (d > 0 ? MM.yokus : MM.inis)), 0, 100); // uca yaklaştıkça yavaşlar
 const mmGece = () => S.gunPay && S.para > 0 ? PAY.reduce((a, k) => a + S.gunPay[k] * MM.pay[k], 0) / S.para * MM.gece : 0;
 const Metre = {
-  p: 50, v: 0, bas: 4, aday: 4, adayT: 0, pop: 0, yaziT: 0, yazi: '', X: 478, r: .74,
+  p: 50, v: 0, bas: 4, aday: 4, adayT: 0, pop: 0, yaziT: 0, yazi: '', X: 540, r: .74,
   hedef: () => mmIt(S.mm, mmGece()),
   otur() { this.p = this.hedef(); this.v = 0; this.bas = this.aday = basamakNo(this.p); this.pop = 0; this.yaziT = 0; },
   it(d) { S.mm = mmIt(S.mm, d); this.dur(d); },                    // o anda oynatan seçim
@@ -49,12 +49,12 @@ const cek = (ad, l) => Hafiza.sec(ad, l);
 
 // ---- üst şerit ----
 const Ust = {
-  y: 0, para: 0, zip: 0,
+  y: 0, para: 0, zip: 0, PX: 800, // PX: para levhasının ortası. Müritmetre tam ortada (Metre.X)
   yer() { this.y = Math.max(18, sT + 6); return this.y + 190; },
   ciz(v, gece, para, ad) {
     const y = this.y; kagit(0, y + 190, gece); sp(gece ? 'bant_gece' : 'bant_gun', 0, y + 190);
     yaz(`${S.gun}. gün, ${ad || GUNLER[v]}`, 40, y + 48, 42, { a: 'left', c: gece ? '#f9dd7d' : '#1b2f73' }); sp('vakit' + v, 84, y + 108);
-    if (para) { this.para += (S.para - this.para) * .16; if (Math.abs(S.para - this.para) < .6) this.para = S.para; this.zip *= .86; c.save(); c.translate(772, y + 74); c.scale(1 + this.zip * .12, 1 + this.zip * .12); Kalem.kitabe(c, 284, 92); sp('para_dik', -84, -10); yaz(tl(Math.round(this.para)), 26, 16, 46, { f: 'sayi' }); c.restore(); }
+    if (para) { this.para += (S.para - this.para) * .16; if (Math.abs(S.para - this.para) < .6) this.para = S.para; this.zip *= .86; c.save(); c.translate(this.PX, y + 74); c.scale(1 + this.zip * .12, 1 + this.zip * .12); Kalem.kitabe(c, 268, 92); sp('para_dik', -84, -10); const t = tl(Math.round(this.para)); yaz(t, 24, 16, t.length > 7 ? 39 : 45, { f: 'sayi' }); c.restore(); }
     Metre.ciz(gece); this.ses(gece);
   },
   ses() { // ayarlar düğmesi: dişli
@@ -63,7 +63,7 @@ const Ust = {
   bas(p) { if (Math.hypot(p.x - 1004, p.y - this.y - 74) < 66) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('ayar'); return true; } const m = Metre.yerim; if (m && m[2] === Sahne.no && Math.hypot(p.x - m[0], p.y - m[1]) < 112) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('metre'); return true; } return false; },
 };
 function paraEkle(n, x, y, tane = 3) { // para uçup üst şeride girer
-  S.para += n; const hx = 700, hy = Ust.y + 66; for (let i = 0; i < tane; i++) { const p = { sp: 'para_orta', x, y, vx: 0, vy: 0, t: 0, o: 9, s: .8, sol: 0 }; toz.push(p); const mx = ara(x, hx, .5) + rs(-160, 160), my = Math.min(y, hy) - rs(20, 140); canlan(.55, t => { const u = yum(t); p.x = (1 - u) ** 2 * x + 2 * u * (1 - u) * mx + u * u * hx; p.y = (1 - u) ** 2 * y + 2 * u * (1 - u) * my + u * u * hy; p.s = ara(.8, .6, u); }, () => { p.t = 99; Ust.zip = 1; Ses.para(1, .7); }, i * .08).hep = true; }
+  S.para += n; const hx = Ust.PX - 84, hy = Ust.y + 66; for (let i = 0; i < tane; i++) { const p = { sp: 'para_orta', x, y, vx: 0, vy: 0, t: 0, o: 9, s: .8, sol: 0 }; toz.push(p); const mx = ara(x, hx, .5) + rs(-160, 160), my = Math.min(y, hy) - rs(20, 140); canlan(.55, t => { const u = yum(t); p.x = (1 - u) ** 2 * x + 2 * u * (1 - u) * mx + u * u * hx; p.y = (1 - u) ** 2 * y + 2 * u * (1 - u) * my + u * u * hy; p.s = ara(.8, .6, u); }, () => { p.t = 99; Ust.zip = 1; Ses.para(1, .7); }, i * .08).hep = true; }
 }
 // ---- konuşma kutusu ----
 function konus(t, x, y, tx, ty, o = {}) { // x,y: kutu ortası, tx,ty: konuşanın ağzı
@@ -271,7 +271,7 @@ const Sofra = { // s.d: tabakların doluluğu (0-1), dağıtılan -1
   de(i, t) { const s = this.soz = { i, t, a: 0 }; canlan(.25, u => s.a = u); bekle(2, () => { if (this.soz === s) this.soz = null; }); },
   artan() { // herkes doyunca kalan tabaklar kendiliğinden satılır; para önce kasaya girer, tabaklar sonra uçar
     const n = this.s.kalan; if (!n) return; const p = n * satisFiyat(), l = this.s.d.map((v, i) => v >= 0 ? i : -1).filter(i => i >= 0); this.s.kalan = 0; S.para += p; this.artti = [n, p]; Ust.para = S.para - p;
-    l.forEach((k, j) => bekle(.55 + j * .16, () => { this.s.d[k] = -1; const t = this.tb[k], q = { x: t.x, y: t.y, s: this.ts }; this.ucan.push(q); Ses.kasik(); canlan(.4, u => { q.x = ara(t.x, 1180, u * u); q.y = t.y - Math.sin(u * 3.14) * 90; q.s = ara(this.ts, .5, u); }, () => this.ucan.splice(this.ucan.indexOf(q), 1)); })); bekle(.75 + l.length * .16, () => { Ses.para(4); Ust.zip = 1; puan('+' + tl(p), 772, Ust.y + 190, { o: 1.4 }); });
+    l.forEach((k, j) => bekle(.55 + j * .16, () => { this.s.d[k] = -1; const t = this.tb[k], q = { x: t.x, y: t.y, s: this.ts }; this.ucan.push(q); Ses.kasik(); canlan(.4, u => { q.x = ara(t.x, 1180, u * u); q.y = t.y - Math.sin(u * 3.14) * 90; q.s = ara(this.ts, .5, u); }, () => this.ucan.splice(this.ucan.indexOf(q), 1)); })); bekle(.75 + l.length * .16, () => { Ses.para(4); Ust.zip = 1; puan('+' + tl(p), Ust.PX, Ust.y + 190, { o: 1.4 }); });
   },
   sonu() {
     if (this.bit_) return; this.bit_ = true; const F = AYAR.sofra, ac = this.s.kisi.filter(k => k.ver < k.ister); this.s.bitti = 1; if (!ac.length) this.artan(); Kayit.yaz(); const uz = this.artti ? this.artti[0] * .16 + .5 : 0;
@@ -361,7 +361,7 @@ const Kapi = {
   sec(i) {
     const q = this.o['ab'[i]], h = this.h, para = degerle(q.para, h) || 0, mm = degerle(q.mm, h) || 0, g = degerle(q.g, h) || 0; this.asama = 'ver'; this.secili = i; S.olaylar.push(this.o.id); S.bay[this.o.id + '_' + 'ab'[i]] = S.gun; S.olay = null; S.vakit = 2; S.aksam = S.gun >= AYAR.halka.gunden ? 'sec' : null;
     if (typeof g === 'number') { if (g) for (const k in S.guven) S.guven[k] = kisit(S.guven[k] + g, 5, 100); } else for (const k in g) S.guven[k] = kisit(S.guven[k] + g[k], 5, 100); for (const k in q.ver || {}) S.top[k] += q.ver[k]; S.yemekEk = (S.yemekEk || 0) + (q.yemek || (q.ver && q.ver.kazan) || 0);
-    const cevap = degerle(q.s, h); if (para > 0) { paraEkle(para, 540, this.P1 - 260, 5); puan('+' + tl(para), 540, this.P1 - 520); } else if (para < 0) { S.para += para; Ust.zip = 1; Ses.para(3); puan(tl(para), 772, Ust.y + 190, { c: '#ffb3a0', o: 1.4 }); }
+    const cevap = degerle(q.s, h); if (para > 0) { paraEkle(para, 540, this.P1 - 260, 5); puan('+' + tl(para), 540, this.P1 - 520); } else if (para < 0) { S.para += para; Ust.zip = 1; Ses.para(3); puan(tl(para), Ust.PX, Ust.y + 190, { c: '#ffb3a0', o: 1.4 }); }
     this.ruh = mm > 0 || para < 0 ? 'mutlu' : mm < -2 ? 'ters' : ''; if (mm) bekle(.4, () => { Metre.it(mm); Kayit.yaz(); }); Kayit.yaz(); bekle(.35, () => { this.de(cevap); if (this.o.kim === 'kedi') Ses.miyav(); else if (this.ruh === 'mutlu') Ses.sevinc(); });
     this.gec = () => { this.gec = null; aksama(); }; bekle(1.2, () => this.asama = 'son'); bekle(4.2, () => this.gec && this.gec());
   },
@@ -455,7 +455,7 @@ const Carsi = {
     sp(k + '_on', 0, P1); const jy = P1 - 24 - this.ziplama * 9, z = kol(h.z), p = S.para, sev = p <= 0 ? 0 : p < 60 ? 1 : p < 150 ? 2 : p < 280 ? 3 : 4; if (this.coin) sp('para_orta', 552, this.coin.y, { s: .9 }); sp('el_arka' + z, 546, jy); sp('kavanoz' + sev, 546, jy); sp('el_on' + z, 546, jy); c.restore();
     c.save(); c.beginPath(); c.rect(0, P1, W, H); c.clip(); kagit(P1, H - P1); c.restore(); sp('cetvel', 0, P1 + 4); Ust.ciz(1, false, true);
     // kaçıncı dükkân
-    for (let i = 0, n = Math.min(hak(), Sokak.liste().length), j = S.gezdi.length; i < n; i++) { const x = 772 + (i - (n - 1) / 2) * 34, y = Ust.y + 138; c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, i === j ? 11 : 8, 0, 7); c.fill(); c.fillStyle = i < j ? '#dca32e' : i === j ? '#e4472c' : '#fff7e3'; c.beginPath(); c.arc(x, y, i === j ? 8 : 5.5, 0, 7); c.fill(); }
+    for (let i = 0, n = Math.min(hak(), Sokak.liste().length), j = S.gezdi.length; i < n; i++) { const x = Ust.PX + (i - (n - 1) / 2) * 34, y = Ust.y + 138; c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, i === j ? 11 : 8, 0, 7); c.fill(); c.fillStyle = i < j ? '#dca32e' : i === j ? '#e4472c' : '#fff7e3'; c.beginPath(); c.arc(x, y, i === j ? 8 : 5.5, 0, 7); c.fill(); }
     if (this.soz) konus(this.soz.t, 842, this.kep >= 1 ? P1 - 1010 : P1 - 952, this.kep >= 1 ? 640 : 690, this.kep >= 1 ? P1 - 880 : P1 - 806, { a: this.soz.a, en: this.kep >= 1 ? 480 : 340 });
     const kap = this.kapaliydi && this.asama !== 'sec', soluk = this.asama === 'sec' || this.asama === 'kapali' || this.asama === 'gel' ? 1 : .5; this.kartlar().forEach(({ x, y }, i) => {
       const bz = this.bas_ === i, israr = this.asama === 'israr' && i === 1, hh = this.ch, a = this.kart, al = israr ? 1 : soluk, s = bz ? .96 : 1; if (a <= 0) return; c.save(); c.translate(0, (1 - a) * 500); c.globalAlpha = al; kartCiz(kap ? ['k_saf', 'k_mor'][i] : ['k_tur', 'k_zin'][i], x, y, hh, { s }); c.translate(x, y + hh / 2); c.scale(s, s); const k_ = hh / 486; sp(kap ? ['i_cal', 'i_selam'][i] : ['i_acik', 'i_kapali'][i], 0, -hh * .18, { s: kisit(k_ * 1.02, .66, 1) }); const f1 = { c: '#fff8e2' }, y0 = hh * .5; const b = kap ? ['Kapıyı çal', 'Selam bırak'][i] : ['Rica et', 'Israr et'][i], z1 = kap ? ['Belki açar', 'Yarına kalsın'][i] : [this.ricaS, this.israrS][i], z2 = kap ? '' : i ? 'basılı tut' : '';
