@@ -165,8 +165,8 @@ const Hat = {
   surukle(p) { if (this.f) this.f = this.yerel(p); }, birak() { if (kartG.birak(this)) return; this.f = null; },
   uyar(t) { this.uyT = 1.3; this.uy = t; },
   yuru(dt) {
-    this.uyT -= dt; if (this.asama !== 'yaz' || !this.f) return; const Y = harfYol(this.L[this.no]), [fx, fy] = this.f, en = 1150 * dt; let b = this.u, bd = 1e9; for (let s = this.u; s <= Math.min(Y.L, this.u + en); s += 5) { const q = Y.al(s), d = Math.hypot(q[0] - fx, q[1] - fy); if (d < bd) { bd = d; b = s; } }
-    if (bd > EI.hat.tol * 2.1) { this.f = null; this.leke.push([kisit(fx, 60, 940), kisit(fy, 60, 940), rs(10, 18), rs(0, 6)]); this.sap += 500; this.sapN += 6; Ses.damla(1); Titre.yap('orta'); this.uyar('Mürekkep damladı, yavaş çek'); return; } if (b <= this.u + 1) return;
+    this.uyT -= dt; if (this.asama !== 'yaz' || !this.f) return; const Y = harfYol(this.L[this.no]), [fx, fy] = this.f, en = 1150 * dt; let b = this.u, bd = 1e9; for (let s = this.u; s <= Math.min(Y.L, this.u + 130); s += 5) { const q = Y.al(s), d = Math.hypot(q[0] - fx, q[1] - fy); if (d < bd) { bd = d; b = s; } } b = Math.min(b, this.u + en); // sivri uçta köşe kısaltılsa da ilerler, ama hız sınırlı
+    if (bd > EI.hat.tol * 2.1) { this.f = null; this.leke.push([kisit(fx, 60, 940), kisit(fy, 60, 940), rs(10, 18), rs(0, 6)]); this.sap += 500; this.sapN += 6; Ses.damla(1); Titre.yap('orta'); this.uyar('Mürekkep damladı, yavaş çek'); return; } if (b <= this.u + .5) return;
     const q = Y.al(b), n = (fx - q[0]) * -q[3] + (fy - q[1]) * q[2], hz = (b - this.u) / dt; this.d = ara(this.d, kisit(n, -EI.hat.tol, EI.hat.tol), Math.min(1, dt * 22)); const w = kisit(1.12 - hz / 3600, .72, 1.08) * Math.min(1, .55 + b / 160); this.sap += Math.abs(this.d) * (b - this.u); this.sapN += b - this.u; this.u = b; this.P.push([q[0] - q[3] * this.d, q[1] + q[2] * this.d, w]); this.sesT = (this.sesT || 0) - dt; if (this.sesT < 0) { this.sesT = .32; Ses.puf(); Titre.yap('yumusak'); }
     if (this.u >= Y.L - 6) { this.f = null; if (HARF[this.L[this.no]].n) { this.asama = 'nokta'; this.uyar('Şimdi noktasını koy'); } else this.harfBit(); }
   },
