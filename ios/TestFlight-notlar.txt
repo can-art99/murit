@@ -1,4 +1,6 @@
 Yeni
+• Ayarlar sadeleşti: üstte ses düğmeleri, ortada Defter, Başarımlar, Görünüşler ve Kıyafet kartları.
+• Defter artık her an açılıyor: ayarlardan ya da soldaki gün tabelasına dokunarak. Oyun kaldığı yerden sürüyor.
 • Üst panel yenilendi: gün ve para iki yanda asılı tabelalarda, müritmetre tam ortada. Para gelince tabela sallanıyor.
 • Halka artık 99 kişide durmuyor. 120, 160, 220 ve 300 kişide yeni kazançlar açılıyor, salon da kalabalıklaşıyor.
 • Zikir baştan sona hızlanıyor. Bazı geceler uzun zikir var: altı tur, sonu en hızlısı, ödülü daha büyük.

@@ -53,7 +53,7 @@ const Ust = {
   yer() { this.y = Math.max(18, sT + 6); return this.y + 190; },
   ciz(v, gece, para, ad) {
     const y = this.y; kagit(0, y + 190, gece); sp(gece ? 'bant_gece' : 'bant_gun', 0, y + 190);
-    this.levha(222, 368, gece, 0, () => { this.simge(v, -110, -2, 32); yaz(`${S.gun}. gün`, 40, -8, S.gun > 99 ? 41 : 46, { c: '#1b2f73' }); yaz(ad || GUNLER[v], 40, 33, 34, { c: '#c8262b' }); });
+    this.gunNo = Sahne.no; this.levha(222, 368, gece, 0, () => { this.simge(v, -110, -2, 32); yaz(`${S.gun}. gün`, 40, -8, S.gun > 99 ? 41 : 46, { c: '#1b2f73' }); yaz(ad || GUNLER[v], 40, 33, 34, { c: '#c8262b' }); });
     if (para) { this.para += (S.para - this.para) * .16; if (Math.abs(S.para - this.para) < .6) this.para = S.para; this.zip *= .86; const t = tl(Math.round(this.para)); this.levha(this.PX, 264, gece, this.zip, () => { sp('para_dik', -84, -10); yaz(t, 24, 16, t.length > 7 ? 39 : 45, { f: 'sayi', c: '#1b2f73' }); }); }
     Metre.ciz(gece); this.ses(gece);
   },
@@ -70,7 +70,7 @@ const Ust = {
   ses() { // ayarlar düğmesi: dişli
     const x = 1004, y = this.y + 74; c.save(); c.translate(x, y); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(0, 0, 40, 0, 7); c.fill(); c.fillStyle = '#fff7e3'; c.beginPath(); c.arc(0, 0, 36.5, 0, 7); c.fill(); c.fillStyle = Kalem.INK; c.beginPath(); for (let i = 0; i < 8; i++) { const u = i * .7854; for (const [d, r] of [[-.3, 17], [-.2, 25.5], [.2, 25.5], [.3, 17]]) c.lineTo(Math.cos(u + d) * r, Math.sin(u + d) * r); } c.closePath(); c.fill(); c.fillStyle = '#fff7e3'; c.beginPath(); c.arc(0, 0, 8, 0, 7); c.fill(); c.restore();
   },
-  bas(p) { if (Math.hypot(p.x - 1004, p.y - this.y - 74) < 66) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('ayar'); return true; } const m = Metre.yerim; if (m && m[2] === Sahne.no && Math.hypot(p.x - m[0], p.y - m[1]) < 112) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('metre'); return true; } return false; },
+  bas(p) { if (Math.hypot(p.x - 1004, p.y - this.y - 74) < 66) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('ayar'); return true; } if (this.gunNo === Sahne.no && Math.abs(p.x - 222) < 190 && Math.abs(p.y - this.y - 80) < 62) { if (Sahne.gecis < 1) return true; Panel.defter(); return true; } const m = Metre.yerim; if (m && m[2] === Sahne.no && Math.hypot(p.x - m[0], p.y - m[1]) < 112) { if (Sahne.gecis < 1) return true; Ses.dokun(); Panel.ac('metre'); return true; } return false; },
 };
 function paraEkle(n, x, y, tane = 3) { // para uçup üst şeride girer
   S.para += n; const hx = Ust.PX - 84, hy = Ust.y + 66; for (let i = 0; i < tane; i++) { const p = { sp: 'para_orta', x, y, vx: 0, vy: 0, t: 0, o: 9, s: .8, sol: 0 }; toz.push(p); const mx = ara(x, hx, .5) + rs(-160, 160), my = Math.min(y, hy) - rs(20, 140); canlan(.55, t => { const u = yum(t); p.x = (1 - u) ** 2 * x + 2 * u * (1 - u) * mx + u * u * hx; p.y = (1 - u) ** 2 * y + 2 * u * (1 - u) * my + u * u * hy; p.s = ara(.8, .6, u); }, () => { p.t = 99; Ust.zip = 1; Ses.para(1, .7); }, i * .08).hep = true; }
@@ -389,12 +389,12 @@ const Kapi = {
 const Defter = { // iki sayfa: yollar (dört pay, bölüm bölüm) ve kişiler (misafirler, esnaf)
   sy: 'yol', ac(geri) { this.geri = geri; this.sy = 'yol'; this.bk = {}; git(this); }, yer() { Ust.yer(); this.alt = H - sB - 100; this.ty = Ust.y + 306; this.u = this.ty + 62; }, basla() { this.yer(); this.t = 0; this.b = null; this.bk = this.bk || {}; for (const k in AYAR.esnaflar) yukle('e_' + k).catch(() => {}); Ses.sahne('sayfa'); }, yuru(dt) { this.t += dt; },
   hangi(p) { if (p.y > this.alt - 70) return p.x < 366 ? 'hikaye' : p.x < 734 ? 'basari' : 'kapat'; if (Math.abs(p.y - this.ty) < 50) return p.x < 540 ? '@yol' : '@kisi'; if (this.sy === 'yol' && p.y > this.u && p.y < this.alt - 80) return PAY[Math.min(3, Math.floor((p.y - this.u) / ((this.alt - 90 - this.u) / 4)))]; return null; },
-  bas(p) { this.b = this.hangi(p); if (this.b) Ses.dokun(); }, birak(p, i) { const b = this.b; this.b = null; if (i || this.t < .4 || !b || this.hangi(p) !== b) return; if (b[0] === '@') { this.sy = b.slice(1); Ses.kagit(); return; } if (PAY.includes(b)) { const n = AYAR.yol[b].length / 3, su = yolBol(b).no - 1; this.bk[b] = ((this.bk[b] ?? su) + 1) % Math.max(n, su + 1); Ses.kagit(); return; } b === 'kapat' ? git(this.geri) : Panel.ac(b); },
+  bas(p) { this.b = this.hangi(p); if (this.b) Ses.dokun(); }, birak(p, i) { const b = this.b; this.b = null; if (i || this.t < .4 || !b || this.hangi(p) !== b) return; if (b[0] === '@') { this.sy = b.slice(1); Ses.kagit(); return; } if (PAY.includes(b)) { const n = AYAR.yol[b].length / 3, su = yolBol(b).no - 1; this.bk[b] = ((this.bk[b] ?? su) + 1) % Math.max(n, su + 1); Ses.kagit(); return; } b === 'kapat' ? this.geri ? git(this.geri) : Panel.kapat() : Panel.ac(b); },
   ciz() {
     kagit(0, H); const y0 = Ust.y; yaz('Mahalle defteri', 46, y0 + 82, 66, { a: 'left', c: '#1b2f73' }); sp('yildiz', 66, y0 + 134, { s: .6 }); yaz(`${S.yildiz} dilek yerine geldi`, 100, y0 + 145, 33, { a: 'left', f: 'govde', c: '#7a5a3a' }); { const d = AYAR.halka.durak.find(q => S.halka < q[0]), t = d ? `Halka ${S.halka}, ${d[0]} olunca ${d[1].toLocaleLowerCase('tr')}` : `Halka ${S.halka} kişi`; yaz(t, 1034, y0 + 145, t.length > 34 ? 28 : 33, { a: 'right', f: 'govde', c: '#ab2830' }); } sp('bant_gun', 0, y0 + 232);
     [['yol', 'Yollar', 290], ['kisi', 'Kişiler', 790]].forEach(([k, ad, x]) => { const on = this.sy === k; c.save(); c.translate(x, this.ty); kitabeK(460, 86, on ? { f: '#2a9c96', sd: '#1a6663', icr: '#7fd4c4' } : { icr: '#dca32e' }); yaz(ad, 0, 13, 40, { c: on ? '#fff8e2' : '#1b2f73' }); c.restore(); });
     this.sy === 'yol' ? this.yollar() : this.kisiler();
-    dugmeCiz(196, this.alt, 320, 'Hikâyeler', 0, this.b === 'hikaye'); dugmeCiz(550, this.alt, 350, 'Başarımlar', 0, this.b === 'basari'); dugmeCiz(893, this.alt, 300, 'Kapat', 1, this.b === 'kapat'); Ust.ses();
+    dugmeCiz(196, this.alt, 320, 'Hikâyeler', 0, this.b === 'hikaye'); dugmeCiz(550, this.alt, 350, 'Başarımlar', 0, this.b === 'basari'); dugmeCiz(893, this.alt, 300, 'Kapat', 1, this.b === 'kapat'); if (!Panel.su) Ust.ses();
   },
   yollar() {
     const u = this.u, rh = (this.alt - 90 - u) / 4; PAY.forEach((ad, i) => { const y = u + rh * i, r = kisit(rh / 270, .8, 1.16), su = yolBol(ad).no - 1, bk = this.bk[ad] ?? su, B = yolBak(ad, bk), n = Math.max(AYAR.yol[ad].length / 3, su + 1), m = y + rh * .5 - 20 * r; if (i) { c.fillStyle = 'rgba(122,90,58,.22)'; c.fillRect(46, y, 988, 2); }
