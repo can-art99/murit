@@ -48,7 +48,7 @@ function halResmi(id) { // haber resmi, ortası 0,0
 // ================= ÇARŞI: her gün en çok altı dükkân açık, uğramadıkların öne geçer =================
 function acikDukkan() {
   const hepsi = Object.keys(AYAR.esnaflar).filter(k => S.gun >= AYAR.esnaflar[k].gunden); if (S.carsi && S.carsi.gun === S.gun) return S.carsi.l; const u = S.ugra || {}, P = Object.fromEntries(hepsi.map(k => [k, S.gezdi.includes(k) ? -99 : AYAR.esnaflar[k].gunden === S.gun ? -50 : S.kapali[k] > 0 ? -20 : (u[k] || 0) + Math.random() * 2.5]));
-  const l = hepsi.slice().sort((a, b) => P[a] - P[b]).slice(0, 6); S.carsi = { gun: S.gun, l: hepsi.filter(k => l.includes(k)) }; return S.carsi.l;
+  const l = hepsi.slice().sort((a, b) => P[a] - P[b]).slice(0, 8); S.carsi = { gun: S.gun, l: hepsi.filter(k => l.includes(k)) }; return S.carsi.l;
 }
 // ================= MİSAFİRLER: yeni gelen o gün mutlaka uğrar, sonra en uzun süredir gelmeyen =================
 function misafirSirala(l, haric = []) { const u = S.geldi || (S.geldi = {}); const P = Object.fromEntries(l.map(k => [k, (haric.includes(k) ? 500 : 0) + (AYAR.misafirler[k].gunden === S.gun && !u[k] ? -50 : (u[k] || 0) + Math.random() * 3)])); return l.slice().sort((a, b) => P[a] - P[b]); }

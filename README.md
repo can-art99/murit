@@ -20,6 +20,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `dugun.js` | Avluda düğün: kadınlar ve erkekler ayrı, kadınların başı örtülü |
 | `kafile.js` | Sonradan gelen misafir ve esnaf: sözleri, soruları, kapı işleri |
 | `hikaye.js` | Misafirlerin üç bölümlük hikâyeleri ve müfettiş baskını |
+| `hayir.js` | Hayır işleri: zikirden sonra ayakkabılık, ikindi vakti lokma dökme |
 | `isler.js` | İkindi işleri: bisikletle koli dağıtımı ve ara buluculuk |
 | `gunler.js` | Özel günler: kandil, çarşı pazarı, aşure, fırtına, düğün |
 | `cesit-soz.js` | Sonradan eklenen kişiler, sözler, ocak soruları, kapı işleri, günün hâlleri |

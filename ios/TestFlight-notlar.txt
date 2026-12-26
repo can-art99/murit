@@ -1,34 +1,4 @@
-Yeni
-• Ayarlar sadeleşti: üstte ses düğmeleri, ortada Defter, Başarımlar, Görünüşler ve Kıyafet kartları.
-• Defter artık her an açılıyor: ayarlardan ya da soldaki gün tabelasına dokunarak. Oyun kaldığı yerden sürüyor.
-• Üst panel yenilendi: gün ve para iki yanda asılı tabelalarda, müritmetre tam ortada. Para gelince tabela sallanıyor.
-• Halka artık 99 kişide durmuyor. 120, 160, 220 ve 300 kişide yeni kazançlar açılıyor, salon da kalabalıklaşıyor.
-• Zikir baştan sona hızlanıyor. Bazı geceler uzun zikir var: altı tur, sonu en hızlısı, ödülü daha büyük.
-• Hu sesi daha önde, çalgı onu bastırmıyor.
-• Defter iki sayfa oldu: Yollar ve Kişiler. Bir yola dokununca öbür bölümleri görünüyor.
-• Kazana, fakire, tamire ve cebe altışar yeni aşama geldi: her yolda 12 aşama.
-• Görünüşler: Ayarlar > Görünüşler. Takımların yanına 4 kedi (Sarman, Kömür, Pamuk, Tekir) ve 3 dergâh görünüşü (Gül kurusu, Limon, Lavanta) geldi. İstediğin an değiştir, eskisine dön. Denemede hepsi açık.
-• Kıyafet: Ayarlar > Kıyafet. Cüzdandan aldıklarını günün her saatinde takıp çıkarabilirsin.
-• Esnafın üstündeki komşu pencereleri artık yerinde, sarı kirişin üstüne taşmıyor.
-• Balonlardaki yazılar daha düzgün bölünüyor, ekrandan taşan yazılar düzeldi.
-• Fötr şapka takınca altındaki takke çıkmıyor. Papyon, atkı ya da köstekli saat takınca kolye kalkıyor, üst üste binmiyor.
-• Kısa tanıtım: oyuna yeni başlayana Rüyacı dede bir günü altı sayfada anlatıyor. Sende kayıt olduğu için Ayarlar > Tanıtımı izle ile aç.
-• Takımlar: Ayarlar > Takımlar. Demlik, semaver, bardak, tabak, kazan ve kepçe için 4 yeni görünüş: Lale, Telkâri, Gece, Karpuz. Denemede hepsi açık.
-• Başarımlar 15'ten 45'e çıktı, üç sayfa: Başlangıç, Ustalık, Merak.
-• Esnaf listesinde kalplerin altında küçük bilgi: geçen sefer kaç ₺ verdi, kaç gündür uğramadın. Her gün bir esnaf keyifli, ricaya 15 ₺ ekliyor.
-• Müritmetre 5 kademeden 9 kademeye çıktı: Fırıldak, Köşe Dönen, Uyanık, Acemi, Çırak, Kalfa, Mürit, Derviş, Gönül Ehli. Alete dokun, satıra dokun, neye yaradığını gör.
-• En uçtaki ünvanlar artık daha zor kazanılıyor.
-• Çorba: gece kazana 80 ₺ koyarsan ertesi gün herkes doyar. Azsa kaç tabak eksik olduğu yazıyor.
-• Düğün artık avluda, açık havada. Erkekler bir yanda, kadınlar bir yanda, kadınların başı örtülü.
-• Cüzdan büyüdü: 24 parça, dört bölüm (Yarın, Süslen, Odam, Kedi). Gece "Cebime" kutusundaki Harca düğmesinden aç.
-• Gece kasasında "Kalan -2 ₺" hatası düzeldi.
-• Koli dağıtımı: bisikletle sokağa çık, parmağını kaydır. Kalpli kapıya yanaşınca koli gider, 25 ₺ yazan kapı satın alır, çukura girersen düşer.
-• Ara buluculuk: iki komşu kavgalı gelir. Dinle, tanığa sor, teraziyi haklıya çek. Bazen biri zarf uzatır.
-• Hikâyeler: 10 misafirin üçer bölümlük bir derdi var. Verdiğin cevaba göre sürüyor, sonunda sana dost olabiliyor. Defterdeki "Hikâyeler" düğmesinden izle.
-• Müfettiş baskını: cebin dolunca sabah haberi geliyor, öğleden sonra kapıda. İtiraf et, çay ısmarla ya da parayı kedinin minderine sakla. Kedi miyavlayınca bırak.
-• 5 yeni misafir: pilot, muhtar, fotoğrafçı, sihirbaz, arıcı. 3 yeni esnaf: dondurmacı, nalbur, oyuncakçı. Kaldığın günden sonra birer ikişer gelirler.
-
-Lütfen dene
-• Koli yolu kolay mı, zor mu? Parmağını iyi takip ediyor mu?
-• Bu gece cebine para koy, baskın gelsin. Saklama kolay mı, zor mu?
-• Hikâyeler sık mı geliyor, seyrek mi?
+1.20 sürümünde yeni
+• Ayakkabılık: zikirden sonra kapıda ayakkabılar karışıyor. Sahibinin gösterdiği teki bul, dokun ya da ona sürükle. Üç günde bir gelir.
+• Hayır lokması: ikindi vakti tava kuruluyor. Yağa dokun, altın sarısı olunca topla, geç kalırsan yanar. Koli ve ara buluculukla sırayla gelir.
+• Çarşıda artık 8 dükkân çıkıyor. Hakkın yetmez, kime gideceğini sen seçersin.

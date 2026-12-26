@@ -1,9 +1,9 @@
 // İKİNDİ İŞLERİ: koli dağıtımı ve ara buluculuk. İki günde bir gelir; aradaki günler hikâye ve kapı olaylarının.
 const ISLER_GUN = { koli: 4, ara: 6 };
-function isSec() { // iki günde bir, sırayla: koli, ara buluculuk. Aradaki günler hikâye ve kapı olaylarının
-  if (ozel() || S.gun - (S.isGun || 0) < 2) return null; const s = S.isSon === 'koli' ? ['ara', 'koli'] : ['koli', 'ara']; for (const q of s) if (S.gun >= ISLER_GUN[q]) { S.isSon = q; S.isGun = S.gun; return 'is_' + q; } return null;
+function isSec() { // iki günde bir, sırayla: koli, ara buluculuk, lokma. Aradaki günler hikâye ve kapı olaylarının
+  if (ozel() || S.gun - (S.isGun || 0) < 2) return null; const D = ['koli', 'ara', 'lokma'], j = D.indexOf(S.isSon) + 1, s = [...D.slice(j), ...D.slice(0, j)]; for (const q of s) if (S.gun >= ISLER_GUN[q]) { S.isSon = q; S.isGun = S.gun; return 'is_' + q; } return null;
 }
-const olaySahne = () => S.olay === 'baskin' ? Baskin : S.olay === 'is_koli' ? Koli : S.olay === 'is_ara' ? Ara : Kapi;
+const olaySahne = () => S.olay === 'baskin' ? Baskin : S.olay === 'is_koli' ? Koli : S.olay === 'is_ara' ? Ara : S.olay === 'is_lokma' ? Lokma : Kapi;
 const isBitti = () => { S.olay = null; S.vakit = 2; S.aksam = S.gun >= AYAR.halka.gunden ? 'sec' : null; Kayit.yaz(); };
 const isKisi = () => Object.keys(AYAR.misafirler).filter(k => S.gun >= (AYAR.misafirler[k].gunden || 1));
 

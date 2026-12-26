@@ -155,7 +155,7 @@ const Zikir = {
     S.mm = mmIt(S.mm, mm); if (para) S.para += para; S.bugun.tane = this.tam + this.yakin; S.bugun.halka = S.halka - once; S.aksam = null; Basari.en('tane', n > 33 ? Math.max(0, 33 - n + this.tam + this.yakin) : this.tam + this.yakin); if (oran >= .42) Basari.say('zikir'); Kayit.yaz(); // önce kaydedilir, sonra gösterilir
     this.sonuc = { tut: this.tam + this.yakin, n, once, sim: S.halka, para, soz: cek('zk_' + (k ? 'kavanoz' : oran >= .7 ? 'iyi' : oran >= .42 ? 'orta' : 'zor'), SOZ.zikir[k ? 'kavanoz' : oran >= .7 ? 'iyi' : oran >= .42 ? 'orta' : 'zor']), durak: HR.durak.find(d => once < d[0] && S.halka >= d[0]) }; this.kisi.forEach(q => { q.uyku = 0; q.yuz = oran >= .42 ? 'mutlu' : ''; q.kt = 0; });
     bekle(.5, () => { if (Math.abs(mm) > .05) Metre.dur(mm); if (para) { this.kavanoz = 2; Ses.para(4); puan('+' + tl(para), 470, this.P1 - 220); } else Ses.sevinc(); const s = this.soz = { t: this.sonuc.soz, a: 0 }; canlan(.3, t => s.a = t); }); this.sT_ = 0; canlan(.6, t => this.sT_ = t, null, .7);
-    this.gec = () => { this.gec = null; Halka.bitir(); }; bekle(1.5, () => this.asama = 'bitti');
+    this.gec = () => { this.gec = null; ayakVar() ? git(Ayakkabi) : Halka.bitir(); }; bekle(1.5, () => this.asama = 'bitti');
   },
   bendirCiz(x, y, r) {
     const z = this.zip; c.save(); c.translate(x, y); c.scale(1 - z * .035, 1 - z * .035); for (const d of this.dalga) { c.globalAlpha = (1 - d.t) * .7; c.strokeStyle = '#ffe06a'; c.lineWidth = 8; c.beginPath(); c.arc(0, 0, r + 14 + d.t * 90, 0, 7); c.stroke(); } c.globalAlpha = 1;
