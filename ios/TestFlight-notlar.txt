@@ -1,5 +1,2 @@
-1.22 sürümünde yeni
-• Tespih dizme: kopan tespihi üstteki sıraya göre diz. Kedi araya girer. Her seferinde diziliş ve taşlar değişir.
-• Halı yıkama: önce fırçala, sonra durula, altından desen çıksın. Her halının deseni ve rengi farklı.
-• Hat yazma: harflerin ve simgelerin izinden kamışla geç. Her derste başka harfler gelir, en iyisi odana asılır.
-• Üçü de ikindi vakti, koli, ara buluculuk ve lokmayla sırayla gelir.
+Mağaza için hazırlık sürümü
+• Sürüm numarası 1.0.0 oldu. Oyunda başka değişiklik yok.
