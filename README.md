@@ -14,7 +14,8 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `aksam.js` | Akşam: zikir halkası, sohbet, erken yatma |
 | `ekler.js` | Titreşim, başarımlar ve ayarlar paneli |
 | `dukkan.js` | Eskici dükkânı, dolap, çalgı, tesbih ve kedi eşyaları |
-| `cuzdan.js` | Cüzdan: cepte biriken parayla yarın için alınanlar ve süsler |
+| `cuzdan.js` | Cüzdan: yarın için alınanlar, kıyafet, oda ve kedi süsleri (24 parça) |
+| `dugun.js` | Avluda düğün: kadınlar ve erkekler ayrı, kadınların başı örtülü |
 | `kafile.js` | Sonradan gelen misafir ve esnaf: sözleri, soruları, kapı işleri |
 | `hikaye.js` | Misafirlerin üç bölümlük hikâyeleri ve müfettiş baskını |
 | `isler.js` | İkindi işleri: bisikletle koli dağıtımı ve ara buluculuk |

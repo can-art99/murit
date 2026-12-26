@@ -13,7 +13,7 @@ function kediCiz(z, x, y, s, r = 0) { // kedi, üstünde ne varsa onunla
   if (K.includes('atki')) { Kalem.ciz(c, '-50,-150 0,-128 50,-150 56,-126 0,-98 -56,-126', { f: '#f0b42e', sd: '#b37a14', golge: 0 }); Kalem.ciz(c, '18,-118* 44,-124* 52,-52* 24,-46*', { f: '#f0b42e', sd: '#b37a14', golge: 0 }); c.strokeStyle = '#e4472c'; c.lineWidth = 6; for (const y of [-98, -78]) { c.beginPath(); c.moveTo(24, y); c.lineTo(47, y - 4); c.stroke(); } }
   if (K.includes('papyon')) { for (const q of [-1, 1]) Kalem.ciz(c, `0,-122* ${q * 34},-142* ${q * 38},-100* 0,-116*`, { f: '#2b6cb8', sd: '#1a4684', golge: 0 }); cember(0, -120, 8, '#6fa8e8', 3); }
   if (K.includes('gozluk')) { c.lineWidth = 6; for (const q of [-1, 1]) { c.fillStyle = 'rgba(190,232,255,.35)'; c.strokeStyle = I; c.beginPath(); c.arc(q * 25, -211, 22, 0, 7); c.fill(); c.stroke(); } c.beginPath(); c.moveTo(-4, -213); c.lineTo(4, -213); c.stroke(); }
-  c.restore();
+  kediSus(0); c.restore();
 }
 const cember = (x, y, r, f, w = 4) => { c.fillStyle = Kalem.INK; c.beginPath(); c.arc(x, y, r + w, 0, 7); c.fill(); c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
 function zilCiz(x, y, r) { cember(x, y, r, '#c98a14'); c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(x - r * .05, y - r * .06, r * .9, 0, 7); c.fill(); c.strokeStyle = 'rgba(160,100,10,.55)'; c.lineWidth = Math.max(1.5, r * .04); for (const q of [.74, .56]) { c.beginPath(); c.arc(x, y, r * q, 0, 7); c.stroke(); } c.fillStyle = '#fff3b8'; c.beginPath(); c.arc(x - r * .06, y - r * .08, r * .26, 0, 7); c.fill(); }

@@ -47,6 +47,8 @@ targets:
         buildPhase: resources
       - path: ../gunler.js
         buildPhase: resources
+      - path: ../dugun.js
+        buildPhase: resources
       - path: ../ekler.js
         buildPhase: resources
       - path: ../oyun.js

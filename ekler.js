@@ -66,7 +66,7 @@ const Panel = {
   izgara() { const u = this.y + 196; return [u, (this.h - 196 - 360) / 5]; },
   bas(p) { this.b = this.hangi(p); if (this.b && this.b !== 'dis') Ses.dokun(); },
   birak(p, iptal) {
-    const b = this.b; this.b = null; if (iptal || !b || this.hangi(p) !== b) return; if (b[0] === '#') { (this.su === 'cuzdan' ? Cuzdan : Dolap).tak(b.slice(1)); return; } if (b[0] === 'r' && b.length < 4) { this.sec = +b.slice(1); return; }
+    const b = this.b; this.b = null; if (iptal || !b || this.hangi(p) !== b) return; if (b[0] === '@') { Cuzdan.tb = b.slice(1); Ses.kagit(); return; } if (b[0] === '#') { (this.su === 'cuzdan' ? Cuzdan : Dolap).tak(b.slice(1)); return; } if (b[0] === 'r' && b.length < 4) { this.sec = +b.slice(1); return; }
     if (b === 'ses') { Ses.sustur(!Ses.sessiz()); ayarYaz('-ses', Ses.sessiz() ? '0' : '1'); Ses.cam(.6); } else if (b === 'muzik') { Ses.muzik(!Ses.muzikVar()); ayarYaz('-muzik', Ses.muzikVar() ? '1' : '0'); } else if (b === 'titre') { if (!Titre.varMi()) return; Titre.acik = !Titre.acik; ayarYaz('-titre', Titre.acik ? '1' : '0'); Titre.yap('orta'); }
     else if (b === 'basari' || b === 'ayar' || b === 'sifir') this.ac(b); else if (b === 'sil') { Ses.kagit(); sifirla(); } else if (b === 'ev') { this.kapat(); git(Giris); } else this.kapat();
   },

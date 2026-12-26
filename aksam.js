@@ -23,7 +23,7 @@ const kisiK = (ad, z, s, y) => { const m = HARITA[ad]; if (!m || !RES[m[0]]) ret
 const kitabeK = (w, h, F) => kalip(['kt', w, h, F.f, F.sd, F.icr].join(), [-w / 2 - 14, -h / 2 - 14, w + 32, h + 34], 1, () => Kalem.kitabe(c, w, h, F));
 function oturan(id, x, y, s, o = {}) { // bağdaş kurmuş kişi: minder, gövde, dizler
   const es = !!AYAR.esnaflar[id], [f, sd] = DIZ[id] || DIZ.genc, ad = (id === 'genc' && o.genc2 ? 'genc2' : id) + (o.yuz ? '_' + o.yuz : ''); c.save(); c.translate(x, y); c.scale(s, s);
-  const mr = o.minder || '#c9385a'; kalip('minder' + mr, [-184, -66, 368, 100], s, () => Kalem.ciz(c, '-176,-16 -168,-40 -90,-50 90,-50 168,-40 176,-16 160,12 60,20 -60,20 -160,12', { f: mr, sd: '#8c1f42', golge: 0 })); c.save(); c.rotate(o.r || 0); kisiK(ad, es ? .6 : 1, s, es ? 74.4 : -48); c.restore();
+  const mr = o.minder || '#c9385a'; kalip('minder' + mr, [-184, -66, 368, 100], s, () => Kalem.ciz(c, '-176,-16 -168,-40 -90,-50 90,-50 168,-40 176,-16 160,12 60,20 -60,20 -160,12', { f: mr, sd: '#8c1f42', golge: 0 })); c.save(); c.rotate(o.r || 0); o.ortu ? ortulu(ad, id, es ? .6 : 1, s, es ? 74.4 : -48, o.gelin) : kisiK(ad, es ? .6 : 1, s, es ? 74.4 : -48); c.restore();
   kalip('diz' + f, [-180, -108, 360, 124], s, () => { Kalem.ciz(c, '-158,-14 -170,-50 -128,-92 -60,-82 0,-66 60,-82 128,-92 170,-50 158,-14 84,2 0,-8 -84,2', { f, sd, golge: 0 }); c.strokeStyle = sd; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-104, -20); c.quadraticCurveTo(-30, -58, 34, -26); c.moveTo(108, -22); c.quadraticCurveTo(60, -54, 22, -44); c.stroke(); });
   if (o.uyku) { const t = T * .5 + x; for (let i = 0; i < 2; i++) { const q = (t + i * .5) % 1; c.globalAlpha = Math.sin(q * Math.PI); yaz('z', 96 + q * 60, -440 - q * 90, 52 + i * 14, { c: '#fff8e2', k: Kalem.INK, kw: 9 }); } } c.restore();
 }
@@ -39,18 +39,19 @@ function haliCiz(P1) { // ortadaki halı
 // arka sıralar: [sıradaki kişi, x aralığı, zeminden yükseklik, boy, renk]; öndeki dolunca arkadaki dolar
 const SIRA = [[12, 92, -372, .5, '#35266e'], [12, 90, -478, .44, '#2b2162'], [12, 86, -572, .38, '#231c56']], GOLGE = ['zengin', 'bekci', 'balikci', 'itfaiye', 'pehlivan', 'ressam', 'ruya', 'coban', 'davulcu', 'tamirci'];
 function halkaGunluk() { // günde bir: müritmetre iyiyse halka kendiliğinden büyür, kötüyse seyrelir
-  if (S.halkaGun === S.gun) return 0; const ilk = !S.halkaGun && S.gun <= HR.gunden; S.halkaGun = S.gun; if (ilk) return 0; const o = S.halka; S.halka = kisit(o + (kat('kazan', S.top.kazan) >= 6 ? 1 : 0) + (keyif('helva') ? AYAR.cuzdan.kisi : 0) + HR.gunluk[basamakNo(S.mm)] * (ozel() === 'kandil' && HR.gunluk[basamakNo(S.mm)] > 0 ? 2 : 1), 3, 99); return S.halka - o;
+  if (S.halkaGun === S.gun) return 0; const ilk = !S.halkaGun && S.gun <= HR.gunden; S.halkaGun = S.gun; if (ilk) return 0; const o = S.halka; S.halka = kisit(o + (kat('kazan', S.top.kazan) >= 6 ? 1 : 0) + (keyif('helva') ? CZ.kisi : 0) + (kilik('gramofon') ? 1 : 0) + HR.gunluk[basamakNo(S.mm)] * (ozel() === 'kandil' && HR.gunluk[basamakNo(S.mm)] > 0 ? 2 : 1), 3, 99); return S.halka - o;
 }
 // üç akşam ekranının ortak sahnesi
 const Halka = {
   yer(o) { o.band = Ust.yer(); o.P1 = Math.min(H - sB * .8 - 640, o.band + 1236); },
-  kur(o) { this.yer(o); o.h = hal(); const l = o.kadro ? o.kadro() : halkaKisi(); o.l = l; o.kisi = l.slice(0, Math.min(YER.length, Math.max(3, S.halka))).map((id, i) => ({ id, gir: 1, yuz: '', z: i })); o.gerid = Math.min(36, Math.max(0, S.halka - o.kisi.length)); o.ek = 0; o.ekA = 1; o.isik = .4; },
+  kur(o) { this.yer(o); o.h = hal(); const l = o.kadro ? o.kadro() : halkaKisi(); o.l = l; this.Y = o.avlu ? o.yerL : YER; o.kisi = l.slice(0, o.avlu ? 99 : Math.min(YER.length, Math.max(3, S.halka))).map((id, i) => ({ id, gir: 1, yuz: '', z: i })); o.gerid = Math.min(36, Math.max(0, S.halka - o.kisi.length)); o.ek = 0; o.ekA = 1; o.isik = .4; },
   arka(o, z) { // oda, halı ve alt zemin tek resimde durur, oda değişince yenilenir
     const { P1, h } = o, l = [`oda${h.dam}${z}`, 'cam' + (h.m < 42 ? 0 : h.fakir >= G.koli ? 3 : 1), ...(z ? ['perde' + z] : [])], an = [l, S.takili.hali, P1.toFixed(1), tuval.width, tuval.height].join(), f = () => { c.fillStyle = '#1a2558'; c.fillRect(0, 0, W, H); l.forEach(a => sp(a, 0, P1)); haliCiz(P1); kagit(P1, H - P1, 1); };
     if (this.zemin && this.zemin.an === an) { c.drawImage(this.zemin, 0, 0, W, H); return; } this.zemin = null; if (!RES.kagit_g || !l.every(a => HARITA[a] && RES[HARITA[a][0]])) { f(); return; }
     const q = document.createElement('canvas'), e = c; q.width = tuval.width; q.height = tuval.height; q.k = tuval.width / W; q.an = an; c = q.getContext('2d'); try { c.imageSmoothingQuality = 'high'; c.scale(q.k, q.k); f(); } finally { c = e; } this.zemin = q; c.drawImage(q, 0, 0, W, H);
   },
   ciz(o, sal = () => 0) {
+    if (o.avlu) return avluCiz(o, sal);
     const { P1, h, band } = o, gy = P1 - 1440, z = kol(h.z); this.arka(o, z);
     c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha *= .1 + .26 * o.isik; c.beginPath(); c.rect(0, band, W, P1 - band); c.clip(); c.translate(0, P1); kalip('isik', [0, -1120, W, 1120], .2, () => { const g = c.createRadialGradient(560, -420, 30, 560, -420, 700); g.addColorStop(0, 'rgba(255,185,90,1)'); g.addColorStop(1, 'rgba(255,185,90,0)'); c.fillStyle = g; c.fillRect(0, -1120, W, 1120); }); c.restore(); sp(z > 1 ? 'avize' : 'kandil', 690, 262 + gy, { r: Math.sin(T * .9) * .025 });
     // arka sıralar: halka büyüdükçe loşta çoğalan yüzler
@@ -61,7 +62,7 @@ const Halka = {
     if (S.gun > 0) kediCiz(h.z ? 1 : 0, 540 + (o.kavanoz ? 120 : 0), P1 - 34, .56, sal(3) * .5); if (o.kavanoz) sp('kavanoz' + (o.kavanoz > 1 ? 3 : 1), 470, P1 - 24, { s: .62 });
     const q = this.zemin; if (q) { const y = Math.round(P1 * q.k); c.drawImage(q, 0, y, q.width, q.height - y, 0, y / q.k, W, (q.height - y) / q.k); } else kagit(P1, H - P1, 1); sp('cetvel', 0, P1 + 4); const oz = ozel(); if (oz === 'kandil' || oz === 'dugun') susCiz(oz, band); else if (takiliOcak('fener')) susCiz('kandil', band); Ust.ciz(2, true, true, 'akşam');
   },
-  agiz(i, P1) { const [x, y, s] = YER[i]; return [x, P1 + y - s * 470]; },
+  agiz(i, P1) { const [x, y, s] = (this.Y || YER)[i] || YER[0]; return [x, P1 + y - s * 470]; },
   bitir(o) { Kayit.yaz(); git(Gece); },
 };
 function aksama() { S.vakit = 2; S.adim = 0; S.aksam = S.gun >= HR.gunden ? 'sec' : null; Kayit.yaz(); git(S.aksam ? aksamSahne() : Gece); }
