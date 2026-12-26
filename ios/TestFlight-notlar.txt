@@ -1,4 +1,2 @@
-1.20 sürümünde yeni
-• Ayakkabılık: zikirden sonra kapıda ayakkabılar karışıyor. Sahibinin gösterdiği teki bul, dokun ya da ona sürükle. Üç günde bir gelir.
-• Hayır lokması: ikindi vakti tava kuruluyor. Yağa dokun, altın sarısı olunca topla, geç kalırsan yanar. Koli ve ara buluculukla sırayla gelir.
-• Çarşıda artık 8 dükkân çıkıyor. Hakkın yetmez, kime gideceğini sen seçersin.
+1.21 sürümünde yeni
+• Akşam sohbetinde soruyu kimin sorduğu artık belli: balon konuşanın başının üstünde, kendisi aydınlanıyor, altta resmi ve adı yazıyor.
