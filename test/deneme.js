@@ -23,7 +23,7 @@ const Deneme = {
   bitir() {
     const o = this.on; this.on = this.su = null; for (const [n, k, f] of o.geri) n[k] = f; S = o.S; Basari.v = JSON.parse(o.bs); Basari.sira = o.sira; Hafiza.v = JSON.parse(o.haf); Panel.su && Panel.kapat(); o.evde ? git(Giris) : devam(); bekle(.7, () => { if (!Panel.su && !this.on) Panel.ac('deneme'); });
   },
-  dugme(y, h) { return [...DN.map(([k, ad], i) => ['>' + k, 302 + (i % 2) * 476, y + 296 + (i >> 1) * 138, 452, ad, 0]), [Panel.don(), 540, y + h - 96, 520, Panel.don() === 'ayar' ? 'Geri' : 'Normal oyuna geç', 1]]; },
+  dugme(y, h) { return [...DN.map(([k, ad], i) => ['>' + k, 302 + (i % 2) * 476, y + 296 + (i >> 1) * 128, 452, ad, 0]), [Panel.don(), 540, y + h - 96, 520, Panel.don() === 'ayar' ? 'Geri' : 'Normal oyuna geç', 1]]; },
   ciz(P) {
     const { y, h } = P, a = cik(P.a); if (P.foto && P.foto.width > 1) c.drawImage(P.foto, 0, 0, W, H); c.fillStyle = `rgba(16,12,52,${.62 * a})`; c.fillRect(0, 0, W, H); c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 90);
     c.fillStyle = Kalem.INK; c.beginPath(); c.roundRect(45, y - 5, 990, h + 10, 51); c.fill(); c.save(); c.beginPath(); c.roundRect(50, y, 980, h, 46); c.clip(); kagit(y, h); c.restore(); c.strokeStyle = '#dca32e'; c.lineWidth = 5; c.beginPath(); c.roundRect(70, y + 20, 940, h - 40, 32); c.stroke();
