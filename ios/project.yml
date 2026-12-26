@@ -43,6 +43,8 @@ targets:
         buildPhase: resources
       - path: ../hikaye.js
         buildPhase: resources
+      - path: ../isler.js
+        buildPhase: resources
       - path: ../gunler.js
         buildPhase: resources
       - path: ../ekler.js
