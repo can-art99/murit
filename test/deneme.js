@@ -17,7 +17,7 @@ const Deneme = {
     const d = DN.find(q => q[0] === ad); if (!d || this.on) return; Panel.kapat(); const evde = Sahne.su === Giris; if (!evde) Kayit.yaz();
     this.no = d[0]; this.on = { S, evde, bs: JSON.stringify(Basari.v), sira: Basari.sira, haf: JSON.stringify(Hafiza.v), geri: [[Kayit, 'yaz', Kayit.yaz], [Basari, 'yaz', Basari.yaz], [Basari, 'bak', Basari.bak], [Hafiza, 'yaz', Hafiza.yaz]] }; for (const [o, k] of this.on.geri) o[k] = () => {}; // deneme boyunca hiçbir şey yazılmaz
     S = JSON.parse(JSON.stringify(S)); Object.assign(S, { bitti: 0, sayfa: 0, gelen: null, sofra: null, olay: null, esnaf: null, aksam: null, gezdi: [], carsi: null, hava: null, gunPay: null, ozelBitti: 0, halkaTanit: 1, mmTanit: 1, vakit: 1, gun: Math.max(20, S.gun), halka: Math.max(40, S.halka), para: Math.max(300, S.para), cuzdan: Math.max(500, S.cuzdan || 0), zikirSay: Math.max(6, S.zikirSay || 0) }); for (let i = 0; i < 90 && !d[2](); i++) S.gun++;
-    S.ayakGun = S.gun; this.su = null; const sahne = d[3](); git(sahne); this.su = sahne;
+    S.ayakGun = S.gun; this.say = (this.say || (Math.random() * 30 | 0)) + 1; S.tespihSay = S.haliSay = S.hatSay = this.say; S.hatGor = this.hg = this.hg || {}; this.su = null; const sahne = d[3](); git(sahne); this.su = sahne;
   },
   cik(s) { if (!this.on || !this.su || s === this.su) return false; this.bitir(); return true; }, // oyun başka ekrana geçmek isteyince deneme biter
   bitir() {
