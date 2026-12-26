@@ -58,7 +58,7 @@ function hikayeCiz(y, h) { // panel: kimin hikâyesi nerede
 
 // ================= BASKIN: cep dolunca müfettiş gelir. İtiraf et, çay ısmarla ya da sakla =================
 const BSK = { esik: 240, cuzdan: 100, ara: 7, sure: 15, doldur: 7.4, itiraf: .4, cay: .25, ceza: .5, enCok: 800 };
-const baskinKur = () => { if (S.gun >= 8 && (S.sakli || 0) >= BSK.esik && S.cuzdan >= BSK.cuzdan && S.gun - (S.baskinGun || 0) >= BSK.ara && !ozel()) { S.baskin = S.gun; return true; } return false; }; // sabah haber olur, öğleden sonra gelir
+const baskinKur = () => { if (S.gun >= 10 && (S.sakli || 0) >= BSK.esik && S.cuzdan >= BSK.cuzdan && S.gun - (S.baskinGun || 0) >= BSK.ara && !ozel()) { S.baskin = S.gun; return true; } return false; }; // sabah haber olur, öğleden sonra gelir
 const Baskin = {
   yer() { this.band = Ust.yer(); this.alt = kisit((H - this.band - sB) * .3, 470, 620); this.P1 = Math.min(H - sB * .8 - this.alt, this.band + 1420); this.rh = (H - sB * .8 - this.P1 - 40) / 3; },
   basla() { S.vakit = 1; this.yer(); Ses.sahne('gece'); Ust.para = S.para; this.h = hal(); this.pot = Math.min(S.cuzdan, BSK.enCok); this.asama = 'gel'; this.soz = null; this.gir = 0; this.kart = 0; this.b_ = -1; this.tut = false; this.sak = 0; this.kacti = 0; this.t = BSK.sure; this.faz = 'yaz'; this.ft = 2; this.ruh = ''; this.sars = 0; this.kirmizi = 0; this.ucan = []; this.bekleme = 0; this.miyav = 0; Ses.kapi(); canlan(.5, t => this.gir = cik(t), null, .3); bekle(.8, () => this.de(Hafiza.sec('baskin', BASKIN_SOZ.gel))); canlan(.35, t => this.kart = cik(t), () => this.asama = 'sec', 1.6); },
