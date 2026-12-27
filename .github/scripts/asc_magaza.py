@@ -94,4 +94,5 @@ def ingilizce():
 s2 = None; adim("İngilizce metinler", ingilizce)
 if s2:
     for ek, sg in (("69", "APP_IPHONE_67"), ("63", "APP_IPHONE_61")): adim("İngilizce görseller " + ek, lambda: yukle("appScreenshots", "appScreenshotSets", "screenshotDisplayType", sg, [f"Murit-EN-{i}-{ek}.jpg" for i in range(1, 11)], sl=s2))
+    for ek, vg in (("69", "IPHONE_67"), ("63", "IPHONE_61")): adim("İngilizce video " + ek, lambda: yukle("appPreviews", "appPreviewSets", "previewType", vg, ["Murit-Tanitim-EN.mp4"], dict(mimeType="video/mp4", previewFrameTimeCode="00:00:00:20"), sl=s2))
 print("SONUÇ", "sorunlu: " + ", ".join(sorun) if sorun else "hepsi yazıldı, incelemeye gönderilmedi"); sys.exit(bool(sorun))
