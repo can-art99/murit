@@ -83,5 +83,5 @@ def yukle(tur, set_, alan, deger, dosyalar, ek={}):
     return f"{len(L)} dosya {set(D)}"
 for ek, sg, vg in (("69", "APP_IPHONE_67", "IPHONE_67"), ("63", "APP_IPHONE_61", "IPHONE_61")):
     adim("görseller " + ek, lambda: yukle("appScreenshots", "appScreenshotSets", "screenshotDisplayType", sg, [f"Murit-TR-{i}-{ek}.jpg" for i in range(1, 11)]))
-    adim("video " + ek, lambda: yukle("appPreviews", "appPreviewSets", "previewType", vg, ["Murit-Tanitim-TR.mp4"], dict(mimeType="video/mp4", previewFrameTimeCode="00:00:00:20")))
+    adim("video " + ek, lambda: yukle("appPreviews", "appPreviewSets", "previewType", vg, ["Murit-Tanitim-TR-2.mp4"], dict(mimeType="video/mp4", previewFrameTimeCode="00:00:00:20")))
 print("SONUÇ", "sorunlu: " + ", ".join(sorun) if sorun else "hepsi yazıldı, incelemeye gönderilmedi"); sys.exit(bool(sorun))
