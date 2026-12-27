@@ -33,8 +33,8 @@ jobs:
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)"
           xcodebuild -version
           if ! ~/xg/bin/xcodegen --version; then
-            command -v xcodegen || brew install xcodegen
-            rm -rf ~/xg && cp -RL "$(brew --prefix xcodegen)" ~/xg
+            curl -fsSL --retry 3 -o "$RUNNER_TEMP/xg.zip" https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+            rm -rf ~/xg && unzip -q "$RUNNER_TEMP/xg.zip" -d "$RUNNER_TEMP" && mv "$RUNNER_TEMP/xcodegen" ~/xg
           fi
           cd ios && ~/xg/bin/xcodegen generate
       - name: Derle ve içindeki oyunu denetle
