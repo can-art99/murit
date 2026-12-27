@@ -136,12 +136,12 @@ struct OyunGorunumu: UIViewRepresentable {
             let liste = istek["l"] as? [[String: Any]] ?? []
             Task { @MainActor in
                 switch istek["is"] as? String {
-                case "durum": haberci.okundu(); oyuna("Haberci.hal(d)", ["d": await haberci.durum()])
-                case "izin": oyuna("Haberci.hal(d)", ["d": await haberci.izin()])
+                case "durum": haberci.okundu(); let d = await haberci.durum(); oyuna("Haberci.hal(d)", ["d": d])
+                case "izin": let d = await haberci.izin(); oyuna("Haberci.hal(d)", ["d": d])
                 case "kur": haberci.kur(liste)
                 case "hemen": if let ilk = liste.first { haberci.hemen(ilk) }
                 case "sil": haberci.sil()
-                case "ayar": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
+                case "ayar": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u, options: [:], completionHandler: nil) }
                 default: break
                 }
             }
