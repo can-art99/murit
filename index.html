@@ -22,32 +22,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 </head>
 <body>
 <div id="pay"></div>
-<canvas id="oyun" role="img" aria-label="Mürit deneme oyunu. Dokunarak çay doldurulur, bağış istenir, para paylaştırılır."></canvas>
+<canvas id="oyun" role="img" aria-label="Mürit: Dergâh Simülatörü. Dokunarak oynanır."></canvas>
 <div id="acilis"><div id="durum">Çay demleniyor…</div><div id="yol"><div id="cubuk"></div></div></div>
-<script src="ayar.js"></script>
-<script src="sozler.js"></script>
-<script src="olaylar.js"></script>
-<script src="harita.js"></script>
-<script src="kalem.js"></script>
-<script src="kayitlar.js"></script>
-<script src="ses.js"></script>
-<script src="motor.js"></script>
-<script src="sohbet.js"></script>
-<script src="cesit-soz.js"></script>
-<script src="aksam.js"></script>
-<script src="dukkan.js"></script>
-<script src="cuzdan.js"></script>
-<script src="takim.js"></script>
-<script src="tanit.js"></script>
-<script src="kafile.js"></script>
-<script src="hikaye.js"></script>
-<script src="isler.js"></script>
-<script src="hayir.js"></script>
-<script src="elisi.js"></script>
-<script src="gunler.js"></script>
-<script src="dugun.js"></script>
-<script src="cesit.js"></script>
-<script src="ekler.js"></script>
-<script src="oyun.js"></script>
+<script>
+// Dil: ayarlardan seçilen, yoksa telefonun dili. İngilizce dosyalar en/ klasöründe (dil/uret.js üretir).
+var DOSYA = 'ayar sozler olaylar harita kalem kayitlar ses motor sohbet cesit-soz aksam dukkan cuzdan takim tanit kafile hikaye isler hayir elisi gunler dugun cesit ekler oyun', DIL = (function () { try { var d = localStorage.getItem('murit-dil'); if (d === 'tr' || d === 'en') return d; } catch (e) {} return /^tr/i.test(window.TELEFON_DILI || navigator.language || 'tr') ? 'tr' : 'en'; })();
+document.documentElement.lang = DIL; if (DIL === 'en') { document.getElementById('durum').textContent = 'Brewing tea…'; document.getElementById('oyun').setAttribute('aria-label', 'Mürit: Dervish Lodge Sim. A game played by touch.'); }
+DOSYA.split(' ').forEach(function (f) { var s = document.createElement('script'); s.async = false; s.src = (DIL === 'en' && !/^(harita|kalem|kayitlar)$/.test(f) ? 'en/' : '') + f + '.js'; document.body.appendChild(s); });
+</script>
 </body>
 </html>

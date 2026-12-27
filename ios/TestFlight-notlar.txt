@@ -1,2 +1,4 @@
-İlk mağaza sürümü
-• Görünüşler bölümü bu sürümde yok, satışla birlikte sonraki güncellemede gelecek.
+İngilizce dil seçeneği
+• Oyunun tamamı İngilizce de oynanıyor: konuşmalar, menüler, görevler, tabelalar.
+• Dili değiştirmek için dişliye bas, en alttaki English / Türkçe yazısına dokun.
+• Telefonu Türkçe olmayanda oyun İngilizce açılır.

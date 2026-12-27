@@ -17,8 +17,8 @@ function boyutla() {
   tuval.width = Math.round(W * olcek * k); tuval.height = Math.round(H * olcek * k);
 }
 // ---- resimler ----
-const RES = {}, bekleyen = {};
-function yukle(ad) { return bekleyen[ad] = bekleyen[ad] || new Promise((ok, no) => { const i = new Image(); i.onload = () => { const son = () => { RES[ad] = i; ok(i); }; i.decode ? i.decode().then(son, son) : son(); }; i.onerror = () => { delete bekleyen[ad]; no(new Error(ad)); }; i.src = 'img/' + ad + '.webp'; }); }
+const RES = {}, bekleyen = {}, YAZILI = /^(d_.+|carsi|kisi2|e_(baharat|manav|berber))$/; // içinde yazı olan resimler, İngilizceleri en/img'de (dil/resim.py)
+function yukle(ad) { return bekleyen[ad] = bekleyen[ad] || new Promise((ok, no) => { const i = new Image(); i.onload = () => { const son = () => { RES[ad] = i; ok(i); }; i.decode ? i.decode().then(son, son) : son(); }; i.onerror = () => { delete bekleyen[ad]; no(new Error(ad)); }; i.src = (DIL === 'en' && YAZILI.test(ad) ? 'en/' : '') + 'img/' + ad + '.webp'; }); }
 // parça çiz: (x,y) parçanın çapası
 function sp(ad, x, y, o) { sp_(YERINE[ad] || ad, x, y, o); const t = TK[ad]; if (t) sp_(t, x, y, o); } // takılı takımın deseni üstüne gelir
 function sp_(ad, x, y, o) {
@@ -34,7 +34,7 @@ function kagit(y, h, gece) { const i = RES[gece ? 'kagit_g' : 'kagit']; if (!i) 
 // ---- yazı ----
 const YAZI = { baslik: '"Laila Oyun"', govde: '"Laila Oyun Ince"', sayi: '"Baloo Oyun"' };
 const fnt = (z, f) => `${z}px ${YAZI[f || 'baslik']}, Georgia, serif`;
-function yaz(t, x, y, z, o = {}) { t = tirnak(t, o.f); c.font = fnt(z, o.f); c.textAlign = o.a || 'center'; c.textBaseline = 'alphabetic'; if (o.k) { c.lineJoin = 'round'; c.lineWidth = o.kw || 9; c.strokeStyle = o.k; c.strokeText(t, x, y); } c.fillStyle = o.c || Kalem.INK; c.fillText(t, x, y); }
+function yaz(t, x, y, z, o = {}) { t = tirnak(t, o.f); c.font = fnt(z, o.f); if (o.en) { const g = c.measureText(t).width; if (g > o.en) c.font = fnt(z * o.en / g, o.f); } /* o.en: en çok bu kadar yer, sığmazsa küçülür */ c.textAlign = o.a || 'center'; c.textBaseline = 'alphabetic'; if (o.k) { c.lineJoin = 'round'; c.lineWidth = o.kw || 9; c.strokeStyle = o.k; c.strokeText(t, x, y); } c.fillStyle = o.c || Kalem.INK; c.fillText(t, x, y); }
 const satirBellek = new Map();
 const tirnak = (t, f) => f === 'govde' && typeof t === 'string' ? t.replace(/“/g, '‘‘') : t; // ince yazı tipinde açılış tırnağı bozuk
 let denge_ = false;

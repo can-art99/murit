@@ -64,11 +64,16 @@ targets:
       - path: ../img
         type: folder
         buildPhase: resources
+      # İngilizce yazılar, dil/uret.js üretir
+      - path: ../en
+        type: folder
+        buildPhase: resources
     info:
       path: Murit/Info.plist
       properties:
         CFBundleDisplayName: Mürit
         CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.games

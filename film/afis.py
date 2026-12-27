@@ -24,7 +24,7 @@ def main(sec):
             if sec and no not in sec: continue
             R=[]
             for ad,k in sh:
-                y=f'magaza/ham-{ad}{k}.png'
+                y=f'magaza/ham-{DIL}-{ad}{k}.png'
                 if not os.path.exists(y):
                     g,_=ac(br,'g'); g.add_script_tag(path='/home/claude/film/gorsel.js'); open(y,'wb').write(base64.b64decode(g.evaluate("([a,k])=>gorsel(a,k)",[ad,k]))); g.close()
                 R.append(base64.b64encode(open(y,'rb').read()).decode())

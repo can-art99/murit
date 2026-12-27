@@ -4,7 +4,7 @@ name: Mürit iPhone
 on:
   push:
     branches: [main]
-    paths: ['index.html', '*.js', 'img/**', 'ios/**', '.github/workflows/ios.yml']
+    paths: ['index.html', '*.js', 'img/**', 'en/**', 'ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
     inputs:
       mac:
@@ -50,6 +50,7 @@ jobs:
           cmp index.html "$app/index.html"
           for f in *.js; do cmp "$f" "$app/$f"; done
           diff -r img "$app/img"
+          diff -r en "$app/en"
           test -s "$app/Assets.car"
           plutil -p "$app/Info.plist"
       - name: Satın almayı sahte mağazayla dene

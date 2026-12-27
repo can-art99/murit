@@ -5,7 +5,7 @@ F={'store':dict(vw=540,vh=1170,st=50,sb=22,w=886,h=1920),'sosyal':dict(vw=540,vh
 IK='data:image/png;base64,'+base64.b64encode(open('/home/claude/murit-repo/ios/Murit/Assets.xcassets/AppIcon.appiconset/Icon.png','rb').read()).decode()
 def ac(br,f):
     f=F[f]; g=br.new_page(viewport={'width':f['vw'],'height':f['vh']},device_scale_factor=2); g.on('pageerror',lambda e:print('HATA',str(e)[:400],flush=True))
-    g.goto('http://localhost:8123/murit-repo/index.html'); g.wait_for_function("document.getElementById('acilis').hidden && RES.oda22",timeout=90000)
+    g.add_init_script("localStorage.setItem('murit-dil','%s')"%os.environ.get('DIL','TR').lower()); g.goto('http://localhost:8123/murit-repo/index.html'); g.wait_for_function("document.getElementById('acilis').hidden && RES.oda22",timeout=90000)
     g.evaluate("([a,b])=>{const q=document.getElementById('pay');q.style.paddingTop=a+'px';q.style.paddingBottom=b+'px';boyutla()}",[f['st'],f['sb']])
     for s in ('kayit.js','cekimler.js','cekimler2.js'):
         if os.path.exists('/home/claude/film/'+s): g.add_script_tag(path='/home/claude/film/'+s)

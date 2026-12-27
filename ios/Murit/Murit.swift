@@ -62,6 +62,9 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.allowsInlineMediaPlayback = true
         ayar.userContentController.add(context.coordinator, name: "titre")
         ayar.userContentController.add(context.coordinator, name: "satis")
+        // Telefonun dili: oyun Türkçe telefonda Türkçe, öbürlerinde İngilizce açılır (index.html bakar)
+        let dil = (Locale.preferredLanguages.first ?? "tr").lowercased().hasPrefix("tr") ? "tr" : "en"
+        ayar.userContentController.addUserScript(WKUserScript(source: "window.TELEFON_DILI='\(dil)'", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         #if DEBUG
         ayar.userContentController.addUserScript(WKUserScript(
             source: "window.hataListesi=[];addEventListener('error',e=>hataListesi.push(String(e.message)));addEventListener('unhandledrejection',e=>hataListesi.push(String(e.reason)));{const w=console.warn;console.warn=(...a)=>{hataListesi.push(a.join(' '));w(...a)}}",
