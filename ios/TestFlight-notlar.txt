@@ -1,4 +1,2 @@
-Hatırlatma bildirimleri
-• Oyuna 1, 3 ve 7 gün girmeyince birer haber gelir. Sözü kaldığın yere göre değişir.
-• İzni 3. günün sabahında sorar. Beklemeden denemek için dişliye bas, Bildirim düğmesine dokun: izin verince ilk selam hemen düşer.
-• Gece gelmez, aynı düğmeden kapanır.
+Dil düzeltmesi
+• Dili değiştirince sabah haberleri de yeni dile geçiyor. Eski dilde kalan yazı olmuyor.
