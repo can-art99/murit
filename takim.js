@@ -32,7 +32,7 @@ const Satis = {
   hak(L) { this.alinan = new Set(L); ayarYaz('-hak', JSON.stringify(L)); Takim.uygula(); },
   sonuc(kod, d) {
     this.isle = null; if (d === 'oldu') { const [tur, id] = kod.split('.').slice(-2); this.soyle('Hayrını gör, senin oldu'); if (GOR[tur]) Takim.giy(tur, id); }
-    else this.soyle({ vazgecti: '', bekliyor: 'Onay bekleniyor, gelince kendiliğinden açılır', geri: 'Satın aldıkların geri geldi', geriyok: 'Bu hesapta satın alım bulunamadı' }[d] ?? 'Satın alma tamamlanamadı, para çekilmedi');
+    else this.soyle({ vazgecti: '', bekliyor: 'Onay bekleniyor, gelince kendiliğinden açılır', geri: 'Satın aldıkların geri geldi', geriyok: 'Bu hesapta satın alım bulunamadı' }[d] ?? 'Satın alma tamamlanamadı, biraz sonra tekrar dene');
   },
 };
 const Takim = {
