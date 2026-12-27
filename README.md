@@ -1,4 +1,4 @@
-# Mürit Simülatörü
+# Mürit: Dergâh Simülatörü
 
 Dikey, telefonda oynanan bir mahalle dergâhı oyunu. Sabah çay, öğlen sofra ve çarşı, ikindi kapıyı çalanlar, gece kasası. Oyuncunun seçimleri müritmetreyi ve mahalleyi değiştirir.
 

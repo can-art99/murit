@@ -1,2 +1,2 @@
-Mağaza için hazırlık sürümü
-• Sürüm numarası 1.0.0 oldu. Oyunda başka değişiklik yok.
+Yeni ad
+• Açılış ekranında artık "Mürit: Dergâh Simülatörü" yazıyor.
