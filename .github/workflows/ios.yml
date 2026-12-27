@@ -55,9 +55,9 @@ jobs:
       - name: Satın almayı sahte mağazayla dene
         timeout-minutes: 40
         run: |
-          set -uo pipefail
-          # Sahte mağaza bazı simülatör sürümlerinde ürün yüklemiyor: yeniden eskiye her iOS sürümünde denenir, birinde hepsi geçmeli
-          xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];[print(k.split('.')[-1],next(x['udid'] for x in d[k] if x['name'].startswith('iPhone'))) for k in sorted(d,reverse=True) if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])]" > "$RUNNER_TEMP/simler"
+          set +e -uo pipefail
+          # Sahte mağaza iOS 26.3-26.5 simülatörlerinde bozuk (Apple FB22237318): eskiden yeniye her iOS sürümünde denenir, birinde hepsi geçmeli
+          xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];[print(k.split('.')[-1],next(x['udid'] for x in d[k] if x['name'].startswith('iPhone'))) for k in sorted(d) if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])]" > "$RUNNER_TEMP/simler"
           cat "$RUNNER_TEMP/simler"
           while read -r surum id; do
             echo "== $surum"
@@ -67,7 +67,7 @@ jobs:
           done < "$RUNNER_TEMP/simler"
           exit 1
       - name: Simülatörde bütün ekranları aç ve görüntüsünü al
-        if: always()
+        if: github.event_name == 'push'
         continue-on-error: true
         timeout-minutes: 25
         run: |
