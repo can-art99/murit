@@ -15,17 +15,28 @@ env:
   BUNDLE_ID: com.canart99.murit
 jobs:
   derle:
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: macos-15-intel # macos-26 sırası çok uzun
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: ~/xg
+          key: xcodegen-macos-15-intel
       - name: Projeyi oluştur
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
         run: |
+          set -euo pipefail
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)"
           xcodebuild -version
-          command -v xcodegen || brew install xcodegen
-          cd ios && xcodegen generate
+          if ! ~/xg/bin/xcodegen --version; then
+            command -v xcodegen || brew install xcodegen
+            rm -rf ~/xg && cp -RL "$(brew --prefix xcodegen)" ~/xg
+          fi
+          cd ios && ~/xg/bin/xcodegen generate
       - name: Derle ve içindeki oyunu denetle
         run: |
           set -euo pipefail

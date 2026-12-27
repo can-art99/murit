@@ -59,7 +59,7 @@ URUN = [
     ("takim.gece", "Gece Takımı", "Ay, yıldız ve altın işlemeli servis takımı", 49.99),
     ("takim.karpuz", "Karpuz Takımı", "Karpuz desenli çay ve sofra takımı", 49.99),
     ("kedi.sarman", "Sarman Kedi", "Dergâhın kedisi turuncu bir sarman olur", 29.99),
-    ("kedi.komur", "Kömür Kedi", "Dergâhın kedisi simsiyah Kömür olur", 29.99),
+    ("kedi.komur", "Kömür Kedi", "Dergâhın kedisi koyu gri Kömür olur", 29.99),
     ("kedi.pamuk", "Pamuk Kedi", "Dergâhın kedisi bembeyaz Pamuk olur", 29.99),
     ("kedi.tekir", "Tekir Kedi", "Dergâhın kedisi çizgili bir tekir olur", 29.99),
     ("ev.gul", "Gül Kurusu Dergâh", "Gül kurusu ev, avluda çiçek açmış ağaç", 49.99),
