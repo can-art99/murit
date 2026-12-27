@@ -1,180 +1,192 @@
 {
- "identifier": "4D555249",
- "nonRenewingSubscriptions": [],
- "products": [
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000000",
-   "localizations": [
-    {
-     "description": "Lale Takımı",
-     "displayName": "Lale Takımı",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.takim.lale",
-   "referenceName": "Lale Takımı",
-   "type": "NonConsumable"
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
   },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000001",
-   "localizations": [
+  "identifier": "4D555249",
+  "nonRenewingSubscriptions": [],
+  "products": [
     {
-     "description": "Telkâri Takımı",
-     "displayName": "Telkâri Takımı",
-     "locale": "tr"
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100000",
+      "localizations": [
+        {
+          "description": "Lale Takımı",
+          "displayName": "Lale Takımı",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.takim.lale",
+      "referenceName": "Lale Takımı",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100001",
+      "localizations": [
+        {
+          "description": "Telkâri Takımı",
+          "displayName": "Telkâri Takımı",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.takim.telkari",
+      "referenceName": "Telkâri Takımı",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100002",
+      "localizations": [
+        {
+          "description": "Gece Takımı",
+          "displayName": "Gece Takımı",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.takim.gece",
+      "referenceName": "Gece Takımı",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100003",
+      "localizations": [
+        {
+          "description": "Karpuz Takımı",
+          "displayName": "Karpuz Takımı",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.takim.karpuz",
+      "referenceName": "Karpuz Takımı",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6A100004",
+      "localizations": [
+        {
+          "description": "Sarman",
+          "displayName": "Sarman",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.kedi.sarman",
+      "referenceName": "Sarman",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6A100005",
+      "localizations": [
+        {
+          "description": "Kömür",
+          "displayName": "Kömür",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.kedi.komur",
+      "referenceName": "Kömür",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6A100006",
+      "localizations": [
+        {
+          "description": "Pamuk",
+          "displayName": "Pamuk",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.kedi.pamuk",
+      "referenceName": "Pamuk",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6A100007",
+      "localizations": [
+        {
+          "description": "Tekir",
+          "displayName": "Tekir",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.kedi.tekir",
+      "referenceName": "Tekir",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100008",
+      "localizations": [
+        {
+          "description": "Gül Kurusu Dergâh",
+          "displayName": "Gül Kurusu Dergâh",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.ev.gul",
+      "referenceName": "Gül Kurusu Dergâh",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A100009",
+      "localizations": [
+        {
+          "description": "Limon Dergâh",
+          "displayName": "Limon Dergâh",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.ev.limon",
+      "referenceName": "Limon Dergâh",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "6A10000A",
+      "localizations": [
+        {
+          "description": "Lavanta Dergâh",
+          "displayName": "Lavanta Dergâh",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.ev.lavanta",
+      "referenceName": "Lavanta Dergâh",
+      "type": "NonConsumable"
     }
-   ],
-   "productID": "com.canart99.murit.takim.telkari",
-   "referenceName": "Telkâri Takımı",
-   "type": "NonConsumable"
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
   },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000002",
-   "localizations": [
-    {
-     "description": "Gece Takımı",
-     "displayName": "Gece Takımı",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.takim.gece",
-   "referenceName": "Gece Takımı",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000003",
-   "localizations": [
-    {
-     "description": "Karpuz Takımı",
-     "displayName": "Karpuz Takımı",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.takim.karpuz",
-   "referenceName": "Karpuz Takımı",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "29.99",
-   "familyShareable": false,
-   "internalID": "10000004",
-   "localizations": [
-    {
-     "description": "Sarman",
-     "displayName": "Sarman",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.kedi.sarman",
-   "referenceName": "Sarman",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "29.99",
-   "familyShareable": false,
-   "internalID": "10000005",
-   "localizations": [
-    {
-     "description": "Kömür",
-     "displayName": "Kömür",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.kedi.komur",
-   "referenceName": "Kömür",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "29.99",
-   "familyShareable": false,
-   "internalID": "10000006",
-   "localizations": [
-    {
-     "description": "Pamuk",
-     "displayName": "Pamuk",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.kedi.pamuk",
-   "referenceName": "Pamuk",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "29.99",
-   "familyShareable": false,
-   "internalID": "10000007",
-   "localizations": [
-    {
-     "description": "Tekir",
-     "displayName": "Tekir",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.kedi.tekir",
-   "referenceName": "Tekir",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000008",
-   "localizations": [
-    {
-     "description": "Gül Kurusu Dergâh",
-     "displayName": "Gül Kurusu Dergâh",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.ev.gul",
-   "referenceName": "Gül Kurusu Dergâh",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000009",
-   "localizations": [
-    {
-     "description": "Limon Dergâh",
-     "displayName": "Limon Dergâh",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.ev.limon",
-   "referenceName": "Limon Dergâh",
-   "type": "NonConsumable"
-  },
-  {
-   "displayPrice": "49.99",
-   "familyShareable": false,
-   "internalID": "10000010",
-   "localizations": [
-    {
-     "description": "Lavanta Dergâh",
-     "displayName": "Lavanta Dergâh",
-     "locale": "tr"
-    }
-   ],
-   "productID": "com.canart99.murit.ev.lavanta",
-   "referenceName": "Lavanta Dergâh",
-   "type": "NonConsumable"
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
   }
- ],
- "settings": {
-  "_locale": "tr",
-  "_storefront": "TUR"
- },
- "subscriptionGroups": [],
- "version": {
-  "major": 3,
-  "minor": 0
- }
 }

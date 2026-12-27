@@ -111,5 +111,8 @@ schemes:
         MuritTests: [test]
     test:
       targets: [MuritTests]
+    run:
+      config: Debug
+      storeKitConfiguration: Tests/Murit.storekit
     archive:
       config: Release

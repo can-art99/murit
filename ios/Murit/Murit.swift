@@ -9,13 +9,21 @@ struct MuritApp: App {
         // Telefon sessizdeyken oyun da susar, arkada çalan müziği kesmez.
         try? AVAudioSession.sharedInstance().setCategory(.ambient)
     }
+    private var oyun: some View {
+        OyunGorunumu()
+            .ignoresSafeArea()
+            .statusBarHidden(true)
+            .persistentSystemOverlays(.hidden)
+            .defersSystemGestures(on: .all)
+    }
     var body: some Scene {
         WindowGroup {
-            OyunGorunumu()
-                .ignoresSafeArea()
-                .statusBarHidden(true)
-                .persistentSystemOverlays(.hidden)
-                .defersSystemGestures(on: .all)
+            #if DEBUG
+            // Satın alma denemesinde oyun açılmaz, gerçek mağazaya bağlanıp sahte mağazayı bozmasın.
+            if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil { Color.clear } else { oyun }
+            #else
+            oyun
+            #endif
         }
     }
 }
