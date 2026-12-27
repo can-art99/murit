@@ -1,6 +1,7 @@
 """App Store sayfasının metinleri ve seçenekleri. asc_magaza.py bunları yazar."""
-ALT = "Dergâh hayatı simülatörü"
-ANAHTAR = "derviş,tekke,zikir,ney,çay,çarşı,esnaf,mini oyun,hikâye,ritim,komik,mahalle,türkçe,internetsiz,kedi"
+AD = "Mürit: Dergâh Simülatörü"
+ALT = "Para kazana mı, cebe mi?"
+ANAHTAR = "derviş,tekke,zikir,ney,çay,çarşı,esnaf,mini oyun,hikâye,ritim,komik,mahalle,dergah,internetsiz,kedi"
 TANITIM = "Sabah çayı, öğle çarşısı, akşam halkası derken gece kasası açılır: para kazana mı, cebe mi? Karar senin, müritmetre her şeyi yazıyor."
 ACIKLAMA = """Dergâhın yeni müridi sensin. Çayı demle, çarşıyı dolaş, akşam halkada ritmi tut. Gece olunca kasanın başına otur ve karar ver: Para kazana mı, cebe mi?
 

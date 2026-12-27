@@ -26,6 +26,7 @@ def sayfa(n):
 inf = next(x for x in call("GET", f"/apps/{app}/appInfos")["data"] if x["attributes"]["state"] == "PREPARE_FOR_SUBMISSION")["id"]
 sur = next(x for x in call("GET", f"/apps/{app}/appStoreVersions")["data"] if x["attributes"]["appVersionState"] == "PREPARE_FOR_SUBMISSION")["id"]
 il = call("GET", f"/appInfos/{inf}/appInfoLocalizations")["data"][0]["id"]; sl = call("GET", f"/appStoreVersions/{sur}/appStoreVersionLocalizations")["data"][0]["id"]
+adim("ad", lambda: call("PATCH", f"/appInfoLocalizations/{il}", veri("appInfoLocalizations", il, dict(name=M.AD))) and M.AD)
 adim("alt başlık ve gizlilik adresi", lambda: call("PATCH", f"/appInfoLocalizations/{il}", veri("appInfoLocalizations", il, dict(subtitle=M.ALT, privacyPolicyUrl=sayfa("privacy.html")))) and None)
 adim("açıklama, anahtar kelime, destek", lambda: call("PATCH", f"/appStoreVersionLocalizations/{sl}", veri("appStoreVersionLocalizations", sl, dict(description=M.ACIKLAMA, keywords=M.ANAHTAR, promotionalText=M.TANITIM, supportUrl=sayfa("support.html"), marketingUrl=M.SITE))) and None)
 adim("kategori", lambda: call("PATCH", f"/appInfos/{inf}", veri("appInfos", inf, None, dict(primaryCategory=("appCategories", "GAMES"), primarySubcategoryOne=("appCategories", "GAMES_SIMULATION"), primarySubcategoryTwo=("appCategories", "GAMES_CASUAL")))) and None)
