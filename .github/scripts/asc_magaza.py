@@ -1,3 +1,4 @@
+import urllib.error
 """Mağaza sayfasını doldurur: metinler, görseller, video, yaş soruları, kategori, fiyat, ülkeler, derleme. İNCELEMEYE GÖNDERMEZ.
 Tekrar çalıştırılabilir: aynı olanı atlar. Metinler magaza/metin.py, görseller magaza-medya dalında."""
 import hashlib, os, sys, time, urllib.request
@@ -15,7 +16,12 @@ def veri(t, i=None, attr=None, rel=None):
     if rel: d["relationships"] = {k: {"data": v if isinstance(v, list) else {"type": v[0], "id": v[1]}} for k, v in rel.items()}
     return {"data": d}
 def oku(u):
-    with urllib.request.urlopen(u, timeout=120) as r: return r.read()
+    for i in range(12): # GitHub yoğunken 503 verebiliyor
+        try:
+            with urllib.request.urlopen(u, timeout=120) as r: return r.read()
+        except (urllib.error.URLError, TimeoutError):
+            if i == 11: raise
+            time.sleep(10)
 def sayfa(n):
     for i in range(20): # GitHub Pages birkaç dakikada yenilenir
         try:
