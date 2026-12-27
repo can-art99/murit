@@ -25,7 +25,10 @@ def sayfa(n):
     raise Hata("sayfa açılmıyor: " + n)
 inf = next(x for x in call("GET", f"/apps/{app}/appInfos")["data"] if x["attributes"]["state"] == "PREPARE_FOR_SUBMISSION")["id"]
 sur = next(x for x in call("GET", f"/apps/{app}/appStoreVersions")["data"] if x["attributes"]["appVersionState"] == "PREPARE_FOR_SUBMISSION")["id"]
-il = call("GET", f"/appInfos/{inf}/appInfoLocalizations")["data"][0]["id"]; sl = call("GET", f"/appStoreVersions/{sur}/appStoreVersionLocalizations")["data"][0]["id"]
+def dil(ust, ust_id, tur, rel, kod, attr={}): # dildeki kayıt, yoksa açılır
+    v = next((x["id"] for x in call("GET", f"/{ust}/{ust_id}/{tur}")["data"] if x["attributes"]["locale"] == kod), None)
+    return v or call("POST", f"/{tur}", veri(tur, None, dict(locale=kod, **attr), {rel: (ust, ust_id)}))["data"]["id"]
+il = dil("appInfos", inf, "appInfoLocalizations", "appInfo", "tr"); sl = dil("appStoreVersions", sur, "appStoreVersionLocalizations", "appStoreVersion", "tr")
 adim("ad", lambda: call("PATCH", f"/appInfoLocalizations/{il}", veri("appInfoLocalizations", il, dict(name=M.AD))) and M.AD)
 adim("alt başlık ve gizlilik adresi", lambda: call("PATCH", f"/appInfoLocalizations/{il}", veri("appInfoLocalizations", il, dict(subtitle=M.ALT, privacyPolicyUrl=sayfa("privacy.html")))) and None)
 adim("açıklama, anahtar kelime, destek", lambda: call("PATCH", f"/appStoreVersionLocalizations/{sl}", veri("appStoreVersionLocalizations", sl, dict(description=M.ACIKLAMA, keywords=M.ANAHTAR, promotionalText=M.TANITIM, supportUrl=sayfa("support.html"), marketingUrl=M.SITE))) and None)
@@ -62,7 +65,7 @@ def ulke():
          "included": [{"type": "territoryAvailabilities", "id": "${%s}" % k, "attributes": {"available": v}, "relationships": {"territory": {"data": {"type": "territories", "id": k}}}} for k, v in L]}); return sum(v for _, v in L)
 adim("ülkeler", ulke)
 HAM = "https://raw.githubusercontent.com/can-art99/murit/magaza-medya/"
-def yukle(tur, set_, alan, deger, dosyalar, ek={}):
+def yukle(tur, set_, alan, deger, dosyalar, ek={}, sl=sl):
     s = next((x for x in call("GET", f"/appStoreVersionLocalizations/{sl}/{set_}")["data"] if x["attributes"][alan] == deger), None) or call("POST", f"/{set_}", veri(set_, None, {alan: deger}, dict(appStoreVersionLocalization=("appStoreVersionLocalizations", sl))))["data"]
     eski = {x["attributes"]["fileName"]: x for x in call("GET", f"/{set_}/{s['id']}/{tur}")["data"]}; sira = []
     for d in dosyalar:
@@ -84,4 +87,11 @@ def yukle(tur, set_, alan, deger, dosyalar, ek={}):
 for ek, sg, vg in (("69", "APP_IPHONE_67", "IPHONE_67"), ("63", "APP_IPHONE_61", "IPHONE_61")):
     adim("görseller " + ek, lambda: yukle("appScreenshots", "appScreenshotSets", "screenshotDisplayType", sg, [f"Murit-TR-{i}-{ek}.jpg" for i in range(1, 11)]))
     adim("video " + ek, lambda: yukle("appPreviews", "appPreviewSets", "previewType", vg, ["Murit-Tanitim-TR-2.mp4"], dict(mimeType="video/mp4", previewFrameTimeCode="00:00:00:20")))
+def ingilizce():
+    e = M.EN; i2 = dil("appInfos", inf, "appInfoLocalizations", "appInfo", "en-US", dict(name=e["ad"])); call("PATCH", f"/appInfoLocalizations/{i2}", veri("appInfoLocalizations", i2, dict(name=e["ad"], subtitle=e["alt"], privacyPolicyUrl=sayfa("privacy.html"))))
+    global s2; s2 = dil("appStoreVersions", sur, "appStoreVersionLocalizations", "appStoreVersion", "en-US")
+    call("PATCH", f"/appStoreVersionLocalizations/{s2}", veri("appStoreVersionLocalizations", s2, dict(description=e["aciklama"], keywords=e["anahtar"], promotionalText=e["tanitim"], supportUrl=sayfa("support.html"), marketingUrl=M.SITE))); return e["ad"]
+s2 = None; adim("İngilizce metinler", ingilizce)
+if s2:
+    for ek, sg in (("69", "APP_IPHONE_67"), ("63", "APP_IPHONE_61")): adim("İngilizce görseller " + ek, lambda: yukle("appScreenshots", "appScreenshotSets", "screenshotDisplayType", sg, [f"Murit-EN-{i}-{ek}.jpg" for i in range(1, 11)], sl=s2))
 print("SONUÇ", "sorunlu: " + ", ".join(sorun) if sorun else "hepsi yazıldı, incelemeye gönderilmedi"); sys.exit(bool(sorun))

@@ -67,3 +67,38 @@ URUN = [
     ("ev.lavanta", "Lavanta Dergâh", "Mor ev, avluda salkımlı ağaç", 49.99),
 ]
 URUN_NOT = "Cosmetic look only, no gameplay effect. Open the gear icon (top right) > \"Görünüşler\" > the \"%s\" tab. Tap the row to preview, tap the red price button to buy. Non-consumable, restorable with \"Satın alımı geri yükle\"."
+
+# İngilizce sayfa. Oyunun içi Türkçe olduğu açıkça yazılır.
+EN = dict(
+    ad="Mürit: Dervish Lodge Sim", alt="For the pot or your pocket?",
+    anahtar="turkish,tea,bazaar,rhythm,ney,sufi,cat,story,offline,village,cozy,funny,cooking,choices,mini games",
+    tanitim="Morning tea, noon bazaar, evening circle, and then the night's money: for the pot, or for your pocket? You choose. Note: in-game text is in Turkish.",
+    aciklama="""Please note: the text inside the game is in Turkish.
+
+You are the newest member of a neighbourhood dervish lodge. Brew the tea, walk the bazaar, keep the beat in the evening circle. When night falls, sit down with the day's money and decide: for the soup pot, or for your own pocket?
+
+The game never forces you. Ask kindly or push hard. Do good or cut corners. The mürit-meter keeps track of it all.
+
+A DAY AT THE LODGE
+Serve each guest the tea they like. Ladle out soup at noon, then choose which of 14 shops to visit. Lend a hand in the afternoon. In the evening, join the rhythm circle or give advice. At night, split the money four ways: pot, poor, repairs, pocket.
+
+18 MINI GAMES
+Wash carpets, fry sweets, match shoes, string beads, draw calligraphy, deliver boxes by bike, settle quarrels. Special days bring candles, storms and a wedding.
+
+JOIN THE CIRCLE
+Start on the frame drum, then move on to ney, kudüm, rebab and kanun. Hold the rhythm and the circle grows night after night.
+
+TREAT YOURSELF
+Clothes, glasses, instruments, things for your room, a crown for the cat.
+
+• New guests, questions and events every day
+• A house that gets prettier as you repair it
+• A warm, illustrated neighbourhood, and a cat
+• Plays offline, no ads, no account
+
+The whole game is free. Optional looks for the tea set, the cat and the house can be bought in the app. They only change appearance and give no advantage. You can preview each one before buying.
+
+Mürit is a work of fiction. Its characters and events are not connected to any real person, institution or community.""")
+URUN_EN = {"takim.lale": ("Tulip Tea Set", "White tea and soup set with red tulips"), "takim.telkari": ("Filigree Tea Set", "Silver swirls with turquoise stones"), "takim.gece": ("Night Tea Set", "Moon, stars and gold on deep blue"), "takim.karpuz": ("Watermelon Tea Set", "Tea and soup set with a watermelon look"),
+    "kedi.sarman": ("Sarman the Cat", "The lodge cat becomes an orange tabby"), "kedi.komur": ("Kömür the Cat", "The lodge cat becomes dark grey"), "kedi.pamuk": ("Pamuk the Cat", "The lodge cat becomes snow white"), "kedi.tekir": ("Tekir the Cat", "The lodge cat becomes a brown tabby"),
+    "ev.gul": ("Rose Lodge", "Dusty rose house with a blossoming tree"), "ev.limon": ("Lemon Lodge", "Yellow house with a fresh green tree"), "ev.lavanta": ("Lavender Lodge", "Purple house with a wisteria tree")}

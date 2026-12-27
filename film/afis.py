@@ -13,6 +13,8 @@ A=[ # sahne:kare, başlık, renk, zemin, kedi süsü
  ('8',[('dugun',40)],['Avluda düğün,','gecede kandil'],[KR,SA],LAC,['cingirak'],130),
  ('9',[('mm',1)],['Müritmetre','her şeyi görür'],[KR,SA],KIR,['takke','tasma'],950),
  ('10',[('kiyafet',40)],['Biraz da','kendine harca'],[KR,SA],TUR,['minder'],130)]
+DIL=os.environ.get('DIL','TR'); EN={'1': ['For the pot,', 'or your pocket?'], '2': ['Join the evening', 'rhythm circle'], '3': ['Ask kindly,', 'or push hard?'], '4': ['Start the day', 'with perfect tea'], '5': ['Lend a hand:', '18 mini games'], '6': ['Nobody leaves', 'the table hungry'], '7': ['Hear troubles,', 'give advice'], '8': ['Weddings and', 'candle nights'], '9': ['The mürit-meter', 'sees everything'], '10': ['Now and then,', 'treat yourself']}
+if DIL=='EN': A=[(a[0],a[1],EN[a[0]],*a[3:]) for a in A]
 def main(sec):
     from PIL import Image
     os.makedirs('magaza',exist_ok=True)
@@ -28,10 +30,10 @@ def main(sec):
                 R.append(base64.b64encode(open(y,'rb').read()).decode())
             g,_=ac(br,'g'); g.add_script_tag(path='/home/claude/film/gorsel.js')
             im=Image.open(io.BytesIO(base64.b64decode(g.evaluate("([o,r])=>afis(o,r)",[dict(s=s,c=ren,z=z,sus=sus,kx=kx,kes=[585,600,560,560,400,700]),R])))).convert('RGB'); g.close()
-            assert im.size==(1320,2868); im.save(f'magaza/Murit-TR-{no}-69.jpg',quality=94,subsampling=0); im.resize((1206,2622),Image.LANCZOS).save(f'magaza/Murit-TR-{no}-63.jpg',quality=94,subsampling=0)
+            assert im.size==(1320,2868); im.save(f'magaza/Murit-{DIL}-{no}-69.jpg',quality=94,subsampling=0); im.resize((1206,2622),Image.LANCZOS).save(f'magaza/Murit-{DIL}-{no}-63.jpg',quality=94,subsampling=0)
     w=390; S=Image.new('RGB',(5*(w+8),2*(848+8)),'#eee')
     for j,a in enumerate(A):
-        f=f'magaza/Murit-TR-{a[0]}-69.jpg'
+        f=f'magaza/Murit-{DIL}-{a[0]}-69.jpg'
         if os.path.exists(f): S.paste(Image.open(f).resize((w,848)),(j%5*(w+8),j//5*856))
-    S.save('magaza/hepsi.png')
+    S.save(f'magaza/hepsi-{DIL}.png')
 main(sys.argv[1:])

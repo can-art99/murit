@@ -20,9 +20,10 @@ for kod, ad, acik, tl in M.URUN:
         at = dict(name=ad, reviewNote=M.URUN_NOT % tur, familySharable=False)
         if pid in var: i = var[pid]["id"]; call("PATCH", f"/v2/inAppPurchases/{i}", {"data": {"type": "inAppPurchases", "id": i, "attributes": dict(name=ad, reviewNote=at["reviewNote"])}})
         else: i = call("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases", "attributes": dict(at, productId=pid, inAppPurchaseType="NON_CONSUMABLE"), "relationships": {"app": tek("apps", app)}}})["data"]["id"]
-        l = next((x for x in call("GET", f"/v2/inAppPurchases/{i}/inAppPurchaseLocalizations")["data"] if x["attributes"]["locale"] == "tr"), None)
-        if not l: call("POST", "/inAppPurchaseLocalizations", {"data": {"type": "inAppPurchaseLocalizations", "attributes": dict(name=ad, description=acik, locale="tr"), "relationships": {"inAppPurchaseV2": tek("inAppPurchases", i)}}})
-        elif (l["attributes"]["name"], l["attributes"]["description"]) != (ad, acik): call("PATCH", f"/inAppPurchaseLocalizations/{l['id']}", {"data": {"type": "inAppPurchaseLocalizations", "id": l["id"], "attributes": dict(name=ad, description=acik)}})
+        for dl, ad_, ac_ in (("tr", ad, acik), ("en-US", *M.URUN_EN[kod])):
+          l = next((x for x in call("GET", f"/v2/inAppPurchases/{i}/inAppPurchaseLocalizations")["data"] if x["attributes"]["locale"] == dl), None)
+          if not l: call("POST", "/inAppPurchaseLocalizations", {"data": {"type": "inAppPurchaseLocalizations", "attributes": dict(name=ad_, description=ac_, locale=dl), "relationships": {"inAppPurchaseV2": tek("inAppPurchases", i)}}})
+          elif (l["attributes"]["name"], l["attributes"]["description"]) != (ad_, ac_): call("PATCH", f"/inAppPurchaseLocalizations/{l['id']}", {"data": {"type": "inAppPurchaseLocalizations", "id": l["id"], "attributes": dict(name=ad_, description=ac_)}})
         call("POST", "/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": False}, "relationships": {"inAppPurchase": tek("inAppPurchases", i), "availableTerritories": {"data": [{"type": "territories", "id": u} for u in ulke]}}}})
         N = call("GET", f"/v2/inAppPurchases/{i}/pricePoints", **{"filter[territory]": "TUR", "limit": 8000})["data"]
         n = min(N, key=lambda x: abs(float(x["attributes"]["customerPrice"]) - tl)); f = n["attributes"]["customerPrice"]
