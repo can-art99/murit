@@ -101,4 +101,30 @@ s2 = None; adim("İngilizce metinler", ingilizce)
 if s2:
     for ek, sg in (("69", "APP_IPHONE_67"), ("63", "APP_IPHONE_61")): adim("İngilizce görseller " + ek, lambda: yukle("appScreenshots", "appScreenshotSets", "screenshotDisplayType", sg, [f"Murit-EN-{i}-{ek}.jpg" for i in range(1, 11)], sl=s2))
     for ek, vg in (("69", "IPHONE_67"), ("63", "IPHONE_61")): adim("İngilizce video " + ek, lambda: yukle("appPreviews", "appPreviewSets", "previewType", vg, ["Murit-Tanitim-EN.mp4"], dict(mimeType="video/mp4", previewFrameTimeCode="00:00:00:20"), sl=s2))
+# iOS 27: sayfanın üstündeki geniş görsel ve arama sonucu görseli. Önce uygulamanın görsel kitaplığına yüklenir, sonra sürümün diline yerleştirilir
+kitaplik = {}
+def yerlestir(tur, dosya, dl):
+    b = oku(HAM + dosya); ad = dosya[:-4] + "-" + hashlib.md5(b).hexdigest()[:8] + ".png"
+    c = call("GET", f"/appStoreVersionLocalizations/{dl}/placements?include=image"); isim = {x["id"]: x["attributes"].get("fileName") for x in c.get("included", [])}
+    for x in c["data"]:
+        if x["attributes"].get("placementType") != tur: continue
+        if isim.get(((x["relationships"].get("image") or {}).get("data") or {}).get("id")) == ad: return "zaten var"
+        call("DELETE", f"/appAssetLibraryPlacements/{x['id']}")
+    if ad not in kitaplik:
+        lib = call("GET", f"/apps/{app}/assetLibrary")["data"]["id"]
+        r = call("POST", "/appAssetLibraryImages", veri("appAssetLibraryImages", None, dict(category="CREATIVE_ASSETS", fileName=ad, fileSize=len(b)), dict(assetLibrary=("appAssetLibraries", lib))))["data"]
+        for o in r["attributes"]["uploadOperations"]:
+            q = urllib.request.Request(o["url"], method=o["method"], data=b[o["offset"]:o["offset"] + o["length"]], headers={h["name"]: h["value"] for h in o["requestHeaders"]}); urllib.request.urlopen(q, timeout=300).read()
+        call("PATCH", f"/appAssetLibraryImages/{r['id']}", veri("appAssetLibraryImages", r["id"], dict(uploaded=True)))
+        for _ in range(40):
+            d = call("GET", f"/appAssetLibraryImages/{r['id']}")["data"]["attributes"].get("state")
+            if d not in ("AWAITING_UPLOAD", "UPLOAD_COMPLETE"): break
+            time.sleep(10)
+        if d != "PREPARE_FOR_SUBMISSION": raise Hata(f"görsel durumu {d}")
+        kitaplik[ad] = r["id"]
+    y = call("POST", "/appAssetLibraryPlacements", veri("appAssetLibraryPlacements", None, dict(placementType=tur), dict(appStoreVersionLocalization=("appStoreVersionLocalizations", dl), image=("appAssetLibraryImages", kitaplik[ad]))))["data"]
+    return y["attributes"].get("state") or "yerleşti"
+for ek, dl in (("TR", sl), ("EN", s2)):
+    if dl:
+        adim("üst görsel " + ek, lambda: yerlestir("PRODUCT_PAGE_HEADER_ASSET", "Murit-Ust.png", dl)); adim("arama görseli " + ek, lambda: yerlestir("APP_STORE_SEARCH_RESULTS_ASSET", f"Murit-Arama-{ek}.png", dl))
 print("SONUÇ", "sorunlu: " + ", ".join(sorun) if sorun else "hepsi yazıldı, incelemeye gönderilmedi"); sys.exit(bool(sorun))
