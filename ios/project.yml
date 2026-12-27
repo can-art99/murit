@@ -90,10 +90,26 @@ targets:
         SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+  MuritTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: Murit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.canart99.murit.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_STYLE: Automatic
 schemes:
   Murit:
     build:
       targets:
         Murit: all
+        MuritTests: [test]
+    test:
+      targets: [MuritTests]
     archive:
       config: Release

@@ -53,6 +53,7 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.allowsInlineMediaPlayback = true
         ayar.userContentController.add(context.coordinator, name: "titre")
+        ayar.userContentController.add(context.coordinator, name: "satis")
         #if DEBUG
         ayar.userContentController.addUserScript(WKUserScript(
             source: "window.hataListesi=[];addEventListener('error',e=>hataListesi.push(String(e.message)));addEventListener('unhandledrejection',e=>hataListesi.push(String(e.reason)));{const w=console.warn;console.warn=(...a)=>{hataListesi.push(a.join(' '));w(...a)}}",
@@ -75,6 +76,7 @@ struct OyunGorunumu: UIViewRepresentable {
 
     final class Koordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
+        private let magaza = Magaza()
         private let secim = UISelectionFeedbackGenerator()
         private let bildirim = UINotificationFeedbackGenerator()
         private let darbe: [String: UIImpactFeedbackGenerator] = [
@@ -83,6 +85,7 @@ struct OyunGorunumu: UIViewRepresentable {
 
         /// Oyundan gelen titreşim isteği. Motor her vuruştan sonra hazır tutulur, zikirde gecikme olmasın.
         func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
+            if ileti.name == "satis" { satis(ileti.body as? [String: Any] ?? [:]); return }
             guard let tur = ileti.body as? String else { return }
             switch tur {
             case "secim": secim.selectionChanged(); secim.prepare()
@@ -92,8 +95,35 @@ struct OyunGorunumu: UIViewRepresentable {
             }
         }
 
+        /// Oyundaki mağaza düğmeleri. Cevap yine oyuna, Satis nesnesine gider.
+        private func satis(_ istek: [String: Any]) {
+            let kod = istek["kod"] as? String ?? ""
+            Task { @MainActor in
+                switch istek["is"] as? String {
+                case "ac":
+                    oyuna("Satis.hak(l)", ["l": await magaza.haklar()])
+                    oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
+                case "urunler":
+                    oyuna("Satis.urunler(l)", ["l": await magaza.fiyatlar()])
+                case "al", "geri":
+                    let geri = istek["is"] as? String == "geri"
+                    guard geri || Magaza.kodlar.contains(kod) else { return }
+                    let sonuc = geri ? await magaza.geriYukle() : await magaza.al(kod)
+                    var haklar = await magaza.haklar()
+                    if sonuc == "oldu", !haklar.contains(kod) { haklar.append(kod) }
+                    oyuna("Satis.hak(l);Satis.sonuc(k,s)", ["l": haklar, "k": kod, "s": sonuc])
+                default: break
+                }
+            }
+        }
+
+        private func oyuna(_ js: String, _ veri: [String: Any]) {
+            web?.callAsyncJavaScript(js, arguments: veri, in: nil, in: .page, completionHandler: nil)
+        }
+
         override init() {
             super.init()
+            magaza.hakDegisti = { [weak self] l in self?.oyuna("Satis.hak(l)", ["l": l]) }
             let merkez = NotificationCenter.default
             merkez.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in self?.sesiUyandir() }
             merkez.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] not in
@@ -155,13 +185,14 @@ struct OyunGorunumu: UIViewRepresentable {
                  else if(sahne==='gece')git(Gece)
                  else if(sahne==='sayfa'){S.haber=[['yeni:mufettis',SOZ.haber.yeni.mufettis],['kazan',SOZ.haber.tabak(8)]];git(Sayfa)}
                  else if(sahne==='defter')Defter.ac(Sayfa);
+                 else if(sahne==='gorunus'){git(Sokak);await new Promise(r=>setTimeout(r,1500));Panel.ac('ayar');Takim.tb='kedi';Takim.hepsi();Panel.ac('takim');await new Promise(r=>setTimeout(r,1500));Takim.tak('sarman')}
                  else if(sahne==='ayarlar'||sahne==='basarim'){git(Sokak);await new Promise(r=>setTimeout(r,1500));Panel.ac(sahne==='ayarlar'?'ayar':'basari');for(const t of Object.keys(Titre.MS))Titre.yap(t)}
                 }else{S=S||yeniOyun();Kayit.yaz()}
                 await new Promise(r=>setTimeout(r,2500));
                 let kare=0;const t0=performance.now();await new Promise(r=>{const f=()=>{kare++;performance.now()-t0<3000?requestAnimationFrame(f):r()};f()});
                 return JSON.stringify({sahne,en:innerWidth,boy:innerHeight,dpr:devicePixelRatio,H,ust:Math.round(sT),alt:Math.round(sB),kareSn:Math.round(kare/3),
                  yaziTipi:document.fonts.check('40px "Laila Oyun"'),ses:Ses.durum(),resim:Object.keys(RES).length,
-                 titre:Titre.varMi(),kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
+                 titre:Titre.varMi(),satis:[Takim.satis,Satis.durum,Object.keys(Satis.fiyat).length,Takim.kul.kedi,Takim.v.kedi],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
                 """
                 webView.callAsyncJavaScript(js, arguments: ["sahne": sahne], in: nil, in: .page) { sonuc in
                     switch sonuc {

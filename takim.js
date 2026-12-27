@@ -1,5 +1,5 @@
 // GÖRÜNÜŞLER: çay ve sofra takımları, kediler, dergâhın hâli. Yalnız görünüş değişir, oyuna etkisi yoktur; istendiği an geri değiştirilir.
-// Yeni görünüş eklemek: cizim/takim-paket.py ya da cizim/gorunus-paket.py'ye renk, buraya satır. satis true olunca yalnız alınanlar takılır (satın alma ileride bağlanacak).
+// Yeni görünüş eklemek: cizim/takim-paket.py ya da cizim/gorunus-paket.py'ye renk, buraya satır. Yeni ücretli görünüş ayrıca ios/Murit/Magaza.swift, ios/Tests/Murit.storekit ve magaza/metin.py'ye eklenir.
 const TAKIM = [
   { id: 'mahalle', ad: 'Mahalle', t: 'Evin kendi takımı', renk: '#2a4fb5', kulp: '#ecac29' },
   { id: 'lale', ad: 'Lale', t: 'Beyaz üstüne kırmızı lale', renk: '#e23b32', kulp: '#2a55b8', cam: ['#2a55b8', '#2aa79c', '#e23b32'] },
@@ -16,11 +16,31 @@ const EVLER = [
 ];
 const TK = {}, YERINE = {}; // TK: resmin üstüne gelen desen, YERINE: resmin yerine çizilen; sp() bakar
 const GOR = { takim: { ad: 'Takım', L: TAKIM, on: 'takim_', not: 'Çayda ve sofrada kullandığın parçalar' }, kedi: { ad: 'Kedi', L: KEDILER, on: 'kedi_', not: 'Süsleri hangi kediyi seçersen onda kalır' }, ev: { ad: 'Dergâh', L: EVLER, on: 'ev_', not: 'Evin rengi ve avludaki ağaç' } };
+// SATIN ALMA: iPhone'da Apple'ın mağazasıyla konuşur (ios/Murit/Magaza.swift). Tarayıcıda köprü yoktur, görünüşlerin hepsi açık durur.
+const Satis = {
+  fiyat: {}, alinan: new Set(), durum: 'bekle', isle: null, not: '', nt: 0,
+  kopru: () => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.satis,
+  kod: (tur, id) => `com.canart99.murit.${tur}.${id}`,
+  gonder(is, kod) { const k = this.kopru(); if (k) k.postMessage({ is, kod: kod || '' }); },
+  oku() { Takim.satis = !!this.kopru(); if (!Takim.satis) return; try { this.alinan = new Set(JSON.parse(ayarOku('-hak', '[]'))); } catch (e) {} this.gonder('ac'); },
+  soyle(t) { this.not = t; this.nt = performance.now(); }, yazi() { return this.isle ? 'App Store açılıyor...' : this.not && performance.now() - this.nt < 6000 ? this.not : ''; },
+  tazele() { if (this.durum !== 'hazir') { this.durum = 'bekle'; this.gonder('urunler'); } },
+  al(tur, id) { if (this.isle) return; const k = this.kod(tur, id); if (!this.fiyat[k]) { this.soyle(this.durum === 'bekle' ? 'Fiyatlar geliyor, bir an bekle' : 'Mağazaya ulaşılamadı, internetini kontrol et'); this.tazele(); return; } this.isle = k; this.gonder('al', k); },
+  geri() { if (this.isle) return; this.isle = 'geri'; this.gonder('geri'); },
+  // iPhone'dan gelenler
+  urunler(L) { for (const [k, f] of L) this.fiyat[k] = f; this.durum = L.length ? 'hazir' : 'yok'; },
+  hak(L) { this.alinan = new Set(L); ayarYaz('-hak', JSON.stringify(L)); Takim.uygula(); },
+  sonuc(kod, d) {
+    this.isle = null; if (d === 'oldu') { const [tur, id] = kod.split('.').slice(-2); this.soyle('Hayrını gör, senin oldu'); if (GOR[tur]) Takim.giy(tur, id); }
+    else this.soyle({ vazgecti: '', bekliyor: 'Onay bekleniyor, gelince kendiliğinden açılır', geri: 'Satın aldıkların geri geldi', geriyok: 'Bu hesapta satın alım bulunamadı' }[d] ?? 'Satın alma tamamlanamadı, para çekilmedi');
+  },
+};
 const Takim = {
+  kul: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, ist: {}, // kul: gerçekten kullanılan; v: ekranda görünen (kilitli olan yalnız denenir)
   v: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, tb: 'takim', satis: false,
   get su() { return this.v.takim; }, set su(x) { this.v.takim = x; },
   bul: (id, tur = 'takim') => GOR[tur].L.find(t => t.id === id) || GOR[tur].L[0], cam() { return this.bul(this.su).cam; },
-  ilk: tur => GOR[tur].L[0].id, bende(id, tur = 'takim') { return !this.satis || id === this.ilk(tur); },
+  ilk: tur => GOR[tur].L[0].id, bende(id, tur = 'takim') { return !this.satis || id === this.ilk(tur) || Satis.alinan.has(Satis.kod(tur, id)); },
   kur(tur, id) {
     this.v[tur] = id; const bos = id === this.ilk(tur);
     if (tur === 'takim') { for (const k in TK) delete TK[k]; if (!bos) { for (const d of ['demlik', 'demlikA']) for (let z = 0; z < 3; z++) TK[d + z] = 'demlik@' + id; for (const k of ['semaver', 's_kazan', 's_kepce', 'tabak']) TK[k] = `${k}@${id}`; } }
@@ -28,12 +48,18 @@ const Takim = {
     for (const k in portreBellek) delete portreBellek[k]; kalipBellek.clear(); Halka.zemin = Dugun.zemin = null; // bir kez çizilip saklananlar yenilenir
   },
   yukle(tur, id) { return id === this.ilk(tur) ? Promise.resolve() : yukle(GOR[tur].on + id); },
-  oku() { for (const tur in GOR) { const id = ayarOku('-' + (tur === 'ev' ? 'dergah' : tur), this.ilk(tur)); if (id !== this.ilk(tur) && GOR[tur].L.some(t => t.id === id) && this.bende(id, tur)) this.yukle(tur, id).then(() => this.kur(tur, id)).catch(() => {}); } },
-  tak(id) { const tur = this.tb; if (!this.bende(id, tur)) return; ayarYaz('-' + (tur === 'ev' ? 'dergah' : tur), id); this.yukle(tur, id).then(() => this.kur(tur, id)).catch(() => {}); tur === 'kedi' ? Ses.miyav() : Ses.cam(.6); Ses.sevinc(); this.pop = 1; },
+  anahtar: tur => '-' + (tur === 'ev' ? 'dergah' : tur),
+  goster(tur, id) { this.ist[tur] = id; this.yukle(tur, id).then(() => { if (this.ist[tur] === id && this.v[tur] !== id) this.kur(tur, id); }).catch(() => {}); },
+  uygula() { for (const tur in GOR) { const id = ayarOku(this.anahtar(tur), this.ilk(tur)), k = GOR[tur].L.some(t => t.id === id) && this.bende(id, tur) ? id : this.ilk(tur); if (k !== this.kul[tur]) { this.kul[tur] = k; this.goster(tur, k); } } },
+  oku() { Satis.oku(); this.uygula(); },
+  geriAl() { for (const tur in GOR) if (this.v[tur] !== this.kul[tur] || (this.ist[tur] && this.ist[tur] !== this.kul[tur])) this.goster(tur, this.kul[tur]); }, // denenen kilitli görünüş panelden çıkınca bırakılır
+  giy(tur, id) { this.kul[tur] = id; ayarYaz(this.anahtar(tur), id); this.goster(tur, id); tur === 'kedi' ? Ses.miyav() : Ses.cam(.6); Ses.sevinc(); this.pop = 1; },
+  tak(id) { const tur = this.tb, al = id[0] === '$'; if (al) id = id.slice(1); if (Satis.isle) return; if (this.bende(id, tur)) return this.giy(tur, id); if (this.v[tur] !== id) { this.goster(tur, id); Ses.cam(.6); this.pop = 1; } if (al) Satis.al(tur, id); },
   hepsi() { for (const tur in GOR) for (const t of GOR[tur].L) if (tur === 'takim' || t.id !== this.ilk(tur)) yukle(GOR[tur].on + t.id).catch(() => {}); },
   // ---- panel ----
   Y(h) { const s = Math.min(1, h / 1640), u = 776 * s; return { s, u, rh: Math.min(166 * s, (h - u - 176 * s) / 5) }; },
-  hangi(p, y, h) { const { s, u, rh } = this.Y(h), i = Math.floor((p.y - y - u) / rh); if (Math.abs(p.y - y - 226 * s) < 46 * s) { const k = Math.floor((p.x - 75) / 310); if (k >= 0 && k < 3) return '@' + Object.keys(GOR)[k]; } const L = GOR[this.tb].L; return p.x > 90 && p.x < 990 && i >= 0 && i < L.length ? '#' + L[i].id : null; },
+  hangi(p, y, h) { const { s, u, rh } = this.Y(h), i = Math.floor((p.y - y - u) / rh); if (Math.abs(p.y - y - 226 * s) < 46 * s) { const k = Math.floor((p.x - 75) / 310); if (k >= 0 && k < 3) return '@' + Object.keys(GOR)[k]; } const L = GOR[this.tb].L; return p.x > 90 && p.x < 990 && i >= 0 && i < L.length ? (p.x > 700 && !this.bende(L[i].id, this.tb) ? '#$' : '#') + L[i].id : null; },
+  kilit(x, y, s, f) { c.save(); c.translate(x, y); c.scale(s, s); c.strokeStyle = f; c.fillStyle = f; c.lineWidth = 7; c.beginPath(); c.arc(0, -10, 13, Math.PI, 0); c.lineTo(13, 0); c.moveTo(-13, -10); c.lineTo(-13, 0); c.stroke(); c.beginPath(); c.roundRect(-22, -4, 44, 34, 7); c.fill(); c.restore(); },
   parca(ad, id, x, y, s) { if (id === 'mahalle') { if (ad !== 'demlik') return sp_(ad, x, y, { s }); return sp_('demlik@mahalle', x, y, { s }); } if (ad !== 'demlik') sp_(ad, x, y, { s }); sp_(`${ad}@${id}`, x, y, { s }); },
   takim(id, x, y, s) { // hepsi bir arada; (x,y) sofranın ortası
     const t = this.bul(id); c.save(); c.translate(x, y); c.scale(s, s); this.parca('semaver', id, -306, 60, .72); this.parca('s_kazan', id, 284, 60, .58); this.parca('s_kepce', id, 176, -160, .5);
@@ -47,10 +73,12 @@ const Takim = {
     else { c.save(); c.translate(540, y + 716 * s); c.scale(.835, .835); c.translate(-540, 0); sp_('gok', 0, -1080); sp_('avlu', 0, 0); if (hal().boya || this.v.ev !== 'eski') sp('ev_boya', 0, 0); sp('agac', 0, 0); c.restore(); }
   },
   ciz(y, h, bas) {
-    const { s, u, rh } = this.Y(h), G_ = GOR[this.tb]; this.pop = (this.pop || 0) * .9; yaz('Görünüşler', 540, y + 108 * s, 66 * s, { c: '#1b2f73' }); yaz(G_.not, 540, y + 156 * s, 31 * s, { f: 'govde', c: '#7a5a3a' });
+    const { s, u, rh } = this.Y(h), G_ = GOR[this.tb]; this.pop = (this.pop || 0) * .9; yaz('Görünüşler', 540, y + 108 * s, 66 * s, { c: '#1b2f73' }); { const n = Satis.yazi(); yaz(n || G_.not, 540, y + 156 * s, 31 * s, { f: 'govde', c: n ? '#ab2830' : '#7a5a3a' }); }
     Object.keys(GOR).forEach((k, i) => { const on = k === this.tb; c.save(); c.translate(230 + i * 310, y + 226 * s); c.scale(s, s); kitabeK(294, 84, on ? { f: '#2a9c96', sd: '#1a6663', icr: '#7fd4c4' } : { icr: '#dca32e' }); yaz(GOR[k].ad, 0, 12, 37, { c: on ? '#fff8e2' : '#1b2f73' }); c.restore(); });
     c.save(); c.beginPath(); c.roundRect(96, y + 284 * s, 888, 472 * s, 30); c.save(); c.clip(); this.onizle(y + 284 * s, s); c.restore(); c.beginPath(); c.roundRect(96, y + 284 * s, 888, 472 * s, 30); c.strokeStyle = Kalem.INK; c.lineWidth = 5; c.stroke(); c.restore();
-    G_.L.forEach((t, i) => { const Y = y + u + rh * (i + .5), su = t.id === this.v[this.tb], hh = rh - 12; c.save(); c.translate(540, Y); const z = bas === '#' + t.id ? .98 : 1; c.scale(z, z); c.fillStyle = su ? '#d8ece0' : 'rgba(255,250,236,.8)'; c.beginPath(); c.roundRect(-444, -hh / 2, 888, hh, 24); c.fill(); c.strokeStyle = su ? '#2a8f8a' : '#dca32e'; c.lineWidth = su ? 5 : 3; c.stroke(); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(-380, 0, hh * .34, 0, 7); c.fill(); c.fillStyle = t.renk; c.beginPath(); c.arc(-380, 0, hh * .34 - 5, 0, 7); c.fill(); if (t.cam) { c.fillStyle = t.cam[2] === t.renk ? '#fff4d8' : t.cam[2]; c.beginPath(); c.arc(-380, 0, hh * .14, 0, 7); c.fill(); }
-      yaz(t.ad, -308, -2 * s, 40 * s, { a: 'left', c: su ? '#1a6663' : '#1b2f73' }); yaz(t.t, -308, 34 * s, 28 * s, { a: 'left', f: 'govde', c: '#7a5a3a' }); yaz(su ? 'Kullanılıyor' : 'Kullan', 414, 12 * s, 32 * s, { a: 'right', c: su ? '#1a6663' : '#ab2830' }); c.restore(); });
+    G_.L.forEach((t, i) => { const Y = y + u + rh * (i + .5), su = t.id === this.kul[this.tb], bak = !su && t.id === this.v[this.tb], var_ = this.bende(t.id, this.tb), hh = rh - 12; c.save(); c.translate(540, Y); const z = bas === '#' + t.id ? .98 : 1, zp = bas === '#$' + t.id ? .94 : 1; c.scale(z, z); c.fillStyle = su ? '#d8ece0' : bak ? 'rgba(251,220,140,.75)' : 'rgba(255,250,236,.8)'; c.beginPath(); c.roundRect(-444, -hh / 2, 888, hh, 24); c.fill(); c.strokeStyle = su ? '#2a8f8a' : '#dca32e'; c.lineWidth = su || bak ? 5 : 3; c.stroke(); c.fillStyle = Kalem.INK; c.beginPath(); c.arc(-380, 0, hh * .34, 0, 7); c.fill(); c.fillStyle = t.renk; c.beginPath(); c.arc(-380, 0, hh * .34 - 5, 0, 7); c.fill(); if (t.cam) { c.fillStyle = t.cam[2] === t.renk ? '#fff4d8' : t.cam[2]; c.beginPath(); c.arc(-380, 0, hh * .14, 0, 7); c.fill(); }
+      yaz(t.ad, -308, -2 * s, 40 * s, { a: 'left', c: su ? '#1a6663' : '#1b2f73' }); yaz(t.t, -308, 34 * s, 28 * s, { a: 'left', f: 'govde', c: '#7a5a3a' }); if (var_) yaz(su ? 'Kullanılıyor' : 'Kullan', 414, 12 * s, 32 * s, { a: 'right', c: su ? '#1a6663' : '#ab2830' });
+      else { const f = Satis.fiyat[Satis.kod(this.tb, t.id)], ph = Math.min(92 * s, hh - 24); c.save(); c.translate(306, 0); c.scale(zp, zp); kitabeK(236, Math.round(ph), f ? { f: '#e4472c', sd: '#ab2830', icr: '#f9dd7d' } : { icr: '#dca32e' }); this.kilit(-84, 0, .62 * s, f ? '#fff8e2' : '#7a5a3a'); const m = f || (Satis.durum === 'bekle' ? '...' : 'Kilitli'); let z2 = 34 * s; c.font = fnt(z2); const g = c.measureText(m).width; if (g > 148) z2 *= 148 / g; yaz(m, 20, z2 * .35, z2, { c: f ? '#fff8e2' : '#7a5a3a' }); c.restore(); } c.restore(); });
+    if (this.v[this.tb] !== this.kul[this.tb]) { c.save(); c.translate(540, y + 716 * s); c.scale(s, s); kitabeK(330, 62, { icr: '#dca32e' }); yaz('Deniyorsun', 0, 11, 32, { c: '#ab2830' }); c.restore(); }
   },
 };
