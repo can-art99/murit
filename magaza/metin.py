@@ -1,6 +1,7 @@
 """App Store sayfasının metinleri ve seçenekleri. asc_magaza.py bunları yazar."""
 AD = "Mürit: Dergâh Simülatörü"
 ALT = "Para kazana mı, cebe mi?"
+SATIS = False  # 1.0 satın almasız çıkıyor; Takim.acik ile birlikte True yapılır
 ANAHTAR = "derviş,tekke,zikir,ney,çay,çarşı,esnaf,mini oyun,hikâye,ritim,komik,mahalle,dergah,internetsiz,kedi"
 TANITIM = "Sabah çayı, öğle çarşısı, akşam halkası derken gece kasası açılır: para kazana mı, cebe mi? Karar senin, müritmetre her şeyi yazıyor."
 ACIKLAMA = """Dergâhın yeni müridi sensin. Çayı demle, çarşıyı dolaş, akşam halkada ritmi tut. Gece olunca kasanın başına otur ve karar ver: Para kazana mı, cebe mi?
@@ -102,3 +103,9 @@ Mürit is a work of fiction. Its characters and events are not connected to any 
 URUN_EN = {"takim.lale": ("Tulip Tea Set", "White tea and soup set with red tulips"), "takim.telkari": ("Filigree Tea Set", "Silver swirls with turquoise stones"), "takim.gece": ("Night Tea Set", "Moon, stars and gold on deep blue"), "takim.karpuz": ("Watermelon Tea Set", "Tea and soup set with a watermelon look"),
     "kedi.sarman": ("Sarman the Cat", "The lodge cat becomes an orange tabby"), "kedi.komur": ("Kömür the Cat", "The lodge cat becomes dark grey"), "kedi.pamuk": ("Pamuk the Cat", "The lodge cat becomes snow white"), "kedi.tekir": ("Tekir the Cat", "The lodge cat becomes a brown tabby"),
     "ev.gul": ("Rose Lodge", "Dusty rose house with a blossoming tree"), "ev.limon": ("Lemon Lodge", "Yellow house with a fresh green tree"), "ev.lavanta": ("Lavender Lodge", "Purple house with a wisteria tree")}
+
+if not SATIS:
+    def _cikar(s, a, b): i = s.index(a); return s[:i] + s[s.index(b, i):]
+    ACIKLAMA = _cikar(ACIKLAMA, "Oyunun tamamı ücretsizdir.", "Mürit kurgu bir oyundur.")
+    EN["aciklama"] = _cikar(EN["aciklama"], "The whole game is free.", "Mürit is a work of fiction.")
+    NOT = _cikar(NOT, "IN-APP PURCHASES", "ABOUT THE THEME").replace("The game plays fully offline; a connection is needed only to buy or restore the optional looks.", "No in-app purchases in this version. The game plays fully offline.").replace(" Purchases are handled by Apple through StoreKit; there is no server.", "")

@@ -16,7 +16,7 @@ const MD = { menu: true, rk: 'com.canart99.murit.reklamsiz', kutu: null,
   izle(n) { let s = 5; this.kapat(); const d = this.kutu = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:14px;background:#1d1d24;color:#fff;text-align:center;font:22px/1.4 "Laila Oyun",Georgia,serif;padding:24px'; d.innerHTML = '<div style="border:3px dashed #8a8a99;border-radius:20px;padding:70px 34px">Reklam burada oynar<br><span style="font-size:16px;color:#b9b9c6">Gerçeği 15-30 saniye sürer</span></div><div id="rsay"></div>'; document.body.append(d); const say = () => { const e = document.getElementById('rsay'); if (!e) return; if (s) { e.textContent = `Ödüle ${s--} saniye`; setTimeout(say, 1000); } else { e.innerHTML = ''; const b = document.createElement('button'); b.textContent = `Kapat ve ${n} ₺ al`; b.style.cssText = 'min-height:52px;padding:0 26px;border-radius:14px;border:0;background:#e4472c;color:#fff8e2;font:inherit'; b.onclick = () => { this.kapat(); this.ver(n); }; e.append(b); } }; say(); },
 };
 {
-  const P = Panel, { yer, dugme, ciz, birak, ac } = P; Satis.kopru = () => MD; Takim.oku();
+  const P = Panel, { yer, dugme, ciz, birak, ac } = P; Takim.acik = true; Satis.kopru = () => MD; Takim.oku();
   P.ac = function (n) { if (n === 'deneme' && MD.menu) { MD.menu = false; n = 'mdene'; } ac.call(this, n); if (n === 'mdene') this.kok = 'mdene'; };
   P.yer = function () { yer.call(this); const h = this.su === 'mdene' ? 1180 : this.su === 'reklam' ? 1010 : 0; if (h) { this.h = h; this.y = sT + (H - sT - sB - h) / 2; } };
   P.dugme = function () { const { y, h } = this;

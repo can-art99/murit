@@ -1,5 +1,2 @@
-Görünüşler artık satılık
-• Ayarlar > Görünüşler: 4 çay takımı, 4 kedi ve 3 dergâh görünüşü.
-• Satıra dokununca ücretsiz denersin, kırmızı fiyat düğmesiyle alırsın. TestFlight’ta gerçek para çekilmez.
-• Sol altta "Satın alımı geri yükle" var.
-• Fiyat yerine "Kilitli" yazıyorsa App Store Connect’te ücretli uygulama sözleşmesi daha etkin değildir.
+İlk mağaza sürümü
+• Görünüşler bölümü bu sürümde yok, satışla birlikte sonraki güncellemede gelecek.

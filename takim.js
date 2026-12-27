@@ -36,6 +36,7 @@ const Satis = {
   },
 };
 const Takim = {
+  acik: false, // Görünüşler ilk mağaza sürümünde (1.0) gizli. Satışla birlikte 1.1'de true yapılacak; mağaza ve gizlilik metinleri de o zaman geri gelir (metin.py SATIS).
   kul: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, ist: {}, // kul: gerçekten kullanılan; v: ekranda görünen (kilitli olan yalnız denenir)
   v: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, tb: 'takim', satis: false,
   get su() { return this.v.takim; }, set su(x) { this.v.takim = x; },
@@ -51,7 +52,7 @@ const Takim = {
   anahtar: tur => '-' + (tur === 'ev' ? 'dergah' : tur),
   goster(tur, id) { this.ist[tur] = id; this.yukle(tur, id).then(() => { if (this.ist[tur] === id && this.v[tur] !== id) this.kur(tur, id); }).catch(() => {}); },
   uygula() { for (const tur in GOR) { const id = ayarOku(this.anahtar(tur), this.ilk(tur)), k = GOR[tur].L.some(t => t.id === id) && this.bende(id, tur) ? id : this.ilk(tur); if (k !== this.kul[tur]) { this.kul[tur] = k; this.goster(tur, k); } } },
-  oku() { Satis.oku(); this.uygula(); },
+  oku() { if (!this.acik) return; Satis.oku(); this.uygula(); },
   geriAl() { for (const tur in GOR) if (this.v[tur] !== this.kul[tur] || (this.ist[tur] && this.ist[tur] !== this.kul[tur])) this.goster(tur, this.kul[tur]); }, // denenen kilitli görünüş panelden çıkınca bırakılır
   giy(tur, id) { this.kul[tur] = id; ayarYaz(this.anahtar(tur), id); this.goster(tur, id); tur === 'kedi' ? Ses.miyav() : Ses.cam(.6); Ses.sevinc(); this.pop = 1; },
   tak(id) { const tur = this.tb, al = id[0] === '$'; if (al) id = id.slice(1); if (Satis.isle) return; if (this.bende(id, tur)) return this.giy(tur, id); if (this.v[tur] !== id) { this.goster(tur, id); Ses.cam(.6); this.pop = 1; } if (al) Satis.al(tur, id); },
