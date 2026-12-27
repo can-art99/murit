@@ -6,16 +6,21 @@ on:
     branches: [main]
     paths: ['index.html', '*.js', 'img/**', 'ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
+    inputs:
+      mac:
+        type: choice
+        options: [macos-15-intel, macos-26-intel, macos-15, macos-26]
+        default: macos-15-intel
 permissions:
   contents: read
 concurrency:
-  group: ios-${{ github.event_name }}
+  group: ios-${{ github.event_name }}-${{ inputs.mac }}
   cancel-in-progress: ${{ github.event_name == 'push' }}
 env:
   BUNDLE_ID: com.canart99.murit
 jobs:
   derle:
-    runs-on: macos-15-intel # macos-26 sırası çok uzun
+    runs-on: ${{ inputs.mac || 'macos-15-intel' }} # macos-26 sırası çok uzun
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +29,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/xg
-          key: xcodegen-macos-15-intel
+          key: xg-zip
       - name: Projeyi oluştur
         env:
           HOMEBREW_NO_AUTO_UPDATE: 1
