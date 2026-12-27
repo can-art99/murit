@@ -59,6 +59,8 @@ targets:
         buildPhase: resources
       - path: ../ekler.js
         buildPhase: resources
+      - path: ../bildirim.js
+        buildPhase: resources
       - path: ../oyun.js
         buildPhase: resources
       - path: ../img

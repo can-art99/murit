@@ -1,4 +1,4 @@
-İngilizce dil seçeneği
-• Oyunun tamamı İngilizce de oynanıyor: konuşmalar, menüler, görevler, tabelalar.
-• Dili değiştirmek için dişliye bas, en alttaki English / Türkçe yazısına dokun.
-• Telefonu Türkçe olmayanda oyun İngilizce açılır.
+Hatırlatma bildirimleri
+• Oyuna 1, 3 ve 7 gün girmeyince birer haber gelir. Sözü kaldığın yere göre değişir.
+• İzni 3. günün sabahında sorar. Beklemeden denemek için dişliye bas, Bildirim düğmesine dokun: izin verince ilk selam hemen düşer.
+• Gece gelmez, aynı düğmeden kapanır.

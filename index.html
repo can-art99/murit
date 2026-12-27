@@ -26,7 +26,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 <div id="acilis"><div id="durum">Çay demleniyor…</div><div id="yol"><div id="cubuk"></div></div></div>
 <script>
 // Dil: ayarlardan seçilen, yoksa telefonun dili. İngilizce dosyalar en/ klasöründe (dil/uret.js üretir).
-var DOSYA = 'ayar sozler olaylar harita kalem kayitlar ses motor sohbet cesit-soz aksam dukkan cuzdan takim tanit kafile hikaye isler hayir elisi gunler dugun cesit ekler oyun', DIL = (function () { try { var d = localStorage.getItem('murit-dil'); if (d === 'tr' || d === 'en') return d; } catch (e) {} return /^tr/i.test(window.TELEFON_DILI || navigator.language || 'tr') ? 'tr' : 'en'; })();
+var DOSYA = 'ayar sozler olaylar harita kalem kayitlar ses motor sohbet cesit-soz aksam dukkan cuzdan takim tanit kafile hikaye isler hayir elisi gunler dugun cesit ekler bildirim oyun', DIL = (function () { try { var d = localStorage.getItem('murit-dil'); if (d === 'tr' || d === 'en') return d; } catch (e) {} return /^tr/i.test(window.TELEFON_DILI || navigator.language || 'tr') ? 'tr' : 'en'; })();
 document.documentElement.lang = DIL; if (DIL === 'en') { document.getElementById('durum').textContent = 'Brewing tea…'; document.getElementById('oyun').setAttribute('aria-label', 'Mürit: Dervish Lodge Sim. A game played by touch.'); }
 DOSYA.split(' ').forEach(function (f) { var s = document.createElement('script'); s.async = false; s.src = (DIL === 'en' && !/^(harita|kalem|kayitlar)$/.test(f) ? 'en/' : '') + f + '.js'; document.body.appendChild(s); });
 </script>

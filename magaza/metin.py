@@ -46,6 +46,9 @@ Eleven non-consumable, purely cosmetic looks: 4 tea sets, 4 cats, 3 house colour
 ABOUT THE THEME
 The tone is warm and humorous. The humour is about the player's own small temptations, not about any faith. The game does not depict or refer to any real person, order or organisation, does not quote religious texts and gives no religious guidance. The money inside the game is fictional and cannot be bought or cashed out.
 
+NOTIFICATIONS
+Optional. Permission is asked on the morning of day 3 or from the settings screen. They are local reminders scheduled on the device 1, 3 and 7 days after the last play, never at night, and can be turned off in the game's settings.
+
 DATA
 The app collects no data. Progress is stored only on the device. Purchases are handled by Apple through StoreKit; there is no server."""
 YAS = dict(advertising=False, alcoholTobaccoOrDrugUseOrReferences="NONE", contests="NONE", datingAndRelationships=False, gambling=False, gamblingSimulated="NONE", gunsOrOtherWeapons="NONE",

@@ -62,6 +62,7 @@ struct OyunGorunumu: UIViewRepresentable {
         ayar.allowsInlineMediaPlayback = true
         ayar.userContentController.add(context.coordinator, name: "titre")
         ayar.userContentController.add(context.coordinator, name: "satis")
+        ayar.userContentController.add(context.coordinator, name: "haber")
         // Telefonun dili: oyun Türkçe telefonda Türkçe, öbürlerinde İngilizce açılır (index.html bakar)
         let dil = (Locale.preferredLanguages.first ?? "tr").lowercased().hasPrefix("tr") ? "tr" : "en"
         ayar.userContentController.addUserScript(WKUserScript(source: "window.TELEFON_DILI='\(dil)'", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -88,6 +89,7 @@ struct OyunGorunumu: UIViewRepresentable {
     final class Koordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
         private let magaza = Magaza()
+        private let haberci = Haberci()
         private let secim = UISelectionFeedbackGenerator()
         private let bildirim = UINotificationFeedbackGenerator()
         private let darbe: [String: UIImpactFeedbackGenerator] = [
@@ -97,6 +99,7 @@ struct OyunGorunumu: UIViewRepresentable {
         /// Oyundan gelen titreşim isteği. Motor her vuruştan sonra hazır tutulur, zikirde gecikme olmasın.
         func userContentController(_ denetci: WKUserContentController, didReceive ileti: WKScriptMessage) {
             if ileti.name == "satis" { satis(ileti.body as? [String: Any] ?? [:]); return }
+            if ileti.name == "haber" { haber(ileti.body as? [String: Any] ?? [:]); return }
             guard let tur = ileti.body as? String else { return }
             switch tur {
             case "secim": secim.selectionChanged(); secim.prepare()
@@ -123,6 +126,22 @@ struct OyunGorunumu: UIViewRepresentable {
                     var haklar = await magaza.haklar()
                     if sonuc == "oldu", !haklar.contains(kod) { haklar.append(kod) }
                     oyuna("Satis.hak(l);Satis.sonuc(k,s)", ["l": haklar, "k": kod, "s": sonuc])
+                default: break
+                }
+            }
+        }
+
+        /// Bildirimler: oyun izin ister, sözleri kurar ya da siler. Cevap Haberci nesnesine gider.
+        private func haber(_ istek: [String: Any]) {
+            let liste = istek["l"] as? [[String: Any]] ?? []
+            Task { @MainActor in
+                switch istek["is"] as? String {
+                case "durum": haberci.okundu(); oyuna("Haberci.hal(d)", ["d": await haberci.durum()])
+                case "izin": oyuna("Haberci.hal(d)", ["d": await haberci.izin()])
+                case "kur": haberci.kur(liste)
+                case "hemen": if let ilk = liste.first { haberci.hemen(ilk) }
+                case "sil": haberci.sil()
+                case "ayar": if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) }
                 default: break
                 }
             }
