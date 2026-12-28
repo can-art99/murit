@@ -1,0 +1,189 @@
+name: Mürit Android
+on:
+  push:
+    branches: [android/play-setup, main]
+    paths: ['.github/workflows/android.yml', 'index.html', '*.js', 'en/**', 'img/**', 'ios/Murit/Assets.xcassets/AppIcon.appiconset/Icon.png']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Android project
+        run: |
+          sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          mkdir -p android/app
+          cat > android/app/build.gradle <<'END_FILE'
+          plugins {
+              id 'com.android.application' version '8.11.1'
+          }
+
+          android {
+              namespace 'com.canart99.murit'
+              compileSdk 36
+              defaultConfig {
+                  applicationId 'com.canart99.murit'
+                  minSdk 26
+                  targetSdk 36
+                  versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+                  versionName '1.0.0'
+              }
+              buildTypes {
+                  debug { applicationIdSuffix '.debug' }
+              }
+              sourceSets.main.assets.srcDir layout.buildDirectory.dir('game')
+              sourceSets.main.res.srcDir layout.buildDirectory.dir('icons')
+          }
+          tasks.register('stageGame', Sync) {
+              from('../..') {
+                  include 'index.html', '*.js', 'img/**', 'en/**'
+              }
+              into layout.buildDirectory.dir('game')
+          }
+          tasks.register('stageIcon', Copy) {
+              from('../../ios/Murit/Assets.xcassets/AppIcon.appiconset/Icon.png')
+              into layout.buildDirectory.dir('icons/drawable-nodpi')
+              rename { 'murit.png' }
+          }
+          tasks.named('preBuild') { dependsOn 'stageGame', 'stageIcon' }
+          dependencies { implementation 'androidx.webkit:webkit:1.14.0' }
+          END_FILE
+          mkdir -p android/app/src/main
+          cat > android/app/src/main/AndroidManifest.xml <<'END_FILE'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.VIBRATE"/>
+              <application android:label="Mürit Simulator" android:icon="@drawable/murit"
+                  android:allowBackup="false" android:usesCleartextTraffic="false"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity android:name=".MainActivity" android:exported="true"
+                      android:screenOrientation="portrait" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          END_FILE
+          mkdir -p android/app/src/main/java/com/canart99/murit
+          cat > android/app/src/main/java/com/canart99/murit/MainActivity.java <<'END_FILE'
+          package com.canart99.murit;
+
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.*;
+          import android.view.View;
+          import androidx.webkit.WebViewAssetLoader;
+
+          public final class MainActivity extends Activity {
+              private WebView game;
+              private static final String HOME = "https://appassets.androidplatform.net/assets/index.html";
+
+              @Override public void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  game = new WebView(this);
+                  game.setBackgroundColor(0xfff8edd3);
+                  WebSettings settings = game.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setAllowFileAccess(false);
+                  settings.setAllowContentAccess(false);
+                  settings.setMediaPlaybackRequiresUserGesture(false);
+                  WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
+                      .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+                  game.setWebViewClient(new WebViewClient() {
+                      @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                          WebResourceResponse resource = loader.shouldInterceptRequest(request.getUrl());
+                          return resource != null ? resource : new WebResourceResponse("text/plain", "UTF-8", null);
+                      }
+                      @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          return !HOME.equals(request.getUrl().toString());
+                      }
+                  });
+                  View root = getWindow().getDecorView();
+                  root.setOnApplyWindowInsetsListener((view, insets) -> {
+                      view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                          insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                      return insets.consumeSystemWindowInsets();
+                  });
+                  setContentView(game);
+                  game.loadUrl(HOME);
+              }
+              @Override protected void onPause() {
+                  game.onPause();
+                  super.onPause();
+              }
+              @Override protected void onResume() {
+                  super.onResume();
+                  game.onResume();
+              }
+              @Override protected void onDestroy() {
+                  setContentView(new View(this));
+                  game.destroy();
+                  super.onDestroy();
+              }
+          }
+          END_FILE
+          mkdir -p android
+          cat > android/gradle.properties <<'END_FILE'
+          android.useAndroidX=true
+          END_FILE
+          mkdir -p android
+          cat > android/settings.gradle <<'END_FILE'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = 'Murit'
+          include ':app'
+          END_FILE
+      - name: Build and check game files
+        run: |
+          gradle -p android --no-daemon assembleDebug bundleRelease
+          mkdir out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/Murit-test.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/Murit-unsigned.aab
+          python3 - <<'PYTHON'
+          import zipfile, re, pathlib
+          scripts = re.search(r"DOSYA = '([^']+)'", pathlib.Path('index.html').read_text())[1].split()
+          for path, prefix in [('out/Murit-test.apk','assets/'), ('out/Murit-unsigned.aab','base/assets/')]:
+              with zipfile.ZipFile(path) as z:
+                  assert z.testzip() is None
+                  for lang in ['', 'en/']:
+                      for name in scripts:
+                          folder = '' if name in ('harita','kalem','kayitlar') else lang
+                          assert z.read(prefix+folder+name+'.js')
+                  assert z.read(prefix+'index.html') and z.read(prefix+'img/avlu.webp')
+          PYTHON
+      - name: Sign only when configured on main
+        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        env:
+          STORE: ${{ secrets.MURIT_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.MURIT_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.MURIT_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.MURIT_KEY_ALIAS }}
+        run: |
+          test -n "$STORE" || { echo "::error::Mürit upload key missing"; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/murit.jks"
+          trap 'rm -f "$key"' EXIT
+          printf %s "$STORE" | base64 -d > "$key"
+          jarsigner -keystore "$key" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -signedjar out/Murit-play.aab out/Murit-unsigned.aab "$KEY_ALIAS"
+          jarsigner -verify out/Murit-play.aab | grep 'jar verified'
+          rm out/Murit-unsigned.aab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Murit-Android-${{ github.run_number }}
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
