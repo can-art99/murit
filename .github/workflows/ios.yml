@@ -70,7 +70,7 @@ jobs:
       - name: Simülatörde bütün ekranları aç ve görüntüsünü al
         if: github.event_name == 'push'
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           set -euo pipefail
           xcodebuild -quiet -project ios/Murit.xcodeproj -scheme Murit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build

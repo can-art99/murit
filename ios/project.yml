@@ -99,9 +99,9 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIRequiresFullScreen: true
         UIStatusBarHidden: true
-        # AdMob. Şimdilik Google'ın DENEME numaraları: gerçek reklam çıkmaz, para kazandırmaz. Mağazaya gitmeden önce ikisi de Mürit'in numaralarıyla değişir (asc_gonder.py deneme numarasıyla göndermez).
-        GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
-        ReklamBirimi: ca-app-pub-3940256099942544/1712485313
+        # AdMob: Mürit'in kendi numaraları (reklam birimi "Gecenin bereketi"). Simülatör ve Debug derlemesi Google'ın deneme reklamını gösterir (Reklamci.swift).
+        GADApplicationIdentifier: ca-app-pub-5911179171527526~3995071275
+        ReklamBirimi: ca-app-pub-5911179171527526/5080776441
         # Google'ın listesi: https://developers.google.com/admob/ios/quick-start
         SKAdNetworkItems:
           - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork

@@ -171,6 +171,9 @@ struct OyunGorunumu: UIViewRepresentable {
         override init() {
             super.init()
             reklamci.soyle = { [weak self] d in
+                #if DEBUG
+                print("REKLAM", d); fflush(stdout)
+                #endif
                 self?.oyuna("Reklam.hal(d)", ["d": d])
                 if d == "odul" || d == "bos" { try? AVAudioSession.sharedInstance().setCategory(.ambient); self?.sesiUyandir() }
             }

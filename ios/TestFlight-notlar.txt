@@ -1,5 +1,2 @@
-Gecenin bereketi ve görünüşler
-• Gece kasasında, üçüncü geceden sonra solda yeşil bir düğme çıkıyor. İstersen gecede bir kez reklam izleyip para alırsın. Şimdilik deneme reklamı çıkar.
-• "Reklamsız" ürünü: aynı para izlemeden gelir.
-• Ayarlarda Görünüşler açıldı: çay takımları, kediler, dergâh renkleri.
-TestFlight'ta satın alımlardan para çekilmez.
+Gerçek reklam
+• Gece kasasındaki düğme artık deneme reklamı değil, gerçek reklam gösteriyor. Reklama dokunma, yalnızca izleyip kapat.

@@ -7,9 +7,12 @@ import UserMessagingPlatform
 /// Google'ın kütüphanesi ilk kez gece kasasında başlatılır; "Reklamsız" alanlarda hiç başlatılmaz.
 @MainActor
 final class Reklamci: NSObject, FullScreenContentDelegate {
-    private let birim = Bundle.main.object(forInfoDictionaryKey: "ReklamBirimi") as? String ?? ""
-    /// Google'ın deneme numarası: gerçek reklam çıkmaz
-    private var deneme: Bool { birim.contains("3940256099942544") }
+    #if DEBUG
+    /// Google'ın deneme birimi: gerçek reklam çıkmaz
+    private let birim = "ca-app-pub-3940256099942544/1712485313", deneme = true
+    #else
+    private let birim = Bundle.main.object(forInfoDictionaryKey: "ReklamBirimi") as? String ?? "", deneme = false
+    #endif
     private var reklam: RewardedAd?
     private var geldi = Date.distantPast
     private var basladi = false, yukleniyor = false, odul = false, izinSoruldu = false
