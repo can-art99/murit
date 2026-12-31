@@ -15,9 +15,9 @@ av = call("GET", f"/apps/{app}/appAvailabilityV2")["data"]["id"]
 ulke = [x["relationships"]["territory"]["data"]["id"] for x in call("GET", f"/v2/appAvailabilities/{av}/territoryAvailabilities", limit=200, include="territory")["data"] if x["attributes"]["available"]]
 var = {x["attributes"]["productId"]: x for x in call("GET", f"/apps/{app}/inAppPurchasesV2", limit=200)["data"]}
 for kod, ad, acik, tl in M.URUN:
-    pid = f"{BUNDLE}.{kod}"; tur = {"takim": "Takım", "kedi": "Kedi", "ev": "Dergâh"}[kod.split(".")[0]]
+    pid = f"{BUNDLE}.{kod}"; tur = {"takim": "Takım", "kedi": "Kedi", "ev": "Dergâh"}.get(kod.split(".")[0])
     try:
-        at = dict(name=ad, reviewNote=M.URUN_NOT % tur, familySharable=False)
+        at = dict(name=ad, reviewNote=M.URUN_NOT % tur if tur else M.URUN_NOT_R, familySharable=False)
         if pid in var: i = var[pid]["id"]; call("PATCH", f"/v2/inAppPurchases/{i}", {"data": {"type": "inAppPurchases", "id": i, "attributes": dict(name=ad, reviewNote=at["reviewNote"])}})
         else: i = call("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases", "attributes": dict(at, productId=pid, inAppPurchaseType="NON_CONSUMABLE"), "relationships": {"app": tek("apps", app)}}})["data"]["id"]
         for dl, ad_, ac_ in (("tr", ad, acik), ("en-US", *M.URUN_EN[kod])):

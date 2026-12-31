@@ -19,7 +19,7 @@ final class MagazaTests: XCTestCase {
     func testFiyatlarGelir() async {
         do { print("FIYAT ham", try await Product.products(for: Magaza.kodlar).count, "ulke", await Storefront.current?.countryCode ?? "-") } catch { print("FIYAT hata", error) }
         let f = await Magaza().fiyatlar()
-        XCTAssertEqual(f.count, 11)
+        XCTAssertEqual(f.count, 12)
         XCTAssertTrue(f.allSatisfy { !$0[1].isEmpty })
         print("FIYAT", f)
     }

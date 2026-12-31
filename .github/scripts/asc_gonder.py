@@ -2,6 +2,7 @@
 import os, sys, time
 from asc_ortak import call, uygulama, Hata, BUNDLE
 SURUM, DERLEME = "1.0", "1.29"  # gönderilmesi istenen sürüm; başka bir şey bağlıysa durur
+if "3940256099942544" in open("ios/project.yml").read(): sys.exit("SORUN reklam numaraları hâlâ Google'ın deneme numaraları, gönderilmedi")
 app = uygulama(BUNDLE)["id"]
 s = next((x for x in call("GET", f"/apps/{app}/appStoreVersions")["data"] if x["attributes"]["versionString"] == SURUM), None)
 if not s: sys.exit("SORUN sürüm yok")

@@ -1,2 +1,5 @@
-Dil düzeltmesi
-• Dili değiştirince sabah haberleri de yeni dile geçiyor. Eski dilde kalan yazı olmuyor.
+Gecenin bereketi ve görünüşler
+• Gece kasasında, üçüncü geceden sonra solda yeşil bir düğme çıkıyor. İstersen gecede bir kez reklam izleyip para alırsın. Şimdilik deneme reklamı çıkar.
+• "Reklamsız" ürünü: aynı para izlemeden gelir.
+• Ayarlarda Görünüşler açıldı: çay takımları, kediler, dergâh renkleri.
+TestFlight'ta satın alımlardan para çekilmez.

@@ -31,12 +31,12 @@ const Satis = {
   urunler(L) { for (const [k, f] of L) this.fiyat[k] = f; this.durum = L.length ? 'hazir' : 'yok'; },
   hak(L) { this.alinan = new Set(L); ayarYaz('-hak', JSON.stringify(L)); Takim.uygula(); },
   sonuc(kod, d) {
-    this.isle = null; if (d === 'oldu') { const [tur, id] = kod.split('.').slice(-2); this.soyle("Enjoy, it's yours"); if (GOR[tur]) Takim.giy(tur, id); }
+    this.isle = null; if (d === 'oldu' && kod === REKLAM.urun) { Reklam.alindi(); return; } if (d === 'oldu') { const [tur, id] = kod.split('.').slice(-2); this.soyle("Enjoy, it's yours"); if (GOR[tur]) Takim.giy(tur, id); }
     else this.soyle({ vazgecti: '', bekliyor: "Waiting for approval, it will unlock by itself", geri: "Your purchases are back", geriyok: "No purchases found on this account" }[d] ?? "The purchase didn't go through, try again shortly");
   },
 };
 const Takim = {
-  acik: false, // Görünüşler ilk mağaza sürümünde (1.0) gizli. Satışla birlikte 1.1'de true yapılacak; mağaza ve gizlilik metinleri de o zaman geri gelir (metin.py SATIS).
+  acik: true, // Görünüşler 1.0'da gizliydi, satışla birlikte 1.1'de açıldı
   kul: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, ist: {}, // kul: gerçekten kullanılan; v: ekranda görünen (kilitli olan yalnız denenir)
   v: { takim: 'mahalle', kedi: 'duman', ev: 'eski' }, tb: 'takim', satis: false,
   get su() { return this.v.takim; }, set su(x) { this.v.takim = x; },

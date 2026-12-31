@@ -176,6 +176,21 @@
       "productID": "com.canart99.murit.ev.lavanta",
       "referenceName": "Lavanta Dergâh",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "199.99",
+      "familyShareable": false,
+      "internalID": "6A100099",
+      "localizations": [
+        {
+          "description": "Reklamsız",
+          "displayName": "Reklamsız",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.canart99.murit.reklamsiz",
+      "referenceName": "Reklamsız",
+      "type": "NonConsumable"
     }
   ],
   "settings": {
