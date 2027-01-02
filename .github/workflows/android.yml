@@ -38,7 +38,7 @@ jobs:
                   minSdk 26
                   targetSdk 36
                   versionCode = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
-                  versionName '1.0.0'
+                  versionName '1.1.0'
               }
               buildTypes {
                   debug { applicationIdSuffix '.debug' }
@@ -51,6 +51,11 @@ jobs:
                   include 'index.html', '*.js', 'img/**', 'en/**'
               }
               into layout.buildDirectory.dir('game')
+              // Satın alma Android'de henüz yok. Ücretli görünüşler bedava açılmasın diye bölüm gizlenir.
+              filesMatching(['takim.js', 'en/takim.js']) {
+                  filter { it.replace('acik: true, // Görünüşler', 'acik: false, // Görünüşler') }
+              }
+              filteringCharset = 'UTF-8'
           }
           tasks.register('stageIcon', Copy) {
               from('../../ios/Murit/Assets.xcassets/AppIcon.appiconset/Icon.png')
@@ -64,7 +69,7 @@ jobs:
           cat > android/app/src/main/AndroidManifest.xml <<'END_FILE'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.VIBRATE"/>
-              <application android:label="Mürit Simulator" android:icon="@drawable/murit"
+              <application android:label="Mürit" android:icon="@drawable/murit"
                   android:allowBackup="false" android:usesCleartextTraffic="false"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar">
                   <activity android:name=".MainActivity" android:exported="true"
@@ -164,16 +169,18 @@ jobs:
                           folder = '' if name in ('harita','kalem','kayitlar') else lang
                           assert z.read(prefix+folder+name+'.js')
                   assert z.read(prefix+'index.html') and z.read(prefix+'img/avlu.webp')
+                  for shop in ('takim.js', 'en/takim.js'):
+                      text = z.read(prefix+shop).decode()
+                      assert 'acik: false, // Görünüşler' in text and 'acik: true, // Görünüşler' not in text
           PYTHON
-      - name: Sign only when configured on main
-        if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+      - name: Sign when the upload key is configured
         env:
           STORE: ${{ secrets.MURIT_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.MURIT_STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.MURIT_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.MURIT_KEY_ALIAS }}
         run: |
-          test -n "$STORE" || { echo "::error::Mürit upload key missing"; exit 1; }
+          test -n "$STORE" || { echo "::warning::Mürit upload key missing, bundle stays unsigned"; exit 0; }
           umask 077
           key="$RUNNER_TEMP/murit.jks"
           trap 'rm -f "$key"' EXIT
