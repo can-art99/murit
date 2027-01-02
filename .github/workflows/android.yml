@@ -175,18 +175,22 @@ jobs:
           PYTHON
       - name: Sign when the upload key is configured
         env:
-          STORE: ${{ secrets.MURIT_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.MURIT_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.MURIT_KEY_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.MURIT_KEY_ALIAS }}
+          UPLOAD_PEM: ${{ secrets.MURIT_UPLOAD_PEM_B64 }}
         run: |
-          test -n "$STORE" || { echo "::warning::Mürit upload key missing, bundle stays unsigned"; exit 0; }
+          set -euo pipefail
+          if [ -z "$UPLOAD_PEM" ]; then echo "::warning::MURIT_UPLOAD_PEM_B64 missing, bundle stays unsigned"; exit 0; fi
           umask 077
-          key="$RUNNER_TEMP/murit.jks"
-          trap 'rm -f "$key"' EXIT
-          printf %s "$STORE" | base64 -d > "$key"
-          jarsigner -keystore "$key" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -signedjar out/Murit-play.aab out/Murit-unsigned.aab "$KEY_ALIAS"
-          jarsigner -verify out/Murit-play.aab | grep 'jar verified'
+          dir=$(mktemp -d)
+          trap 'rm -rf "$dir"' EXIT
+          printf %s "$UPLOAD_PEM" | tr -d '[:space:]' | base64 -d > "$dir/key.pem"
+          unset UPLOAD_PEM
+          expected=a06338664bba7da4fcbbf92aebb7f1e9ad8ec346eb6502e32c121adb82f688b1
+          openssl x509 -in "$dir/key.pem" -out "$dir/upload.crt"
+          test "$(openssl x509 -in "$dir/upload.crt" -outform DER | sha256sum | cut -d' ' -f1)" = "$expected" || { echo "::error::MURIT_UPLOAD_PEM_B64 does not match the expected key"; exit 1; }
+          export PASS="$(openssl rand -hex 32)"
+          openssl pkcs12 -export -in "$dir/upload.crt" -inkey "$dir/key.pem" -name upload -out "$dir/upload.p12" -passout env:PASS
+          jarsigner -keystore "$dir/upload.p12" -storetype PKCS12 -storepass:env PASS -signedjar out/Murit-play.aab out/Murit-unsigned.aab upload
+          jarsigner -verify -strict -keystore "$dir/upload.p12" -storetype PKCS12 -storepass:env PASS out/Murit-play.aab upload
           rm out/Murit-unsigned.aab
       - uses: actions/upload-artifact@v6
         with:
