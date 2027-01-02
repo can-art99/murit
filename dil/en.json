@@ -3576,7 +3576,16 @@
 "Hikâyesinin devamını sana anlatacak.": "There is more of the story to tell.",
 "Bir gecelik iş. Gel, tamamlayalım.": "One night's work. Come, let's finish it.",
 "Bildirim": "Reminders",
-"telefonda kapalı": "off on phone"
+"telefonda kapalı": "off on phone",
+"Reklam yarıda kaldı, para gelmedi": "The ad stopped halfway, no money",
+"Şu an reklam yok, biraz sonra dene": "No ad right now, try again soon",
+"gecenin bereketi": "tonight's gift",
+"reklam izle": "watch an ad",
+"Gecenin bereketi": "Tonight's gift",
+"Şimdi değil": "Not now",
+"Gecede bir kez. İstemezsen hiç çıkmaz.": "Once a night. Never shown unless you ask.",
+"Reklamsız olursan izlemeden alırsın.": "Go ad-free and get it without watching.",
+"Reklam izni": "Ad choices"
 },
 "kalip": {
 "`Adın iyi anılıyor evladım. Bu akşam ${n} kişi daha geldi.`": "`People speak well of you, my child. ${n} more came this evening.`",
@@ -3679,6 +3688,8 @@
 "`${g}. gün, gece`": "`Day ${g}, night`",
 "`${adi(l[0])} dükkânı açtı, gözü yolda.`": "`The ${adi(l[0])} has opened up and is looking out for you.`",
 "`${adi(k[0])} seni arıyor`": "`${/^(The|Mr|Auntie|Dreamer)/.test(adi(k[0])) ? '' : 'The '}${adi(k[0])} is looking for you`",
-"`${l[0]}: ${tl(l[1])} kaldı`": "`${l[0]}: ${tl(l[1])} to go`"
+"`${l[0]}: ${tl(l[1])} kaldı`": "`${l[0]}: ${tl(l[1])} to go`",
+"`Reklamsız ol, ${f}`": "`Go ad-free, ${f}`",
+"`Reklam izle, ${this.pay()} ₺ al`": "`Watch an ad, get ${this.pay()} ₺`"
 }
 }

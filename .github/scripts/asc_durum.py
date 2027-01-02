@@ -15,6 +15,8 @@ def oku(kimlik, kisa=False):
         b = dene("GET", f"/appStoreVersions/{v['id']}/build"); yaz("  derleme", b and b.get("data") and b["data"]["attributes"]["version"])
         r = dene("GET", f"/appStoreVersions/{v['id']}/appStoreReviewDetail")
         yaz("  inceleme bilgisi", r and r.get("data") and {k: (x if k == "demoAccountRequired" else bool(x)) for k, x in r["data"]["attributes"].items()})
+        if r and r.get("data"):
+            e = dene("GET", f"/appStoreReviewDetails/{r['data']['id']}/appStoreReviewAttachments"); yaz("  inceleme ekleri", [(x["attributes"].get("fileSize"), (x["attributes"].get("fileName") or "")[-4:], (x["attributes"].get("assetDeliveryState") or {}).get("state")) for x in (e or {}).get("data", [])]); yaz("  notta video satırı", "VIDEO" in (r["data"]["attributes"].get("notes") or ""))
         for l in call("GET", f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations")["data"]:
             yaz("  dil " + l["id"], l["attributes"])
             for tur in ("appScreenshotSets", "appPreviewSets"):

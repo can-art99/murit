@@ -70,7 +70,7 @@ jobs:
       - name: Simülatörde bütün ekranları aç ve görüntüsünü al
         if: github.event_name == 'push'
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           set -euo pipefail
           xcodebuild -quiet -project ios/Murit.xcodeproj -scheme Murit -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build
@@ -79,10 +79,10 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Murit.app"
           mkdir -p ekran
           # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
-          for s in giris giris cay sofra sokak carsi kapi dukkan aksam zikir sohbet kandil asure firtina dugun gece sayfa defter ayarlar basarim gorunus; do
+          for s in giris giris reklam reklamizle cay sofra sokak carsi kapi dukkan aksam zikir sohbet kandil asure firtina dugun gece sayfa defter ayarlar basarim gorunus; do
             cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
             SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
-            for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
+            for _ in $(seq 1 30); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
             xcrun simctl io "$id" screenshot "ekran/$s.png"
             cat "$cikti"
           done

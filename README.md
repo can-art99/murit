@@ -35,6 +35,7 @@ Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 | `harita.js`, `img/` | Resimler ve resim içindeki yerleri |
 | `cizim/` | Simitçi, şoför, hemşire, pehlivan, bekçi (`kisi3-paket.py` bunları `img/kisi3.webp` yapar), berber, kasap, öğretmen, müfettiş ve öğle sofrasının kazanı ile kepçesinin çizim kodu; oyuna girmez |
 | `bildirim.js`, `ios/Murit/Haberci.swift` | Oyuna 1, 3 ve 7 gün girilmeyince gelen haberler. Telefonda kurulur, sunucu yok |
+| `reklam.js`, `ios/Murit/Reklamci.swift` | Gece kasasındaki isteğe bağlı ödüllü reklam ve "Reklamsız" ürünü. AdMob numaraları `ios/project.yml`'de |
 | `en/` | Oyunun İngilizcesi. Elle değiştirilmez, `dil/uret.js` (yazılar) ve `dil/resim.py` (tabelalar) üretir |
 | `dil/` | `en.json` Türkçe yazıların İngilizce karşılıkları. Türkçe bir yazı değişince ya da eklenince önce buraya karşılığı yazılır, sonra `uret.js` çalıştırılır |
 | `ios/` | iPhone uygulama kabuğu |

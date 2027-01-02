@@ -1,2 +1,2 @@
-Dil düzeltmesi
-• Dili değiştirince sabah haberleri de yeni dile geçiyor. Eski dilde kalan yazı olmuyor.
+Gerçek reklam
+• Gece kasasındaki düğme artık deneme reklamı değil, gerçek reklam gösteriyor. Reklama dokunma, yalnızca izleyip kapat.

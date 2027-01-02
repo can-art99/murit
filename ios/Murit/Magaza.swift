@@ -9,6 +9,7 @@ final class Magaza {
         "takim.lale", "takim.telkari", "takim.gece", "takim.karpuz",
         "kedi.sarman", "kedi.komur", "kedi.pamuk", "kedi.tekir",
         "ev.gul", "ev.limon", "ev.lavanta",
+        "reklamsiz",
     ].map { "com.canart99.murit." + $0 }
 
     private var urunler: [String: Product] = [:]
